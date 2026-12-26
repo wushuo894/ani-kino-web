@@ -121,11 +121,11 @@ const mediaSources = [
           <ul class="mt-6 space-y-3 text-sm text-slate-300">
             <li class="flex items-start gap-2.5">
               <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-400" />
-              <span><strong class="text-white">全平台硬件解码</strong>：macOS VideoToolbox、Windows D3D11 + gpu-next、Linux OpenGL</span>
+              <span><strong class="text-white">全平台硬件解码与极速启播</strong>：macOS VideoToolbox、Windows D3D11 + gpu-next、Linux OpenGL，着色器/ICC 缓存与实例复用让启播切集快人一步</span>
             </li>
             <li class="flex items-start gap-2.5">
               <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
-              <span><strong class="text-white">画质精细可调</strong>：亮度、对比度、饱和度、伽马、比例填充与补帧实时微调</span>
+              <span><strong class="text-white">画质微调与专业实时统计面板</strong>：实时查看 CPU/GPU 占用、解码方式、色彩/音频/码率/缓存、实时加载速率与预计播完时间</span>
             </li>
             <li class="flex items-start gap-2.5">
               <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
@@ -158,20 +158,20 @@ const mediaSources = [
 
           <div class="mt-6 grid grid-cols-2 gap-3.5">
             <div class="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
-              <div class="text-xl font-bold text-white tabular-nums">60 fps</div>
-              <div class="mt-1 text-xs text-slate-400">离屏位图池 + 物理像素对齐</div>
+              <div class="text-xl font-bold text-white tabular-nums">60 fps 防重叠</div>
+              <div class="mt-1 text-xs text-slate-400">离屏位图池 + 不追尾调度，跳进度瞬时回填在屏弹幕</div>
             </div>
             <div class="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
-              <div class="text-xl font-bold text-white">epid 续集推导</div>
-              <div class="mt-1 text-xs text-slate-400">手动修正一集，整季切集秒匹配</div>
+              <div class="text-xl font-bold text-white">进度条弹幕热力图</div>
+              <div class="mt-1 text-xs text-slate-400">高能片段曲线一眼直达，支持按媒体库独立开关自动弹幕</div>
             </div>
             <div class="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
-              <div class="text-xl font-bold text-white">多源聚合</div>
-              <div class="mt-1 text-xs text-slate-400">兼容弹弹Play v2 与自建弹幕 API</div>
+              <div class="text-xl font-bold text-white">多源聚合 & 续集推导</div>
+              <div class="mt-1 text-xs text-slate-400">兼容弹弹Play v2 与自建 API，修正一集整季秒匹配</div>
             </div>
             <div class="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
-              <div class="text-xl font-bold text-white">毫秒级偏移</div>
-              <div class="mt-1 text-xs text-slate-400">±0.5s 实时微调，无需重载轨道</div>
+              <div class="text-xl font-bold text-white">毫秒级实时微调</div>
+              <div class="mt-1 text-xs text-slate-400">±0.5s 偏移与显示区域热更新，无需重载轨道</div>
             </div>
           </div>
         </div>
@@ -196,7 +196,7 @@ const mediaSources = [
           <div class="text-xs font-semibold text-indigo-300">MULTI-SOURCE HUB</div>
           <h3 class="mt-2 text-xl font-bold text-white">九大媒体源无缝聚合</h3>
           <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-400">
-            一个客户端统一管理媒体服务器、网盘挂载、局域网共享与本地硬盘。支持 Emby / Jellyfin / Plex 进度双向同步，以及 OpenList / WebDAV / SMB / NFS 远程防风控流播与自动刮削。
+            一个客户端统一管理媒体服务器、网盘挂载、局域网共享与本地硬盘。支持 Emby / Jellyfin / Plex 进度同步、真实合集与全源文件夹浏览，管理员还可右键触发远端刮削、强制刮削、更改 TMDB 匹配与维护 Emby 神医助手剧集组。
           </p>
           <div class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             {mediaSources.map((src) => (
@@ -224,19 +224,69 @@ const mediaSources = [
           </div>
         </div>
 
+        <!-- 新增中卡：4K 杜比视界金标与码率展示 -->
+        <div class="glass-card flex flex-col justify-between p-6 md:col-span-3">
+          <div>
+            <div class="text-xs font-semibold text-amber-300">CINEMA SPECS & DOLBY VISION</div>
+            <h3 class="mt-2 text-xl font-bold text-white">4K 杜比视界金标 & 实时码率</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              Emby / Jellyfin / Plex 电影详情页与剧集分集卡片全面解析 8K / 4K / 1080P、杜比视界专属黑金金标、HDR10+、HDR Vivid、HDR10、HLG、SDR 与视频码率，多版本切换时规格徽章实时联动。
+            </p>
+          </div>
+          <div class="mt-5 flex flex-wrap items-center gap-2 text-[11px] font-bold">
+            <span class="inline-flex h-6 items-center rounded-md border border-white/30 bg-white/15 px-2 text-white">
+              4K
+            </span>
+            <span
+              class="inline-flex h-6 items-center gap-1 rounded-md border border-amber-400/70 bg-gradient-to-br from-[#1c160a] to-[#38290c] px-2 text-amber-200 shadow-[0_0_12px_rgba(245,189,54,0.28)]"
+            >
+              <svg class="h-2.5 w-3.5 text-yellow-400" viewBox="0 0 24 14" fill="currentColor" aria-hidden="true">
+                <path d="M1 1.5h4.2C8.7 1.5 11 3.9 11 7s-2.3 5.5-5.8 5.5H1V1.5zm3 2.4v6.2h1.2c1.8 0 2.9-1.2 2.9-3.1s-1.1-3.1-2.9-3.1H4z" />
+                <path d="M23 1.5h-4.2C15.3 1.5 13 3.9 13 7s2.3 5.5 5.8 5.5H23V1.5zm-3 2.4v6.2h-1.2c-1.8 0-2.9-1.2-2.9-3.1s1.1-3.1 2.9-3.1H20z" />
+              </svg>
+              <span>杜比视界</span>
+            </span>
+            <span class="inline-flex h-6 items-center rounded-md border border-orange-400/50 bg-orange-950/70 px-2 text-orange-200">
+              HDR10+
+            </span>
+            <span class="inline-flex h-6 items-center rounded-md border border-amber-500/45 bg-amber-950/60 px-2 text-amber-200">
+              HDR Vivid
+            </span>
+            <span class="inline-flex h-6 items-center rounded-md border border-white/15 bg-black/35 px-2 font-semibold text-slate-200 tabular-nums">
+              32.5 Mbps
+            </span>
+          </div>
+        </div>
+
+        <!-- 新增中卡：全局隐藏播放源与隐私锁 -->
+        <div class="glass-card flex flex-col justify-between p-6 md:col-span-3">
+          <div>
+            <div class="text-xs font-semibold text-indigo-300">PRIVACY LOCK</div>
+            <h3 class="mt-2 text-xl font-bold text-white">全局隐藏播放源 & 隐私锁</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              支持一键将私密播放源设为全局隐藏，未解锁时在首页、搜索、继续观看与观影记录中彻底隐身且跳过后台拉取；内置 4~16 位加盐哈希密码保护，重启应用自动重新锁定，支持快捷键秒切显隐。
+            </p>
+          </div>
+          <div class="mt-5 flex flex-wrap items-center gap-2 text-xs text-indigo-200/90">
+            <span class="rounded-full bg-indigo-500/15 px-2.5 py-1">全局彻底隐藏</span>
+            <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">PIN 密码保护</span>
+            <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">⌘⇧P / Ctrl+Shift+P</span>
+          </div>
+        </div>
+
         <!-- 中卡 3：三端原生桌面集成 -->
         <div class="glass-card flex flex-col justify-between p-6 md:col-span-3">
           <div>
             <div class="text-xs font-semibold text-violet-300">NATIVE INTEGRATION</div>
             <h3 class="mt-2 text-xl font-bold text-white">三端原生桌面深度集成</h3>
             <p class="mt-2 text-sm leading-relaxed text-slate-400">
-              零 CGO 原生接入 macOS 灵动岛与控制中心、Windows SMTC、Linux MPRIS2 系统媒体控制，支持封面同步与媒体键/耳机切集；内置播放防息屏、扫描防休眠、锁屏自动暂停、托盘常驻与后台任务原生系统通知。
+              零 CGO 原生接入 macOS 灵动岛与控制中心、Windows SMTC、Linux MPRIS2 系统媒体控制，支持封面同步与媒体键切集；支持拖放视频文件与菜单直接打开本地视频播放，内置防息屏、锁屏自动暂停与托盘常驻。
             </p>
           </div>
           <div class="mt-5 flex flex-wrap items-center gap-2 text-xs text-violet-300/90">
             <span class="rounded-full bg-violet-500/15 px-2.5 py-1">灵动岛 / SMTC / MPRIS2</span>
+            <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">拖放视频即播</span>
             <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">防息屏 & 锁屏暂停</span>
-            <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">原生系统通知</span>
           </div>
         </div>
 
@@ -261,7 +311,7 @@ const mediaSources = [
           <div class="text-xs font-semibold text-emerald-300">SMART SCRAPER</div>
           <h3 class="mt-2 text-xl font-bold text-white">分源独立智能刮削</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-400">
-            支持按播放源独立配置刮削开关、并发流控、增量跳过、NFO/图像落盘与背景图数量；顶栏全局实时进度胶囊随时可中止，TMDB 鉴权异常自动熔断提示。
+            支持按播放源目录指定电影/剧集类型与并发流控，TMDB 429 自动退避重试；支持增量跳过、NFO/图像落盘与背景图数量定制，顶栏全局进度胶囊随时可控。
           </p>
         </div>
 
