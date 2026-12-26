@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #090c12;
+  --bg-elevated: #101521;
+  --bg-glass: rgba(16, 21, 33, 0.66);
+  --bg-glass-strong: rgba(20, 27, 42, 0.84);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(129, 140, 248, 0.34);
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #94a3b8;
+  --ink-muted: #64748b;
+  --accent: #6366f1;
+  --accent-light: #818cf8;
+  --accent-cyan: #38bdf8;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+/* 液态毛玻璃卡片与鼠标跟随微光（Spotlight Border） */
+.glass-card {
+  position: relative;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(22, 29, 46, 0.72), rgba(13, 17, 27, 0.82));
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    460px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(129, 140, 248, 0.14),
+    rgba(56, 189, 248, 0.05) 45%,
+    transparent 70%
+  );
+}
+
+.glass-card:hover {
+  border-color: var(--border-hover);
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+}
+
+/* 顶部莫奈氛围光晕呼吸动效 */
+@keyframes ambientFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.62;
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+    opacity: 0.78;
+  }
+}
+
+.ambient-orb {
+  animation: ambientFloat 14s ease-in-out infinite;
+}
+
+.ambient-orb-delayed {
+  animation: ambientFloat 18s ease-in-out -6s infinite reverse;
+}
+
+/* 滚动入场渐显 */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero 窗口 3D 视差景深 */
+.hero-stage-perspective {
+  perspective: 1600px;
+}
+
+.hero-window-frame {
+  transform: rotateX(var(--hero-tilt, 6deg)) scale(var(--hero-scale, 0.985));
+  transform-origin: center top;
+  transition: transform 0.12s linear;
+  will-change: transform;
+}
+
+/* 等宽数字 */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

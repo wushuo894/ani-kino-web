@@ -1,0 +1,343 @@
+---
+import Layout from '../layouts/Layout.astro'
+import HeroDownloadBar from '../components/HeroDownloadBar.vue'
+import HeroShowcase from '../components/HeroShowcase.vue'
+import Anime4KCompare from '../components/Anime4KCompare.vue'
+import DanmakuDemo from '../components/DanmakuDemo.vue'
+
+const repoUrl = 'https://github.com/wushuo894/ani-kino'
+const releasesUrl = `${repoUrl}/releases`
+const afdianUrl = 'https://ifdian.net/a/wushuo894'
+
+const mediaSources = [
+  { name: 'Emby', desc: '会话上报与媒体段跳过' },
+  { name: 'Jellyfin', desc: '原生直连与外挂字幕匹配' },
+  { name: 'Plex', desc: 'PIN 扫码与实时时间线' },
+  { name: 'ANI-RSS', desc: '追番时间表与一键刷新' },
+  { name: 'OpenList / AList', desc: '原生 API 与 302 网盘直链' },
+  { name: 'WebDAV', desc: '远程目录浏览与防风控流播' },
+  { name: 'SMB', desc: '局域网 NAS 共享直连播放' },
+  { name: 'NFS', desc: '零 CGO 轻量挂载远程媒体' },
+  { name: '本地媒体库', desc: 'TMDB 多线程刮削 + NFO' },
+]
+---
+
+<Layout>
+  <!-- 顶部悬浮毛玻璃导航 -->
+  <header class="fixed inset-x-0 top-4 z-50 px-4">
+    <nav
+      class="mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full border border-white/10 bg-[#0d121d]/75 px-4 shadow-[0_16px_40px_rgba(0,0,0,0.45)] backdrop-blur-2xl sm:px-6"
+    >
+      <a href="#" class="flex items-center gap-2.5 text-white no-underline">
+        <img src="/favicon.svg" alt="AniKino Logo" class="h-7 w-7 rounded-lg" />
+        <span class="text-[15px] font-bold tracking-tight">AniKino</span>
+      </a>
+
+      <div class="hidden items-center gap-7 text-[13.5px] font-medium text-slate-300 md:flex">
+        <a href="#quality" class="transition-colors hover:text-white">画质引擎</a>
+        <a href="#danmaku" class="transition-colors hover:text-white">弹幕与字幕</a>
+        <a href="#features" class="transition-colors hover:text-white">全能特性</a>
+        <a href="#download" class="transition-colors hover:text-white">下载安装</a>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <a
+          href={repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:bg-white/[0.09] sm:inline-flex"
+        >
+          GitHub
+        </a>
+        <a
+          href="#download"
+          class="inline-flex items-center rounded-full bg-indigo-500 px-4 py-1.5 text-xs font-semibold text-white shadow-[0_6px_20px_rgba(99,102,241,0.45)] transition-all hover:bg-indigo-400"
+        >
+          立即下载
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative mx-auto max-w-6xl px-5 pt-32 pb-24 sm:px-8 sm:pt-36">
+    <!-- 1. Hero 首屏 -->
+    <section class="flex flex-col items-center text-center">
+      <!-- 醒目品牌 App 图标（macOS Squircle 液态玻璃底座 + 呼应 3D 眼镜的红蓝双色光晕） -->
+      <div class="group relative mb-7">
+        <div
+          class="pointer-events-none absolute -inset-4 rounded-[36px] opacity-75 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+          style="background: linear-gradient(125deg, rgba(244, 63, 94, 0.42) 0%, rgba(99, 102, 241, 0.36) 50%, rgba(6, 182, 212, 0.44) 100%);"
+          aria-hidden="true"
+        />
+        <div
+          class="relative flex h-24 w-24 items-center justify-center rounded-[26px] border border-white/20 bg-gradient-to-b from-[#1a2238] via-[#111728] to-[#0b0f1b] p-2.5 shadow-[0_24px_56px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.22)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-[1.03] sm:h-28 sm:w-28 sm:rounded-[30px]"
+        >
+          <img
+            src="/favicon.svg"
+            alt="AniKino App 图标"
+            class="h-full w-full object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.45)]"
+          />
+        </div>
+      </div>
+
+      <div
+        class="inline-flex items-center gap-2 rounded-full border border-indigo-400/25 bg-indigo-500/10 px-4 py-1.5 text-xs font-medium text-indigo-200 backdrop-blur-md"
+      >
+        <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
+        <span>开源跨平台 · libmpv 原生内核 · Anime4K 实时超分</span>
+      </div>
+
+      <h1
+        class="mt-6 max-w-4xl bg-gradient-to-b from-white via-white to-slate-300 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-6xl sm:leading-[1.12]"
+      >
+        为番剧而生的<br class="sm:hidden" />原生桌面影院
+      </h1>
+
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+        同进程嵌入 <span class="text-slate-200">libmpv</span> 硬件解码管线，聚合 Emby、Jellyfin、Plex、OpenList、WebDAV、SMB、NFS、ANI-RSS 与本地九大媒体源；搭载独立
+        <span class="text-slate-200">60fps Canvas 弹幕引擎</span>、多端云同步与原生系统集成，让每一帧番剧都如临影院。
+      </p>
+
+      <div class="mt-9 w-full">
+        <HeroDownloadBar client:load variant="hero" />
+      </div>
+
+      <!-- 3D 视差客户端实机主视觉（支持首页 / 详情页 / 播放页切换，优先 AVIF 回退 WebP） -->
+      <HeroShowcase client:load />
+    </section>
+
+    <!-- 2. Anime4K 画质引擎区 -->
+    <section id="quality" class="reveal mt-28 scroll-mt-24 sm:mt-36">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <div class="text-xs font-semibold tracking-widest text-indigo-400 uppercase">RENDERING ENGINE</div>
+          <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            原生 libmpv 内核<br />满血 Anime4K 超分
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-slate-400 sm:text-[15px]">
+            拒绝 Electron 软解与外跳播放器割裂体验。AniKino 将 libmpv 同进程嵌入主窗口原生渲染层，内置 Anime4K 着色器、自适应去色带、HDR 动态色调映射与 ICC 色彩管理，播放中热切换即刻生效。
+          </p>
+
+          <ul class="mt-6 space-y-3 text-sm text-slate-300">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-400" />
+              <span><strong class="text-white">全平台硬件解码</strong>：macOS VideoToolbox、Windows D3D11 + gpu-next、Linux OpenGL</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
+              <span><strong class="text-white">画质精细可调</strong>：亮度、对比度、饱和度、伽马、比例填充与补帧实时微调</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+              <span><strong class="text-white">MKV 字幕防丢预读</strong>：跳进度落入台词中间依然精准呈现屏幕字与特效字幕</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-7">
+          <Anime4KCompare client:visible />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 独立 60fps Canvas 弹幕与字幕区 -->
+    <section id="danmaku" class="reveal mt-28 scroll-mt-24 sm:mt-36">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="order-2 lg:order-1 lg:col-span-7">
+          <DanmakuDemo client:visible />
+        </div>
+
+        <div class="order-1 lg:order-2 lg:col-span-5">
+          <div class="text-xs font-semibold tracking-widest text-sky-400 uppercase">DANMAKU & SUBTITLES</div>
+          <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            独立 60fps 弹幕层<br />与双语字幕零冲突
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-slate-400 sm:text-[15px]">
+            弹幕由前端独立 Canvas 离屏位图对象池驱动，完全不占用 mpv 主副字幕轨。看番时可同时开启主字幕、双语副字幕与彩色滚动弹幕，暂停与缓冲自动冻结，待机零额外功耗。
+          </p>
+
+          <div class="mt-6 grid grid-cols-2 gap-3.5">
+            <div class="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
+              <div class="text-xl font-bold text-white tabular-nums">60 fps</div>
+              <div class="mt-1 text-xs text-slate-400">离屏位图池 + 物理像素对齐</div>
+            </div>
+            <div class="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
+              <div class="text-xl font-bold text-white">epid 续集推导</div>
+              <div class="mt-1 text-xs text-slate-400">手动修正一集，整季切集秒匹配</div>
+            </div>
+            <div class="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
+              <div class="text-xl font-bold text-white">多源聚合</div>
+              <div class="mt-1 text-xs text-slate-400">兼容弹弹Play v2 与自建弹幕 API</div>
+            </div>
+            <div class="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
+              <div class="text-xl font-bold text-white">毫秒级偏移</div>
+              <div class="mt-1 text-xs text-slate-400">±0.5s 实时微调，无需重载轨道</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Bento Grid 全能特性墙 -->
+    <section id="features" class="reveal mt-28 scroll-mt-24 sm:mt-36">
+      <div class="mx-auto max-w-2xl text-center">
+        <div class="text-xs font-semibold tracking-widest text-indigo-400 uppercase">ALL-IN-ONE ECOSYSTEM</div>
+        <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          不止于播放，打通你的整个追番生态
+        </h2>
+        <p class="mt-3 text-sm text-slate-400 sm:text-[15px]">
+          从媒体库聚合、本地刮削到流媒体多线程加速，每一处细节都围绕二次元观影体验精心打磨。
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-5 md:grid-cols-6">
+        <!-- 大卡 1：九大媒体源聚合 -->
+        <div class="glass-card p-6 md:col-span-4">
+          <div class="text-xs font-semibold text-indigo-300">MULTI-SOURCE HUB</div>
+          <h3 class="mt-2 text-xl font-bold text-white">九大媒体源无缝聚合</h3>
+          <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-400">
+            一个客户端统一管理媒体服务器、网盘挂载、局域网共享与本地硬盘。支持 Emby / Jellyfin / Plex 进度双向同步，以及 OpenList / WebDAV / SMB / NFS 远程防风控流播与自动刮削。
+          </p>
+          <div class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            {mediaSources.map((src) => (
+              <div class="rounded-xl border border-white/8 bg-black/25 p-3">
+                <div class="text-xs font-semibold text-white">{src.name}</div>
+                <div class="mt-1 text-[11px] leading-snug text-slate-400">{src.desc}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- 小卡 2：WebDAV & iCloud Drive 云同步 -->
+        <div class="glass-card flex flex-col justify-between p-6 md:col-span-2">
+          <div>
+            <div class="text-xs font-semibold text-cyan-300">CLOUD SYNC</div>
+            <h3 class="mt-2 text-xl font-bold text-white">WebDAV & iCloud Drive 云同步</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              将非本地播放源、设置、收藏与观看历史打包为标准 ZIP 归档，支持可选 AES-256-GCM 加密、启动自动拉取与变更防抖上传，冲突先合并并提供历史快照一键回滚，自动隔离本地源与硬件参数。
+            </p>
+          </div>
+          <div class="mt-5 flex flex-wrap items-center gap-2 text-xs text-cyan-300/90">
+            <span class="rounded-full bg-cyan-500/15 px-2.5 py-1">ZIP + 可选加密</span>
+            <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">自动同步</span>
+            <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">历史快照</span>
+          </div>
+        </div>
+
+        <!-- 中卡 3：三端原生桌面集成 -->
+        <div class="glass-card flex flex-col justify-between p-6 md:col-span-3">
+          <div>
+            <div class="text-xs font-semibold text-violet-300">NATIVE INTEGRATION</div>
+            <h3 class="mt-2 text-xl font-bold text-white">三端原生桌面深度集成</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              零 CGO 原生接入 macOS 灵动岛与控制中心、Windows SMTC、Linux MPRIS2 系统媒体控制，支持封面同步与媒体键/耳机切集；内置播放防息屏、扫描防休眠、锁屏自动暂停、托盘常驻与后台任务原生系统通知。
+            </p>
+          </div>
+          <div class="mt-5 flex flex-wrap items-center gap-2 text-xs text-violet-300/90">
+            <span class="rounded-full bg-violet-500/15 px-2.5 py-1">灵动岛 / SMTC / MPRIS2</span>
+            <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">防息屏 & 锁屏暂停</span>
+            <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">原生系统通知</span>
+          </div>
+        </div>
+
+        <!-- 中卡 4：多线程流媒体加速与首页自由定制 -->
+        <div class="glass-card flex flex-col justify-between p-6 md:col-span-3">
+          <div>
+            <div class="text-xs font-semibold text-sky-300">STREAMING & CUSTOMIZATION</div>
+            <h3 class="mt-2 text-xl font-bold text-white">多线程并发预热 & 首页自由定制</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              内置本地 HTTP Range 并发分片代理与下一集静默预热，4K Remux 拖动秒出画，远程网盘源自动启用防风控保护；支持首页模块拖拽排序、独立弹窗自定义媒体库排序与显隐，打造专属观影主页。
+            </p>
+          </div>
+          <div class="mt-5 flex flex-wrap items-center gap-2 text-xs text-sky-300/90">
+            <span class="rounded-full bg-sky-500/15 px-2.5 py-1">Range 并发分片</span>
+            <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">首页模块拖拽</span>
+            <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">媒体库自定义显隐</span>
+          </div>
+        </div>
+
+        <!-- 小卡 5：分源独立 TMDB 智能刮削 -->
+        <div class="glass-card p-6 md:col-span-2">
+          <div class="text-xs font-semibold text-emerald-300">SMART SCRAPER</div>
+          <h3 class="mt-2 text-xl font-bold text-white">分源独立智能刮削</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            支持按播放源独立配置刮削开关、并发流控、增量跳过、NFO/图像落盘与背景图数量；顶栏全局实时进度胶囊随时可中止，TMDB 鉴权异常自动熔断提示。
+          </p>
+        </div>
+
+        <!-- 小卡 6：Bangumi 与跳过 OP/ED -->
+        <div class="glass-card p-6 md:col-span-2">
+          <div class="text-xs font-semibold text-rose-300">ANIME WORKFLOW</div>
+          <h3 class="mt-2 text-xl font-bold text-white">Bangumi 点格子 & 跳过 OP/ED</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            播完自动同步 Bangumi 观看进度；自动识别服务端 Marker 与 MKV 章节，支持一键或自动跳过片头片尾、章节列表快速跳转。
+          </p>
+        </div>
+
+        <!-- 小卡 7：隐私与许可 -->
+        <div class="glass-card p-6 md:col-span-2">
+          <div class="text-xs font-semibold text-amber-300">SOURCE AVAILABLE</div>
+          <h3 class="mt-2 text-xl font-bold text-white">源码公开 · 本地隐私优先</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            采用 CC BY-NC-ND 4.0 许可协议（署名-非商业性使用-禁止演绎），禁止商用与二改衍生分发；所有凭据加密保存于本机 SQLite，零云端账号绑定、零遥测上报，支持配置导入导出与手动数据库无效记录清理。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 下载与社区 CTA -->
+    <section id="download" class="reveal mt-28 scroll-mt-24 sm:mt-36">
+      <div class="mx-auto max-w-2xl text-center">
+        <div class="text-xs font-semibold tracking-widest text-indigo-400 uppercase">DOWNLOAD</div>
+        <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          选择你的平台，即刻开启影院体验
+        </h2>
+        <p class="mt-3 text-sm text-slate-400">
+          自动同步 GitHub Releases 最新版本，免费下载、持续迭代。
+        </p>
+      </div>
+
+      <div class="mt-10">
+        <HeroDownloadBar client:visible variant="cards" />
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="border-t border-white/8 bg-black/25">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 py-10 text-xs text-slate-400 sm:flex-row sm:px-8">
+      <div class="flex items-center gap-3">
+        <img src="/favicon.svg" alt="AniKino" class="h-6 w-6 rounded-md" />
+        <span>
+          <strong class="text-slate-200">AniKino</strong> · CC BY-NC-ND 4.0（禁止商用 / 禁止二改衍生）· 致谢 mpv / Anime4K / TMDB / Bangumi
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-5">
+        <a
+          href={afdianUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="在爱发电支持 AniKino"
+          class="inline-flex items-center transition-opacity hover:opacity-90"
+        >
+          <img src="/support_aifadian.svg" alt="在爱发电支持我" class="h-7 w-auto rounded-md" />
+        </a>
+        <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-white">
+          GitHub 仓库
+        </a>
+        <a href={releasesUrl} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-white">
+          更新日志与下载
+        </a>
+        <a
+          href={`${repoUrl}/issues`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-white"
+        >
+          问题反馈
+        </a>
+      </div>
+    </div>
+  </footer>
+</Layout>

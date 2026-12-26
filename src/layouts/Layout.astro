@@ -1,0 +1,95 @@
+---
+import '../styles/global.css'
+
+interface Props {
+  title?: string
+  description?: string
+}
+
+const {
+  title = 'AniKino — 为番剧而生的原生桌面影院',
+  description = '开源跨平台番剧与影视桌面播放器。内置 libmpv 硬件解码与 Anime4K 超分、60fps 独立 Canvas 弹幕引擎，聚合 Emby / Jellyfin / Plex / OpenList / WebDAV / SMB / NFS / ANI-RSS / 本地九大媒体源，支持 WebDAV 与 iCloud Drive 云同步及三端原生桌面集成。',
+} = Astro.props
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#090c12" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AniKino — 为番剧而生的原生桌面影院" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="/og-cover.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body class="selection:bg-indigo-500/30 selection:text-indigo-100">
+    <!-- 莫奈氛围光晕背景层 -->
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+      <div
+        class="ambient-orb absolute -top-40 left-1/2 h-[560px] w-[820px] -translate-x-1/2 rounded-full blur-[130px]"
+        style="background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, rgba(56, 189, 248, 0.14) 45%, transparent 72%);"
+      />
+      <div
+        class="ambient-orb-delayed absolute top-[42vh] -left-44 h-[460px] w-[520px] rounded-full blur-[140px]"
+        style="background: radial-gradient(circle, rgba(139, 92, 246, 0.16) 0%, transparent 70%);"
+      />
+      <div
+        class="ambient-orb absolute top-[68vh] -right-40 h-[500px] w-[560px] rounded-full blur-[140px]"
+        style="background: radial-gradient(circle, rgba(14, 165, 233, 0.14) 0%, transparent 70%);"
+      />
+    </div>
+
+    <slot />
+
+    <!-- 全局微交互：Bento 卡片鼠标高光 + 滚动入场渐显 + Hero 窗口滚动展平 -->
+    <script>
+      // 1. Bento 卡片鼠标跟随微光
+      document.querySelectorAll<HTMLElement>('.glass-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect()
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`)
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`)
+        })
+      })
+
+      // 2. 滚动入场渐显
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible')
+              observer.unobserve(entry.target)
+            }
+          }
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+      )
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el))
+
+      // 3. Hero 主视觉窗口随滚动轻微立起归正
+      const heroWindow = document.querySelector<HTMLElement>('.hero-window-frame')
+      if (heroWindow) {
+        const updateTilt = () => {
+          const progress = Math.min(1, Math.max(0, window.scrollY / 380))
+          const tilt = (1 - progress) * 6.5
+          const scale = 0.98 + progress * 0.02
+          heroWindow.style.setProperty('--hero-tilt', `${tilt.toFixed(2)}deg`)
+          heroWindow.style.setProperty('--hero-scale', scale.toFixed(4))
+        }
+        updateTilt()
+        window.addEventListener('scroll', updateTilt, { passive: true })
+      }
+    </script>
+  </body>
+</html>
