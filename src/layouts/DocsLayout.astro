@@ -274,6 +274,15 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3)
       })
     }
 
+    // 表格外层包裹滚动容器，确保桌面端 100% 铺满且移动端窄屏可横向滚动
+    document.querySelectorAll<HTMLTableElement>('.docs-prose table').forEach((table) => {
+      if (table.parentElement?.classList.contains('docs-table-wrap')) return
+      const wrap = document.createElement('div')
+      wrap.className = 'docs-table-wrap'
+      table.parentNode?.insertBefore(wrap, table)
+      wrap.appendChild(table)
+    })
+
     // 代码块一键复制按钮
     document.querySelectorAll<HTMLElement>('.docs-prose pre').forEach((pre) => {
       const btn = document.createElement('button')

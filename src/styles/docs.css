@@ -142,16 +142,29 @@
   background: rgba(99, 102, 241, 0.24);
 }
 
+.docs-table-wrap {
+  width: 100%;
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.015);
+}
+
 .docs-prose table {
   width: 100%;
   margin: 1.25rem 0;
   border-collapse: collapse;
   font-size: 13.5px;
-  overflow: hidden;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  display: block;
-  overflow-x: auto;
+  overflow: hidden;
+}
+
+.docs-table-wrap > table {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
 }
 
 .docs-prose thead {
