@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content'
+import DocsLayout, { type DocNavItem } from '../../layouts/DocsLayout.astro'
+
+const entries = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order)
+const docsNav: DocNavItem[] = entries.map((e) => ({
+  slug: e.id.replace(/^\d+-/, ''),
+  title: e.data.title,
+  description: e.data.description,
+  group: e.data.group,
+  order: e.data.order,
+  badge: e.data.badge,
+}))
+
+const first = entries[0]
+const { Content, headings } = await render(first)
+---
+
+<DocsLayout
+  title={first.data.title}
+  description={first.data.description}
+  currentSlug={docsNav[0].slug}
+  docs={docsNav}
+  headings={headings}
+  prevDoc={null}
+  nextDoc={docsNav[1] ?? null}
+>
+  <Content />
+</DocsLayout>

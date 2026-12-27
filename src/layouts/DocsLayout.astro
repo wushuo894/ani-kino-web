@@ -1,0 +1,297 @@
+---
+import Layout from './Layout.astro'
+import '../styles/docs.css'
+import type { MarkdownHeading } from 'astro'
+
+export interface DocNavItem {
+  slug: string
+  title: string
+  description: string
+  group: string
+  order: number
+  badge?: string
+}
+
+interface Props {
+  title: string
+  description: string
+  currentSlug: string
+  docs: DocNavItem[]
+  headings: MarkdownHeading[]
+  prevDoc?: DocNavItem | null
+  nextDoc?: DocNavItem | null
+}
+
+const { title, description, currentSlug, docs, headings, prevDoc, nextDoc } = Astro.props
+
+const repoUrl = 'https://github.com/wushuo894/ani-kino'
+const pluginsStoreUrl = 'https://ani-kino-plugins-sources.wushuo.top/'
+
+// 按出现顺序保留分组
+const grouped: { group: string; items: DocNavItem[] }[] = []
+for (const doc of docs) {
+  let bucket = grouped.find((g) => g.group === doc.group)
+  if (!bucket) {
+    bucket = { group: doc.group, items: [] }
+    grouped.push(bucket)
+  }
+  bucket.items.push(doc)
+}
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3)
+---
+
+<Layout title={`${title} — AniKino 使用文档`} description={description}>
+  <!-- 顶部悬浮毛玻璃导航（与首页保持完全一致） -->
+  <header class="fixed inset-x-0 top-4 z-50 px-4">
+    <nav
+      class="mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border border-white/10 bg-[#0d121d]/80 px-4 shadow-[0_16px_40px_rgba(0,0,0,0.45)] backdrop-blur-2xl sm:px-6"
+    >
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2.5 text-white no-underline">
+          <img src="/favicon.svg" alt="AniKino Logo" class="h-7 w-7 rounded-lg" />
+          <span class="text-[15px] font-bold tracking-tight">AniKino</span>
+        </a>
+        <span class="hidden h-4 w-px bg-white/15 sm:inline-block" />
+        <a
+          href="/docs/getting-started"
+          class="hidden rounded-full bg-indigo-500/15 px-2.5 py-0.5 text-xs font-semibold text-indigo-300 transition-colors hover:bg-indigo-500/25 sm:inline-flex"
+        >
+          使用文档
+        </a>
+      </div>
+
+      <div class="hidden items-center gap-6 text-[13.5px] font-medium text-slate-300 md:flex">
+        <a href="/" class="transition-colors hover:text-white">首页</a>
+        <a href="/docs/getting-started" class="text-white">使用文档</a>
+        <a
+          href={pluginsStoreUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-white"
+        >
+          插件商店
+        </a>
+        <a
+          href={repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-white"
+        >
+          GitHub
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="mobileDocsMenuBtn"
+          type="button"
+          class="inline-flex h-8 items-center rounded-full border border-white/12 bg-white/[0.05] px-3 text-xs font-medium text-slate-200 lg:hidden"
+        >
+          目录
+        </button>
+        <a
+          href="/#download"
+          class="inline-flex items-center rounded-full bg-indigo-500 px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_6px_20px_rgba(99,102,241,0.4)] transition-all hover:bg-indigo-400"
+        >
+          下载客户端
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mx-auto max-w-7xl px-4 pt-28 pb-20 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-[250px_minmax(0,1fr)] xl:grid-cols-[250px_minmax(0,1fr)_210px]">
+      <!-- 左侧导航栏（支持移动端折叠 + 即时搜索） -->
+      <aside id="docsSidebar" class="hidden lg:block">
+        <div class="sticky top-24 space-y-5">
+          <!-- 文档搜索 -->
+          <div class="relative">
+            <input
+              id="docsSearchInput"
+              type="search"
+              placeholder="搜索文档标题或关键词..."
+              autocomplete="off"
+              class="h-9 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 text-xs text-slate-100 placeholder-slate-500 outline-none transition-colors focus:border-indigo-400/60 focus:bg-white/[0.07]"
+            />
+          </div>
+
+          <nav id="docsNavList" class="space-y-5" aria-label="文档目录">
+            {
+              grouped.map((section) => (
+                <div class="doc-group" data-group={section.group}>
+                  <div class="mb-2 px-2.5 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+                    {section.group}
+                  </div>
+                  <ul class="space-y-1">
+                    {section.items.map((item) => {
+                      const active = item.slug === currentSlug
+                      return (
+                        <li
+                          class="doc-nav-item"
+                          data-search={`${item.title} ${item.description} ${item.group}`.toLowerCase()}
+                        >
+                          <a
+                            href={`/docs/${item.slug}`}
+                            class:list={[
+                              'flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-[13.5px] transition-all',
+                              active
+                                ? 'border border-indigo-400/30 bg-indigo-500/15 font-semibold text-indigo-200'
+                                : 'border border-transparent text-slate-400 hover:bg-white/[0.04] hover:text-slate-100',
+                            ]}
+                          >
+                            <span class="truncate">{item.title}</span>
+                            {item.badge && (
+                              <span class="shrink-0 rounded-full bg-indigo-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-300">
+                                {item.badge}
+                              </span>
+                            )}
+                          </a>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              ))
+            }
+          </nav>
+
+          <div class="rounded-2xl border border-white/8 bg-white/[0.03] p-3.5 text-xs text-slate-400">
+            <div class="mb-1 font-semibold text-slate-200">官方插件商店</div>
+            <p class="mb-2.5 leading-relaxed">浏览全部媒体源、刮削、字幕与主题插件，支持一键安装。</p>
+            <a
+              href={pluginsStoreUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center font-semibold text-indigo-300 hover:text-indigo-200"
+            >
+              打开插件商店 →
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 正文区域 -->
+      <main class="min-w-0">
+        <article class="rounded-3xl border border-white/10 bg-[#101521]/75 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-9">
+          <header class="mb-8 border-b border-white/8 pb-6">
+            <h1 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">{title}</h1>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-400 sm:text-[15px]">{description}</p>
+          </header>
+
+          <div class="docs-prose">
+            <slot />
+          </div>
+
+          <!-- 上一篇 / 下一篇 -->
+          <footer class="mt-12 grid grid-cols-1 gap-3 border-t border-white/8 pt-6 sm:grid-cols-2">
+            {
+              prevDoc ? (
+                <a
+                  href={`/docs/${prevDoc.slug}`}
+                  class="group rounded-2xl border border-white/8 bg-white/[0.02] p-4 transition-all hover:border-indigo-400/35 hover:bg-white/[0.05]"
+                >
+                  <div class="text-[11px] font-medium text-slate-500">← 上一篇</div>
+                  <div class="mt-1 text-sm font-semibold text-slate-200 group-hover:text-white">
+                    {prevDoc.title}
+                  </div>
+                </a>
+              ) : (
+                <div />
+              )
+            }
+            {
+              nextDoc && (
+                <a
+                  href={`/docs/${nextDoc.slug}`}
+                  class="group rounded-2xl border border-white/8 bg-white/[0.02] p-4 text-right transition-all hover:border-indigo-400/35 hover:bg-white/[0.05]"
+                >
+                  <div class="text-[11px] font-medium text-slate-500">下一篇 →</div>
+                  <div class="mt-1 text-sm font-semibold text-slate-200 group-hover:text-white">
+                    {nextDoc.title}
+                  </div>
+                </a>
+              )
+            }
+          </footer>
+        </article>
+      </main>
+
+      <!-- 右侧本页大纲 TOC -->
+      <aside class="hidden xl:block">
+        {
+          tocHeadings.length > 0 && (
+            <div class="sticky top-24">
+              <div class="mb-3 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+                本页目录
+              </div>
+              <ul class="space-y-1.5 border-l border-white/10 pl-3 text-xs">
+                {tocHeadings.map((h) => (
+                  <li class={h.depth === 3 ? 'pl-3' : ''}>
+                    <a
+                      href={`#${h.slug}`}
+                      class="block py-0.5 text-slate-400 transition-colors hover:text-indigo-300"
+                    >
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // 移动端目录折叠
+    const menuBtn = document.getElementById('mobileDocsMenuBtn')
+    const sidebar = document.getElementById('docsSidebar')
+    if (menuBtn && sidebar) {
+      menuBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('hidden')
+      })
+    }
+
+    // 侧边栏即时搜索过滤
+    const searchInput = document.getElementById('docsSearchInput') as HTMLInputElement | null
+    const navItems = Array.from(document.querySelectorAll<HTMLElement>('.doc-nav-item'))
+    const navGroups = Array.from(document.querySelectorAll<HTMLElement>('.doc-group'))
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase()
+        for (const item of navItems) {
+          const text = item.dataset.search || ''
+          item.style.display = !q || text.includes(q) ? '' : 'none'
+        }
+        for (const group of navGroups) {
+          const hasVisible = Array.from(group.querySelectorAll<HTMLElement>('.doc-nav-item')).some(
+            (el) => el.style.display !== 'none',
+          )
+          group.style.display = hasVisible ? '' : 'none'
+        }
+      })
+    }
+
+    // 代码块一键复制按钮
+    document.querySelectorAll<HTMLElement>('.docs-prose pre').forEach((pre) => {
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'docs-code-copy'
+      btn.textContent = '复制'
+      btn.addEventListener('click', async () => {
+        const code = pre.querySelector('code')?.textContent || pre.textContent || ''
+        try {
+          await navigator.clipboard.writeText(code.trim())
+          btn.textContent = '已复制'
+          setTimeout(() => (btn.textContent = '复制'), 1600)
+        } catch {
+          btn.textContent = '复制失败'
+          setTimeout(() => (btn.textContent = '复制'), 1600)
+        }
+      })
+      pre.appendChild(btn)
+    })
+  </script>
+</Layout>

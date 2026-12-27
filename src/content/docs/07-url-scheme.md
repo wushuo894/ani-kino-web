@@ -1,0 +1,71 @@
+---
+title: anikino:// 协议与自动化
+description: 使用自定义 URL Scheme 实现作品与时间点分享、直链播放、一键装插件以及 Raycast / 快捷指令遥控。
+group: 扩展与自动化
+order: 7
+badge: 新功能
+---
+
+AniKino 在系统层注册了 `anikino://` 自定义协议，方便从浏览器、Telegram、ANI-RSS、Raycast、Alfred 或 Apple 快捷指令直接联动客户端。
+
+## 1. 作品直达与时间点分享
+
+在作品详情页点击 **「分享」** 按钮，或在播放器顶部栏点击 **「分享」** 按钮，可弹出分享窗口一键生成通用链接、复制推荐文案或直接唤起 Telegram 等平台发送。
+
+- **按 Bangumi ID 直接打开作品详情页**：
+```text
+anikino://open?bangumiId=400602
+```
+
+- **按 TMDB ID 定位剧集第 1 季第 7 集**：
+```text
+anikino://open?tmdbId=209867&type=series&season=1&episode=7
+```
+
+- **时间点分享（直接空降到第 532 秒起播）**：
+```text
+anikino://open?tmdbId=209867&type=series&season=1&episode=7&pos=532
+```
+
+> 跨设备定位原理：打开 `tmdbId` / `bangumiId` 链接时，AniKino 会先在本地索引库查找，再并发调用 Emby / Jellyfin 原生外部 ID 接口精准匹配。
+
+## 2. 直链播放
+
+适合从网页脚本、ANI-RSS 或第三方工具直接调用内置 `libmpv` 播放任意视频流或本地文件：
+
+```text
+anikino://play?url=https%3A%2F%2Fexample.com%2Fvideo.mkv&title=%E8%8A%99%E8%8E%89%E8%8E%B2&sub=https%3A%2F%2Fexample.com%2Fsub.ass&pos=92.5&preset=anime4k
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `url` | 必填，视频直链或本地文件路径（需 URL 编码） |
+| `title` | 可选，播放器显示的标题 |
+| `sub` | 可选，外挂字幕地址 |
+| `pos` | 可选，起始播放秒数 |
+| `preset` | 可选，画质预设 ID |
+
+## 3. 搜索与页面直达
+
+- **全库搜索**：`anikino://search?q=芙莉莲`
+- **页面直达**：`anikino://go/<目标>`，支持 `home`、`library`、`favorites`、`history`、`sources`、`settings`、`plugins`、`downloads`。
+
+## 4. 一键安装插件与预填添加播放源（安全确认）
+
+出于安全保护，以下写操作**绝不静默执行**，唤起后一定会先弹出确认窗口或预填表单由你亲自核对：
+
+- **从官方商店安装插件**：`anikino://plugin/install?id=ani-kino-plugin-bangumi`
+- **从外部链接安装 `.akpkg`**：`anikino://plugin/install?url=https%3A%2F%2Fexample.com%2Fdemo.akpkg`
+- **预填添加播放源**：`anikino://source/add?type=emby&name=HomeEmby&url=https%3A%2F%2Femby.example.com&username=demo`（协议层自动忽略任何密码 / Token / API Key 参数，需在弹窗中手动补全凭据）
+
+## 5. 播放遥控（Raycast / 快捷指令）
+
+| 链接 | 动作 |
+| --- | --- |
+| `anikino://control/toggle` | 切换播放 / 暂停 |
+| `anikino://control/play` / `pause` | 恢复播放 / 暂停（幂等） |
+| `anikino://control/next` / `prev` | 下一集 / 上一集 |
+| `anikino://control/seek?pos=120` | 跳转到第 120 秒 |
+| `anikino://control/seek?delta=-15` | 相对快退 15 秒 |
+| `anikino://control/volume?value=80` | 设置音量为 80%（支持 `delta`） |
+| `anikino://control/mute` / `stop` | 静音切换 / 停止播放 |

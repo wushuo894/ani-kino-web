@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content'
+import DocsLayout, { type DocNavItem } from '../../layouts/DocsLayout.astro'
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order)
+  const docsNav: DocNavItem[] = entries.map((e) => ({
+    slug: e.id.replace(/^\d+-/, ''),
+    title: e.data.title,
+    description: e.data.description,
+    group: e.data.group,
+    order: e.data.order,
+    badge: e.data.badge,
+  }))
+
+  return entries.map((entry, idx) => ({
+    params: { slug: docsNav[idx].slug },
+    props: {
+      entry,
+      currentSlug: docsNav[idx].slug,
+      docsNav,
+      prevDoc: idx > 0 ? docsNav[idx - 1] : null,
+      nextDoc: idx < docsNav.length - 1 ? docsNav[idx + 1] : null,
+    },
+  }))
+}
+
+const { entry, currentSlug, docsNav, prevDoc, nextDoc } = Astro.props
+const { Content, headings } = await render(entry)
+---
+
+<DocsLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  currentSlug={currentSlug}
+  docs={docsNav}
+  headings={headings}
+  prevDoc={prevDoc}
+  nextDoc={nextDoc}
+>
+  <Content />
+</DocsLayout>
