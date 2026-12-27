@@ -50,6 +50,13 @@ anikino://play?url=https%3A%2F%2Fexample.com%2Fvideo.mkv&title=%E8%8A%99%E8%8E%8
 - **全库搜索**：`anikino://search?q=芙莉莲`
 - **页面直达**：`anikino://go/<目标>`，支持 `home`、`library`、`favorites`、`history`、`sources`、`settings`、`plugins`、`downloads`。
 
+<div class="docs-try-bar">
+  <a class="docs-try-btn" href="anikino://go/plugins">体验：打开插件商店</a>
+  <a class="docs-try-btn" href="anikino://go/downloads">体验：打开下载管理</a>
+  <a class="docs-try-btn" href="anikino://go/sources">体验：管理播放源</a>
+  <a class="docs-try-btn" href="anikino://plugin/install?id=ani-kino-plugin-bangumi">体验：安装 Bangumi 插件</a>
+</div>
+
 ## 4. 一键安装插件与预填添加播放源（安全确认）
 
 出于安全保护，以下写操作**绝不静默执行**，唤起后一定会先弹出确认窗口或预填表单由你亲自核对：

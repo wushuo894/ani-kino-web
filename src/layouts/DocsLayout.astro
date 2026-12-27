@@ -10,6 +10,7 @@ export interface DocNavItem {
   group: string
   order: number
   badge?: string
+  bodyText?: string
 }
 
 interface Props {
@@ -39,6 +40,15 @@ for (const doc of docs) {
 }
 
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3)
+const searchIndexPayload = JSON.stringify(
+  docs.map((d) => ({
+    slug: d.slug,
+    title: d.title,
+    group: d.group,
+    description: d.description,
+    body: d.bodyText || '',
+  })),
+)
 ---
 
 <Layout title={`${title} — AniKino 使用文档`} description={description}>
@@ -105,14 +115,18 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3)
       <!-- 左侧导航栏（支持移动端折叠 + 即时搜索） -->
       <aside id="docsSidebar" class="hidden lg:block">
         <div class="sticky top-24 space-y-5">
-          <!-- 文档搜索 -->
+          <!-- 文档全文搜索 -->
           <div class="relative">
             <input
               id="docsSearchInput"
               type="search"
-              placeholder="搜索文档标题或关键词..."
+              placeholder="全文搜索文档... (⌘K)"
               autocomplete="off"
               class="h-9 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 text-xs text-slate-100 placeholder-slate-500 outline-none transition-colors focus:border-indigo-400/60 focus:bg-white/[0.07]"
+            />
+            <div
+              id="docsSearchResults"
+              class="mt-2 hidden max-h-80 space-y-1.5 overflow-y-auto rounded-2xl border border-white/12 bg-[#0d121d]/95 p-2 shadow-[0_16px_40px_rgba(0,0,0,0.5)] backdrop-blur-xl"
             />
           </div>
 
@@ -230,7 +244,8 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3)
                   <li class={h.depth === 3 ? 'pl-3' : ''}>
                     <a
                       href={`#${h.slug}`}
-                      class="block py-0.5 text-slate-400 transition-colors hover:text-indigo-300"
+                      data-toc-slug={h.slug}
+                      class="toc-link block py-0.5 text-slate-400 transition-colors hover:text-indigo-300"
                     >
                       {h.text}
                     </a>
@@ -244,6 +259,8 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3)
     </div>
   </div>
 
+  <script type="application/json" id="docsSearchIndexData" set:html={searchIndexPayload} />
+
   <script>
     // 移动端目录折叠
     const menuBtn = document.getElementById('mobileDocsMenuBtn')
@@ -254,24 +271,138 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3)
       })
     }
 
-    // 侧边栏即时搜索过滤
+    // 全文搜索（匹配标题、简介与正文并展示上下文摘录，支持 Cmd/Ctrl + K）
     const searchInput = document.getElementById('docsSearchInput') as HTMLInputElement | null
-    const navItems = Array.from(document.querySelectorAll<HTMLElement>('.doc-nav-item'))
-    const navGroups = Array.from(document.querySelectorAll<HTMLElement>('.doc-group'))
+    const searchResultsEl = document.getElementById('docsSearchResults')
+    const navListEl = document.getElementById('docsNavList')
+    const indexScriptEl = document.getElementById('docsSearchIndexData')
+
+    interface SearchDoc {
+      slug: string
+      title: string
+      group: string
+      description: string
+      body: string
+    }
+
+    let searchDocs: SearchDoc[] = []
+    try {
+      searchDocs = JSON.parse(indexScriptEl?.textContent || '[]')
+    } catch {
+      searchDocs = []
+    }
+
+    function buildSnippet(text: string, query: string): string {
+      const lower = text.toLowerCase()
+      const idx = lower.indexOf(query)
+      if (idx < 0) return text.slice(0, 68)
+      const start = Math.max(0, idx - 22)
+      const end = Math.min(text.length, idx + query.length + 44)
+      const prefix = start > 0 ? '…' : ''
+      const suffix = end < text.length ? '…' : ''
+      return prefix + text.slice(start, end) + suffix
+    }
+
+    function renderSearchResults(rawQuery: string) {
+      if (!searchResultsEl || !navListEl) return
+      const q = rawQuery.trim().toLowerCase()
+      if (!q) {
+        searchResultsEl.classList.add('hidden')
+        navListEl.classList.remove('hidden')
+        searchResultsEl.textContent = ''
+        return
+      }
+      navListEl.classList.add('hidden')
+      searchResultsEl.classList.remove('hidden')
+      searchResultsEl.textContent = ''
+
+      const hits = searchDocs.filter((d) => {
+        const hay = `${d.title} ${d.description} ${d.group} ${d.body}`.toLowerCase()
+        return hay.includes(q)
+      })
+
+      if (hits.length === 0) {
+        const empty = document.createElement('div')
+        empty.className = 'px-2.5 py-4 text-center text-xs text-slate-500'
+        empty.textContent = '未找到匹配的文档内容'
+        searchResultsEl.appendChild(empty)
+        return
+      }
+
+      for (const doc of hits) {
+        const link = document.createElement('a')
+        link.href = `/docs/${doc.slug}`
+        link.className =
+          'block rounded-xl border border-transparent px-2.5 py-2 transition-colors hover:border-indigo-400/30 hover:bg-white/[0.05]'
+
+        const titleRow = document.createElement('div')
+        titleRow.className = 'flex items-center justify-between gap-2'
+        const titleEl = document.createElement('span')
+        titleEl.className = 'text-xs font-semibold text-slate-100'
+        titleEl.textContent = doc.title
+        const groupEl = document.createElement('span')
+        groupEl.className = 'shrink-0 text-[10px] text-slate-500'
+        groupEl.textContent = doc.group
+        titleRow.appendChild(titleEl)
+        titleRow.appendChild(groupEl)
+        link.appendChild(titleRow)
+
+        const snippetEl = document.createElement('div')
+        snippetEl.className = 'mt-1 line-clamp-2 text-[11px] leading-relaxed text-slate-400'
+        const sourceText = doc.body.toLowerCase().includes(q) ? doc.body : doc.description
+        snippetEl.textContent = buildSnippet(sourceText, q)
+        link.appendChild(snippetEl)
+
+        searchResultsEl.appendChild(link)
+      }
+    }
+
     if (searchInput) {
-      searchInput.addEventListener('input', () => {
-        const q = searchInput.value.trim().toLowerCase()
-        for (const item of navItems) {
-          const text = item.dataset.search || ''
-          item.style.display = !q || text.includes(q) ? '' : 'none'
-        }
-        for (const group of navGroups) {
-          const hasVisible = Array.from(group.querySelectorAll<HTMLElement>('.doc-nav-item')).some(
-            (el) => el.style.display !== 'none',
-          )
-          group.style.display = hasVisible ? '' : 'none'
+      searchInput.addEventListener('input', () => renderSearchResults(searchInput.value))
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          searchInput.value = ''
+          renderSearchResults('')
+          searchInput.blur()
         }
       })
+      window.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault()
+          sidebar?.classList.remove('hidden')
+          searchInput.focus()
+          searchInput.select()
+        }
+      })
+    }
+
+    // 右侧本页目录滚动高亮（ScrollSpy）
+    const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc-link'))
+    if (tocLinks.length > 0) {
+      const headingEls = tocLinks
+        .map((a) => document.getElementById(a.dataset.tocSlug || ''))
+        .filter((el): el is HTMLElement => Boolean(el))
+
+      const setActiveToc = (slug: string) => {
+        for (const a of tocLinks) {
+          a.classList.toggle('is-active', a.dataset.tocSlug === slug)
+        }
+      }
+
+      const updateTocOnScroll = () => {
+        const scrollY = window.scrollY + 130
+        let activeId = headingEls[0]?.id || ''
+        for (const el of headingEls) {
+          if (el.offsetTop <= scrollY) {
+            activeId = el.id
+          } else {
+            break
+          }
+        }
+        if (activeId) setActiveToc(activeId)
+      }
+      updateTocOnScroll()
+      window.addEventListener('scroll', updateTocOnScroll, { passive: true })
     }
 
     // 表格外层包裹滚动容器，确保桌面端 100% 铺满且移动端窄屏可横向滚动

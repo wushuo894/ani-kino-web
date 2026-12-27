@@ -2,6 +2,15 @@
 import { getCollection, render } from 'astro:content'
 import DocsLayout, { type DocNavItem } from '../../layouts/DocsLayout.astro'
 
+function stripMarkdown(raw?: string): string {
+  return (raw || '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[#>*_`|\[\]()]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
 const entries = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order)
 const docsNav: DocNavItem[] = entries.map((e) => ({
   slug: e.id.replace(/^\d+-/, ''),
@@ -10,6 +19,7 @@ const docsNav: DocNavItem[] = entries.map((e) => ({
   group: e.data.group,
   order: e.data.order,
   badge: e.data.badge,
+  bodyText: stripMarkdown(e.body),
 }))
 
 const first = entries[0]

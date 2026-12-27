@@ -7,6 +7,7 @@ import DanmakuDemo from '../components/DanmakuDemo.vue'
 
 const repoUrl = 'https://github.com/wushuo894/ani-kino'
 const pluginsRepoUrl = 'https://github.com/wushuo894/ani-kino-plugins'
+const pluginsStoreUrl = 'https://ani-kino-plugins-sources.wushuo.top/'
 const releasesUrl = `${repoUrl}/releases`
 const afdianUrl = 'https://ifdian.net/a/wushuo894'
 
@@ -37,11 +38,21 @@ const pluginGroups = [
     key: 'scraper',
     title: '多源刮削扩展',
     count: '6 款',
-    desc: '按媒体库独立选择刮削源与回退顺序',
+    desc: '按媒体库独立选源与多源字段混合补全',
     glow: 'radial-gradient(240px circle at 100% 0%, rgba(52, 211, 153, 0.16), transparent 70%)',
     iconBox: 'border-emerald-400/25 bg-emerald-500/15 text-emerald-300',
     dot: 'bg-emerald-400',
     items: ['Bangumi 番组计划', 'AniList', 'TheTVDB (v4)', 'TVmaze', 'MyAnimeList', 'Fanart.tv'],
+  },
+  {
+    key: 'subtitle',
+    title: '在线字幕扩展',
+    count: '4 款',
+    desc: '内置免 Key 迅雷字幕，插件扩展全球字幕站',
+    glow: 'radial-gradient(240px circle at 100% 0%, rgba(251, 191, 36, 0.16), transparent 70%)',
+    iconBox: 'border-amber-400/25 bg-amber-500/15 text-amber-300',
+    dot: 'bg-amber-400',
+    items: ['Assrt 伪射手', 'OpenSubtitles', 'Jimaku.cc', 'SubDL'],
   },
   {
     key: 'theme',
@@ -57,23 +68,23 @@ const pluginGroups = [
 
 const microHighlights = [
   {
-    title: '媒体库独立刮削',
-    desc: '按库自选刮削源与回退顺序，免 TMDB Key 亦可刮削',
+    title: 'AI 字幕双语翻译',
+    desc: '支持 OpenAI 兼容 / 自定义中转站与 macOS 系统端侧离线翻译',
+    color: 'text-sky-300 bg-sky-500/12 border-sky-400/20',
+  },
+  {
+    title: '多源混合补全刮削',
+    desc: '按库独立选源，主源缺失 Logo、剧照或分集时自动跨源补全',
     color: 'text-emerald-300 bg-emerald-500/12 border-emerald-400/20',
   },
   {
-    title: '追番自动化',
-    desc: 'Bangumi 自动点格子、智能跳过 OP/ED 与章节跳转',
-    color: 'text-rose-300 bg-rose-500/12 border-rose-400/20',
-  },
-  {
-    title: '三端原生集成',
-    desc: '灵动岛 / SMTC / MPRIS2 控制、拖放即播与防息屏',
+    title: 'anikino:// 分享与遥控',
+    desc: '支持作品与时间点一键分享、网页一键装插件及快捷指令遥控',
     color: 'text-violet-300 bg-violet-500/12 border-violet-400/20',
   },
   {
     title: '本地隐私优先',
-    desc: 'CC BY-NC-ND 4.0 · 零遥测、凭据本机加密存储',
+    desc: 'CC BY-NC-ND 4.0 · 零遥测、隐私锁与凭据本机加密存储',
     color: 'text-amber-300 bg-amber-500/12 border-amber-400/20',
   },
 ]
@@ -249,7 +260,7 @@ const microHighlights = [
         </p>
       </div>
 
-      <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+      <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
         {pluginGroups.map((grp) => (
           <div class="glass-card flex flex-col justify-between p-6">
             <div class="pointer-events-none absolute inset-0" style={`background: ${grp.glow}`} aria-hidden="true" />
@@ -268,6 +279,14 @@ const microHighlights = [
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.5l-1.9-5.4L5 10.2l5.1-1.9L12 3z" />
                       <path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" />
+                    </svg>
+                  )}
+                  {grp.key === 'subtitle' && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <path d="M7 15h4" />
+                      <path d="M13 15h4" />
+                      <path d="M7 11h10" />
                     </svg>
                   )}
                   {grp.key === 'theme' && (
@@ -299,15 +318,22 @@ const microHighlights = [
         ))}
       </div>
 
-      <div class="mt-7 flex justify-center">
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
         <a
-          href={pluginsRepoUrl}
+          href={pluginsStoreUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-5 py-2 text-xs font-medium text-slate-200 transition-all hover:border-fuchsia-400/40 hover:bg-fuchsia-500/15 hover:text-white"
+          class="inline-flex items-center gap-2 rounded-full border border-fuchsia-400/35 bg-fuchsia-500/15 px-5 py-2 text-xs font-semibold text-fuchsia-100 transition-all hover:border-fuchsia-400/60 hover:bg-fuchsia-500/25 hover:text-white"
         >
-          <span>浏览 12 款官方插件与开发文档</span>
+          <span>打开网页插件商店 · 一键安装 16 款官方插件</span>
           <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href="/docs/plugin-dev"
+          class="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-5 py-2 text-xs font-medium text-slate-200 transition-all hover:border-indigo-400/40 hover:bg-indigo-500/15 hover:text-white"
+        >
+          <span>阅读插件开发指南</span>
+          <span aria-hidden="true">→</span>
         </a>
       </div>
     </section>
