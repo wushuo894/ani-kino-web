@@ -11,32 +11,70 @@ const releasesUrl = `${repoUrl}/releases`
 const afdianUrl = 'https://ifdian.net/a/wushuo894'
 
 const mediaSources = [
-  { name: 'Emby', desc: '会话上报与媒体段跳过' },
-  { name: 'Jellyfin', desc: '原生直连与外挂字幕匹配' },
-  { name: 'Plex', desc: 'PIN 扫码与实时时间线' },
-  { name: 'ANI-RSS', desc: '追番时间表与一键刷新' },
-  { name: 'OpenList / AList', desc: '原生 API 与 302 网盘直链' },
-  { name: 'WebDAV', desc: '远程目录浏览与防风控流播' },
-  { name: 'SMB', desc: '局域网 NAS 共享直连播放' },
-  { name: 'NFS', desc: '零 CGO 轻量挂载远程媒体' },
-  { name: '本地媒体库', desc: '多源独立刮削 + ISO 原盘' },
+  { name: 'Emby', dot: 'bg-emerald-400' },
+  { name: 'Jellyfin', dot: 'bg-purple-400' },
+  { name: 'Plex', dot: 'bg-amber-400' },
+  { name: 'ANI-RSS', dot: 'bg-indigo-400' },
+  { name: 'OpenList', dot: 'bg-cyan-400' },
+  { name: 'WebDAV', dot: 'bg-sky-400' },
+  { name: 'SMB', dot: 'bg-teal-400' },
+  { name: 'NFS', dot: 'bg-orange-400' },
+  { name: '本地媒体库', dot: 'bg-blue-400' },
 ]
 
 const pluginGroups = [
   {
-    badge: '媒体源插件',
-    accent: 'text-sky-300 bg-sky-500/15',
+    key: 'source',
+    title: '媒体源扩展',
+    count: '4 款',
+    desc: '一键接入国产 NAS、网盘直连与直播源',
+    glow: 'radial-gradient(240px circle at 100% 0%, rgba(56, 189, 248, 0.16), transparent 70%)',
+    iconBox: 'border-sky-400/25 bg-sky-500/15 text-sky-300',
+    dot: 'bg-sky-400',
     items: ['飞牛影视 (fnOS)', '极空间 (极影视)', '夸克网盘直连', 'IPTV 直播源'],
   },
   {
-    badge: '刮削源插件',
-    accent: 'text-emerald-300 bg-emerald-500/15',
+    key: 'scraper',
+    title: '多源刮削扩展',
+    count: '6 款',
+    desc: '按媒体库独立选择刮削源与回退顺序',
+    glow: 'radial-gradient(240px circle at 100% 0%, rgba(52, 211, 153, 0.16), transparent 70%)',
+    iconBox: 'border-emerald-400/25 bg-emerald-500/15 text-emerald-300',
+    dot: 'bg-emerald-400',
     items: ['Bangumi 番组计划', 'AniList', 'TheTVDB (v4)', 'TVmaze', 'MyAnimeList', 'Fanart.tv'],
   },
   {
-    badge: '主题换肤插件',
-    accent: 'text-rose-300 bg-rose-500/15',
+    key: 'theme',
+    title: '主题换肤扩展',
+    count: '2 款',
+    desc: '纯 CSS 热注入，深浅色双适配零开销',
+    glow: 'radial-gradient(240px circle at 100% 0%, rgba(244, 114, 182, 0.16), transparent 70%)',
+    iconBox: 'border-rose-400/25 bg-rose-500/15 text-rose-300',
+    dot: 'bg-rose-400',
     items: ['黑金影院主题', '樱吹雪主题'],
+  },
+]
+
+const microHighlights = [
+  {
+    title: '媒体库独立刮削',
+    desc: '按库自选刮削源与回退顺序，免 TMDB Key 亦可刮削',
+    color: 'text-emerald-300 bg-emerald-500/12 border-emerald-400/20',
+  },
+  {
+    title: '追番自动化',
+    desc: 'Bangumi 自动点格子、智能跳过 OP/ED 与章节跳转',
+    color: 'text-rose-300 bg-rose-500/12 border-rose-400/20',
+  },
+  {
+    title: '三端原生集成',
+    desc: '灵动岛 / SMTC / MPRIS2 控制、拖放即播与防息屏',
+    color: 'text-violet-300 bg-violet-500/12 border-violet-400/20',
+  },
+  {
+    title: '本地隐私优先',
+    desc: 'CC BY-NC-ND 4.0 · 零遥测、凭据本机加密存储',
+    color: 'text-amber-300 bg-amber-500/12 border-amber-400/20',
   },
 ]
 ---
@@ -199,233 +237,212 @@ const pluginGroups = [
       </div>
     </section>
 
-    <!-- 4. Bento Grid 全能特性墙 -->
-    <section id="features" class="reveal mt-28 scroll-mt-24 sm:mt-36">
+    <!-- 4. 独立 .akpkg 插件生态板块 -->
+    <section id="plugins" class="reveal mt-28 scroll-mt-24 sm:mt-36">
       <div class="mx-auto max-w-2xl text-center">
-        <div class="text-xs font-semibold tracking-widest text-indigo-400 uppercase">ALL-IN-ONE ECOSYSTEM</div>
+        <div class="text-xs font-semibold tracking-widest text-fuchsia-400 uppercase">PLUGIN ECOSYSTEM</div>
         <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          不止于播放，打通你的整个追番生态
+          内置插件商店 · .akpkg 自由扩展
         </h2>
         <p class="mt-3 text-sm text-slate-400 sm:text-[15px]">
-          从媒体库聚合、本地刮削到流媒体多线程加速，每一处细节都围绕二次元观影体验精心打磨。
+          纯 Go 零 CGO 沙箱按需懒加载，应用内一键安装、热启停与在线升级。
         </p>
       </div>
 
-      <div class="mt-12 grid grid-cols-1 gap-5 md:grid-cols-6">
-        <!-- 新增全宽卡：.akpkg 插件生态与官方插件商店 -->
-        <div id="plugins" class="glass-card scroll-mt-24 p-6 md:col-span-6">
-          <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
-            <div class="lg:col-span-5">
-              <div class="text-xs font-semibold text-fuchsia-300">PLUGIN STORE & .AKPKG ECOSYSTEM</div>
-              <h3 class="mt-2 text-xl font-bold text-white">内置插件商店 · .akpkg 无限扩展</h3>
-              <p class="mt-2 text-sm leading-relaxed text-slate-400">
-                内置纯 Go 零 CGO JS 沙箱与纯 CSS 主题热注入引擎，按需懒加载零启动开销。在程序内一键安装、升级与配置媒体源、刮削源和主题皮肤插件，无需等待主程序发版即可持续扩展生态。
-              </p>
-              <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
-                <a
-                  href={pluginsRepoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center rounded-full border border-fuchsia-400/30 bg-fuchsia-500/15 px-3 py-1 font-medium text-fuchsia-200 transition-colors hover:bg-fuchsia-500/25"
-                >
-                  浏览官方插件仓库 ↗
-                </a>
-                <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">12 款官方插件</span>
-                <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">热启停 & 一键更新</span>
-              </div>
-            </div>
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:col-span-7">
-              {pluginGroups.map((grp) => (
-                <div class="rounded-2xl border border-white/8 bg-black/25 p-4">
-                  <span class={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${grp.accent}`}>
-                    {grp.badge}
-                  </span>
-                  <ul class="mt-3 space-y-1.5 text-xs text-slate-300">
-                    {grp.items.map((item) => (
-                      <li class="flex items-center gap-1.5">
-                        <span class="h-1 w-1 rounded-full bg-slate-500" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+      <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+        {pluginGroups.map((grp) => (
+          <div class="glass-card flex flex-col justify-between p-6">
+            <div class="pointer-events-none absolute inset-0" style={`background: ${grp.glow}`} aria-hidden="true" />
+            <div class="relative">
+              <div class="flex items-center justify-between gap-3">
+                <div class={`flex h-10 w-10 items-center justify-center rounded-xl border ${grp.iconBox}`}>
+                  {grp.key === 'source' && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="6" rx="2" />
+                      <rect x="3" y="14" width="18" height="6" rx="2" />
+                      <circle cx="7" cy="7" r="0.8" fill="currentColor" />
+                      <circle cx="7" cy="17" r="0.8" fill="currentColor" />
+                    </svg>
+                  )}
+                  {grp.key === 'scraper' && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.5l-1.9-5.4L5 10.2l5.1-1.9L12 3z" />
+                      <path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" />
+                    </svg>
+                  )}
+                  {grp.key === 'theme' && (
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <circle cx="9.5" cy="9.5" r="1.2" fill="currentColor" />
+                      <circle cx="14.5" cy="9.5" r="1.2" fill="currentColor" />
+                      <circle cx="8.5" cy="14" r="1.2" fill="currentColor" />
+                      <path d="M14.5 15.5a2.2 2.2 0 1 0 3.5-1.8" />
+                    </svg>
+                  )}
                 </div>
+                <span class="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
+                  {grp.count}
+                </span>
+              </div>
+              <h3 class="mt-4 text-lg font-bold text-white">{grp.title}</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">{grp.desc}</p>
+            </div>
+            <div class="relative mt-5 flex flex-wrap gap-2">
+              {grp.items.map((item) => (
+                <span class="inline-flex items-center gap-1.5 rounded-lg border border-white/8 bg-black/30 px-2.5 py-1 text-xs font-medium text-slate-200">
+                  <span class={`h-1.5 w-1.5 rounded-full ${grp.dot}`} />
+                  {item}
+                </span>
               ))}
             </div>
           </div>
-        </div>
+        ))}
+      </div>
 
-        <!-- 大卡 1：九大媒体源聚合 -->
-        <div class="glass-card p-6 md:col-span-4">
-          <div class="text-xs font-semibold text-indigo-300">MULTI-SOURCE HUB</div>
-          <h3 class="mt-2 text-xl font-bold text-white">九大媒体源无缝聚合</h3>
-          <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-400">
-            一个客户端统一管理媒体服务器、网盘挂载、局域网共享与本地硬盘。支持 Emby / Jellyfin / Plex 进度同步、真实合集与全源文件夹浏览，管理员还可右键触发远端刮削、强制刮削、更改 TMDB 匹配与维护 Emby 神医助手剧集组。
-          </p>
-          <div class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+      <div class="mt-7 flex justify-center">
+        <a
+          href={pluginsRepoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-5 py-2 text-xs font-medium text-slate-200 transition-all hover:border-fuchsia-400/40 hover:bg-fuchsia-500/15 hover:text-white"
+        >
+          <span>浏览 12 款官方插件与开发文档</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. 2×2 核心视觉主卡 + 4 列极简亮点条 -->
+    <section id="features" class="reveal mt-28 scroll-mt-24 sm:mt-36">
+      <div class="mx-auto max-w-2xl text-center">
+        <div class="text-xs font-semibold tracking-widest text-indigo-400 uppercase">CORE CAPABILITIES</div>
+        <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          不止于播放，打通整个追番生态
+        </h2>
+        <p class="mt-3 text-sm text-slate-400 sm:text-[15px]">
+          媒体聚合、影院规格、离线下载与数据隐私，少即是多。
+        </p>
+      </div>
+
+      <!-- 上半部：2×2 对称大视觉主卡 -->
+      <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <!-- 主卡 1：九大内置媒体源 -->
+        <div class="glass-card flex flex-col justify-between p-7">
+          <div>
+            <div class="text-xs font-semibold tracking-wide text-indigo-300 uppercase">Multi-Source Hub</div>
+            <h3 class="mt-1.5 text-xl font-bold text-white">九大内置媒体源聚合</h3>
+            <p class="mt-1.5 text-sm text-slate-400">
+              统一接入媒体服务器、网盘、局域网共享与本地硬盘，原生进度同步与服务端管理。
+            </p>
+          </div>
+          <div class="mt-6 grid grid-cols-3 gap-2">
             {mediaSources.map((src) => (
-              <div class="rounded-xl border border-white/8 bg-black/25 p-3">
-                <div class="text-xs font-semibold text-white">{src.name}</div>
-                <div class="mt-1 text-[11px] leading-snug text-slate-400">{src.desc}</div>
+              <div class="flex items-center gap-2 rounded-xl border border-white/8 bg-black/30 px-3 py-2.5 text-xs font-medium text-slate-200">
+                <span class={`h-2 w-2 shrink-0 rounded-full ${src.dot}`} />
+                <span class="truncate">{src.name}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <!-- 小卡 2：WebDAV & iCloud Drive 云同步 -->
-        <div class="glass-card flex flex-col justify-between p-6 md:col-span-2">
+        <!-- 主卡 2：杜比视界 & 蓝光原盘 -->
+        <div class="glass-card flex flex-col justify-between p-7">
           <div>
-            <div class="text-xs font-semibold text-cyan-300">CLOUD SYNC</div>
-            <h3 class="mt-2 text-xl font-bold text-white">WebDAV & iCloud Drive 云同步</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">
-              将非本地播放源、设置、收藏与观看历史打包为标准 ZIP 归档，支持可选 AES-256-GCM 加密、启动自动拉取与变更防抖上传，冲突先合并并提供历史快照一键回滚，自动隔离本地源与硬件参数。
+            <div class="text-xs font-semibold tracking-wide text-amber-300 uppercase">Cinema Specs & Blu-ray</div>
+            <h3 class="mt-1.5 text-xl font-bold text-white">4K 杜比视界 & 蓝光 ISO 直播</h3>
+            <p class="mt-1.5 text-sm text-slate-400">
+              精准解析 HDR 动态范围与码率，零 CGO 直播蓝光 ISO / BDMV 原盘与 Range 多线程预热。
             </p>
           </div>
-          <div class="mt-5 flex flex-wrap items-center gap-2 text-xs text-cyan-300/90">
-            <span class="rounded-full bg-cyan-500/15 px-2.5 py-1">ZIP + 可选加密</span>
-            <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">自动同步</span>
-            <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">历史快照</span>
-          </div>
-        </div>
-
-        <!-- 新增中卡：4K 杜比视界金标与码率展示 -->
-        <div class="glass-card flex flex-col justify-between p-6 md:col-span-3">
-          <div>
-            <div class="text-xs font-semibold text-amber-300">CINEMA SPECS & DOLBY VISION</div>
-            <h3 class="mt-2 text-xl font-bold text-white">4K 杜比视界金标 & 实时码率</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">
-              Emby / Jellyfin / Plex 电影详情页与剧集分集卡片全面解析 8K / 4K / 1080P、杜比视界专属黑金金标、HDR10+、HDR Vivid、HDR10、HLG、SDR 与视频码率，多版本切换时规格徽章实时联动。
-            </p>
-          </div>
-          <div class="mt-5 flex flex-wrap items-center gap-2 text-[11px] font-bold">
-            <span class="inline-flex h-6 items-center rounded-md border border-white/30 bg-white/15 px-2 text-white">
-              4K
-            </span>
-            <span
-              class="inline-flex h-6 items-center gap-1 rounded-md border border-amber-400/70 bg-gradient-to-br from-[#1c160a] to-[#38290c] px-2 text-amber-200 shadow-[0_0_12px_rgba(245,189,54,0.28)]"
-            >
-              <svg class="h-2.5 w-3.5 text-yellow-400" viewBox="0 0 24 14" fill="currentColor" aria-hidden="true">
-                <path d="M1 1.5h4.2C8.7 1.5 11 3.9 11 7s-2.3 5.5-5.8 5.5H1V1.5zm3 2.4v6.2h1.2c1.8 0 2.9-1.2 2.9-3.1s-1.1-3.1-2.9-3.1H4z" />
-                <path d="M23 1.5h-4.2C15.3 1.5 13 3.9 13 7s2.3 5.5 5.8 5.5H23V1.5zm-3 2.4v6.2h-1.2c-1.8 0-2.9-1.2-2.9-3.1s1.1-3.1 2.9-3.1H20z" />
-              </svg>
-              <span>杜比视界</span>
-            </span>
-            <span class="inline-flex h-6 items-center rounded-md border border-orange-400/50 bg-orange-950/70 px-2 text-orange-200">
-              HDR10+
-            </span>
-            <span class="inline-flex h-6 items-center rounded-md border border-amber-500/45 bg-amber-950/60 px-2 text-amber-200">
-              HDR Vivid
-            </span>
-            <span class="inline-flex h-6 items-center rounded-md border border-white/15 bg-black/35 px-2 font-semibold text-slate-200 tabular-nums">
-              32.5 Mbps
-            </span>
-          </div>
-        </div>
-
-        <!-- 新增中卡：全局隐藏播放源与隐私锁 -->
-        <div class="glass-card flex flex-col justify-between p-6 md:col-span-3">
-          <div>
-            <div class="text-xs font-semibold text-indigo-300">PRIVACY LOCK & TOUCH ID</div>
-            <h3 class="mt-2 text-xl font-bold text-white">全局隐藏播放源 & 触控 ID 隐私锁</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">
-              支持一键将私密播放源设为全局隐藏，未解锁时在首页、搜索、继续观看与观影记录中彻底隐身且跳过后台拉取；内置固定 4 位数字密码格与 macOS 触控 ID 自动解锁，重启应用自动重新锁定，快捷键秒切显隐。
-            </p>
-          </div>
-          <div class="mt-5 flex flex-wrap items-center gap-2 text-xs text-indigo-200/90">
-            <span class="rounded-full bg-indigo-500/15 px-2.5 py-1">macOS 触控 ID 自动解锁</span>
-            <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">4 位数字密码格</span>
-            <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">⌘⇧P / Ctrl+Shift+P</span>
-          </div>
-        </div>
-
-        <!-- 新增全宽卡：离线媒体下载管理 -->
-        <div class="glass-card p-6 md:col-span-6">
-          <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
-            <div class="lg:col-span-7">
-              <div class="text-xs font-semibold text-emerald-300">OFFLINE MEDIA DOWNLOADER</div>
-              <h3 class="mt-2 text-xl font-bold text-white">离线媒体下载 & 断点续传管理</h3>
-              <p class="mt-2 text-sm leading-relaxed text-slate-400">
-                纯 Go 原生多线程下载调度器，严格遵循 Emby / Jellyfin / Plex 服务端下载权限与独立下载 UA；支持 <code>&#36;&#123;initial&#125;</code> 中文首字母等 <code>&#36;&#123;&#125;</code> 自定义保存路径模板、封面右键多季表格 + Shift 连续批量下载、按剧折叠与季胶囊切换，同剧自动合并进度并支持边下边看。
-              </p>
-              <div class="mt-4 flex flex-wrap items-center gap-2 text-xs text-emerald-200/90">
-                <span class="rounded-full bg-emerald-500/15 px-2.5 py-1">Range 断点续传 & 断电 64KB 回退</span>
-                <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">瞬断自动重试</span>
-                <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">磁盘空间预检</span>
-                <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">外挂字幕同下同删 & 空目录清理</span>
-              </div>
+          <div class="mt-6 rounded-2xl border border-white/8 bg-black/30 p-4">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+              <span class="inline-flex h-7 items-center rounded-lg border border-white/25 bg-white/12 px-2.5 text-white">
+                4K UHD
+              </span>
+              <span
+                class="inline-flex h-7 items-center gap-1.5 rounded-lg border border-amber-400/70 bg-gradient-to-br from-[#1c160a] to-[#38290c] px-2.5 text-amber-200 shadow-[0_0_16px_rgba(245,189,54,0.28)]"
+              >
+                <svg class="h-3 w-4 text-yellow-400" viewBox="0 0 24 14" fill="currentColor" aria-hidden="true">
+                  <path d="M1 1.5h4.2C8.7 1.5 11 3.9 11 7s-2.3 5.5-5.8 5.5H1V1.5zm3 2.4v6.2h1.2c1.8 0 2.9-1.2 2.9-3.1s-1.1-3.1-2.9-3.1H4z" />
+                  <path d="M23 1.5h-4.2C15.3 1.5 13 3.9 13 7s2.3 5.5 5.8 5.5H23V1.5zm-3 2.4v6.2h-1.2c-1.8 0-2.9-1.2-2.9-3.1s1.1-3.1 2.9-3.1H20z" />
+                </svg>
+                <span>杜比视界</span>
+              </span>
+              <span class="inline-flex h-7 items-center rounded-lg border border-orange-400/50 bg-orange-950/70 px-2.5 text-orange-200">
+                HDR10+
+              </span>
+              <span class="inline-flex h-7 items-center rounded-lg border border-sky-400/45 bg-sky-950/60 px-2.5 text-sky-200">
+                BD-ISO
+              </span>
             </div>
-            <div class="lg:col-span-5">
-              <div class="rounded-2xl border border-white/10 bg-black/30 p-4 font-mono text-xs text-slate-300">
-                <div class="text-[11px] font-sans font-semibold text-slate-400">路径模板示例（自动按首字母与季归档）</div>
-                <div class="mt-2 rounded-lg border border-white/8 bg-white/[0.03] px-3 py-2 text-indigo-300">
-                  &#36;&#123;initial&#125;/&#36;&#123;title&#125; (&#36;&#123;year&#125;)/Season &#36;&#123;season00&#125;/&#36;&#123;filename&#125;
-                </div>
-                <div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-400">
-                  <span>Z/葬送的芙莉莲 (2023)/Season 01/...</span>
-                  <span class="rounded bg-emerald-500/15 px-1.5 py-0.5 font-sans font-semibold text-emerald-300">已下载</span>
-                </div>
-              </div>
+            <div class="mt-3.5 flex items-center justify-between border-t border-white/6 pt-3 text-[11px] text-slate-400">
+              <span>HEVC Main 10 · 23.976 fps · 并发分片预热</span>
+              <span class="font-semibold text-slate-200 tabular-nums">32.5 Mbps</span>
             </div>
           </div>
         </div>
 
-        <!-- 中卡 3：三端原生桌面集成 -->
-        <div class="glass-card flex flex-col justify-between p-6 md:col-span-3">
+        <!-- 主卡 3：离线下载 & 断点续传 -->
+        <div class="glass-card flex flex-col justify-between p-7">
           <div>
-            <div class="text-xs font-semibold text-violet-300">NATIVE INTEGRATION</div>
-            <h3 class="mt-2 text-xl font-bold text-white">三端原生桌面深度集成</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">
-              零 CGO 原生接入 macOS 灵动岛与控制中心、Windows SMTC、Linux MPRIS2 系统媒体控制，支持封面同步与媒体键切集；支持拖放视频文件与菜单直接打开本地视频播放，内置防息屏、锁屏自动暂停与托盘常驻。
+            <div class="text-xs font-semibold tracking-wide text-emerald-300 uppercase">Offline Downloader</div>
+            <h3 class="mt-1.5 text-xl font-bold text-white">离线下载 & 断点续传</h3>
+            <p class="mt-1.5 text-sm text-slate-400">
+              多线程调度与断电恢复，支持自定义目录模板、外挂字幕同下同删与边下边看。
             </p>
           </div>
-          <div class="mt-5 flex flex-wrap items-center gap-2 text-xs text-violet-300/90">
-            <span class="rounded-full bg-violet-500/15 px-2.5 py-1">灵动岛 / SMTC / MPRIS2</span>
-            <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">拖放视频即播</span>
-            <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">防息屏 & 锁屏暂停</span>
+          <div class="mt-6 rounded-2xl border border-white/8 bg-black/30 p-4">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-200">葬送的芙莉莲 · S01E01.mkv</span>
+              <span class="font-medium text-emerald-300 tabular-nums">68% · 24.8 MB/s</span>
+            </div>
+            <div class="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white/8">
+              <div class="h-full w-[68%] rounded-full bg-gradient-to-r from-indigo-400 via-sky-400 to-emerald-400" />
+            </div>
+            <div class="mt-3 truncate font-mono text-[11px] text-slate-400">
+              &#36;&#123;initial&#125;/&#36;&#123;title&#125; (&#36;&#123;year&#125;)/Season &#36;&#123;season00&#125;/&#36;&#123;filename&#125;
+            </div>
           </div>
         </div>
 
-        <!-- 中卡 4：多线程流媒体加速与首页自由定制 -->
-        <div class="glass-card flex flex-col justify-between p-6 md:col-span-3">
+        <!-- 主卡 4：云同步 & 触控 ID 隐私锁 -->
+        <div class="glass-card flex flex-col justify-between p-7">
           <div>
-            <div class="text-xs font-semibold text-sky-300">STREAMING & CUSTOMIZATION</div>
-            <h3 class="mt-2 text-xl font-bold text-white">多线程并发预热 & 首页自由定制</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">
-              内置本地 HTTP Range 并发分片代理与下一集静默预热，4K Remux 拖动秒出画，远程网盘源自动启用防风控保护；支持首页模块拖拽排序、独立弹窗自定义媒体库排序与显隐，打造专属观影主页。
+            <div class="text-xs font-semibold tracking-wide text-cyan-300 uppercase">Cloud Sync & Privacy</div>
+            <h3 class="mt-1.5 text-xl font-bold text-white">加密云同步 & 触控 ID 隐私锁</h3>
+            <p class="mt-1.5 text-sm text-slate-400">
+              WebDAV / iCloud 跨设备同步与快照回滚，私密播放源支持全局隐身与生物识别解锁。
             </p>
           </div>
-          <div class="mt-5 flex flex-wrap items-center gap-2 text-xs text-sky-300/90">
-            <span class="rounded-full bg-sky-500/15 px-2.5 py-1">Range 并发分片</span>
-            <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">首页模块拖拽</span>
-            <span class="rounded-full bg-white/[0.06] px-2.5 py-1 text-slate-300">媒体库自定义显隐</span>
+          <div class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <div class="rounded-xl border border-white/8 bg-black/30 p-3.5">
+              <div class="flex items-center gap-2 text-xs font-semibold text-cyan-200">
+                <span class="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
+                <span>WebDAV / iCloud</span>
+              </div>
+              <div class="mt-1.5 text-[11px] text-slate-400">AES-256-GCM 加密 · 历史快照</div>
+            </div>
+            <div class="rounded-xl border border-white/8 bg-black/30 p-3.5">
+              <div class="flex items-center gap-2 text-xs font-semibold text-indigo-200">
+                <span class="h-2 w-2 rounded-full bg-indigo-400 shadow-[0_0_8px_#818cf8]" />
+                <span>触控 ID 隐私锁</span>
+              </div>
+              <div class="mt-1.5 text-[11px] text-slate-400">隐藏源彻底隐身 · ⌘⇧P 秒切</div>
+            </div>
           </div>
         </div>
+      </div>
 
-        <!-- 小卡 5：分源独立多刮削源引擎 -->
-        <div class="glass-card p-6 md:col-span-2">
-          <div class="text-xs font-semibold text-emerald-300">SMART MULTI-SCRAPER</div>
-          <h3 class="mt-2 text-xl font-bold text-white">媒体库独立多源刮削</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-400">
-            每个媒体库独立选择刮削源（TMDB / Bangumi / AniList / TVDB / TVmaze / MAL / Fanart.tv）与专属回退顺序；详情页手动识别支持跨源切换纠偏，免 TMDB Key 也能顺畅刮削与写入 NFO。
-          </p>
-        </div>
-
-        <!-- 小卡 6：Bangumi 与跳过 OP/ED -->
-        <div class="glass-card p-6 md:col-span-2">
-          <div class="text-xs font-semibold text-rose-300">ANIME WORKFLOW</div>
-          <h3 class="mt-2 text-xl font-bold text-white">Bangumi 点格子 & 跳过 OP/ED</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-400">
-            播完自动同步 Bangumi 观看进度；自动识别服务端 Marker 与 MKV 章节，支持一键或自动跳过片头片尾、章节列表快速跳转。
-          </p>
-        </div>
-
-        <!-- 小卡 7：隐私与许可 -->
-        <div class="glass-card p-6 md:col-span-2">
-          <div class="text-xs font-semibold text-amber-300">SOURCE AVAILABLE</div>
-          <h3 class="mt-2 text-xl font-bold text-white">源码公开 · 本地隐私优先</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-400">
-            采用 CC BY-NC-ND 4.0 许可协议（署名-非商业性使用-禁止演绎），禁止商用与二改衍生分发；所有凭据加密保存于本机 SQLite，零云端账号绑定、零遥测上报，支持配置导入导出与手动数据库无效记录清理。
-          </p>
-        </div>
+      <!-- 下半部：4 列轻量无底板亮点条（替代厚重小卡，视觉更通透） -->
+      <div class="mt-10 grid grid-cols-1 gap-6 border-t border-white/8 pt-9 sm:grid-cols-2 lg:grid-cols-4">
+        {microHighlights.map((item) => (
+          <div class="flex flex-col gap-2">
+            <span class={`inline-flex w-fit rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${item.color}`}>
+              {item.title}
+            </span>
+            <p class="text-xs leading-relaxed text-slate-400">{item.desc}</p>
+          </div>
+        ))}
       </div>
     </section>
 
