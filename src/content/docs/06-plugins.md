@@ -11,7 +11,7 @@ AniKino 通过轻量化 `.akpkg` 插件包扩展核心能力，插件运行在�
 
 1. **客户端内安装**：打开 **「设置 → 插件与商店 → 官方插件商店」**，一键安装或更新。
 2. **网页商店一键唤起**：访问 [AniKino 插件商店网页](https://ani-kino-plugins-sources.wushuo.top/)，点击任意插件卡片上的 **「一键安装」**，将自动唤起本机 AniKino 客户端弹出确认框完成安装。
-3. **导入本地 `.akpkg` 包**：在 **「设置 → 插件与商店」** 点击 **「导入本地插件包」**，选择下载好的 `.akpkg` 文件即可。
+3. **导入本地 `.akpkg` 包**：在 **「设置 → 插件与商店」** 点击 **「导入本地插件」**，选择从 [插件发布页](https://github.com/wushuo894/ani-kino-plugins/releases) 下载的 `.akpkg` 文件。每个包的 `plugin.json` 中，`version` 是插件版本，`minVersion` 是最低 AniKino 版本。
 
 ## 2. 官方插件一览（16 款）
 
@@ -24,12 +24,22 @@ AniKino 通过轻量化 `.akpkg` 插件包扩展核心能力，插件运行在�
 
 ## 3. 配置插件参数
 
-部分插件支持可选或必填参数（如 Bangumi Access Token、TheTVDB API Key、字幕源 API Key）：
+启用播放源插件后，到 **「播放源管理 → 添加播放源」** 选对应类型，填写连接信息并测试连接。字幕和刮削插件的凭据在 **「设置 → 插件与商店 → 插件参数配置」** 中填写。可以在 **「刮削与媒体」** 启用刮削源，也可在播放源编辑页设置刮削优先级。
 
-- 在 **「设置 → 插件与商店」** 中点击已安装插件的 **「配置」** 按钮；
-- 刮削插件也可以在 **「设置 → 刮削」** 或 **「播放源编辑弹窗」** 中点击右侧齿轮图标直接配置；
-- 所有配置以 `0600` 权限保存在本机插件目录中，不会上传到任何第三方服务器。
+| 类型 | 插件 | 配置要点 |
+| --- | --- | --- |
+| 播放源 | 飞牛影视 | 服务地址、用户名和密码。优先使用兼容接口，登录路由不存在时回退旧版原生接口。原生路径前缀默认为 `v`。 |
+| 播放源 | 极空间 | 在极影视设置中查找媒体库服务地址，使用该服务的账号和密码。 |
+| 播放源 | 夸克网盘 | 填写网盘 Cookie，根目录 FID 默认 `0`。Cookie 过期后需更新。 |
+| 播放源 | IPTV | 填写 M3U、M3U8 或 TXT 订阅地址。线路明确要求时填写 Referer。 |
+| 刮削 | AniList、MyAnimeList（Jikan）、TVmaze | 无需 API Key。AniList 和 MyAnimeList 可选择主标题语言。 |
+| 刮削 | Bangumi | Access Token 可选，可设主标题优先使用原名。 |
+| 刮削 | Fanart.tv | 需要项目 API Key。可按 TMDB 或 TVDB ID 匹配，配置 TMDB 凭据后也可按片名搜索。 |
+| 刮削 | TheTVDB | 需要 v4 API Key。按账号要求填写 PIN，可选择翻译语言。 |
+| 字幕 | Assrt、Jimaku | 分别需要个人 Token、账号 API Key。Jimaku 主要提供日语原文字幕。 |
+| 字幕 | OpenSubtitles、SubDL | 均需要 API Key。OpenSubtitles 默认语言为 `zh-cn,zh-tw,en,ja`，SubDL 默认为 `ZH,EN`。 |
+| 主题 | 黑金影院、樱吹雪 | 启用后随应用浅色或深色外观生效。 |
 
-## 4. 开源仓库
+## 4. 源码与开发
 
-官方插件源码与打包脚本均托管在 [wushuo894/ani-kino-plugins](https://github.com/wushuo894/ani-kino-plugins)，欢迎参考现有插件结构开发自己的媒体源、刮削源、字幕源或主题。
+各插件的配置详情、入口脚本和打包命令见 [官方插件仓库](https://github.com/wushuo894/ani-kino-plugins)。开发自己的插件可以从 [插件开发指南](/docs/plugin-dev) 开始。

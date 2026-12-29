@@ -48,15 +48,16 @@ ani-kino-plugin-demo/
 ```
 
 - `type` 支持 4 种类型：`source`（媒体源）、`scraper`（刮削源）、`subtitle`（字幕源）、`theme`（主题）。
-- `params.fields` 支持 `text`、`password`、`url`、`switch` 字段类型，客户端会自动生成统一风格的配置弹窗并将值以 `0600` 权限保存在本机，通过 `req.config` 注入插件。
+- `params.fields` 支持 `text`、`password`、`url`、`switch`、`select` 字段类型，客户端按字段生成配置表单。刮削及字幕插件从 `req.config` 读取参数，播放源插件从各自的 `src` 读取连接配置。
 
 ## 3. 宿主提供的内置 API（`anikino.*`）
 
 | API | 用途说明 |
 | --- | --- |
-| `anikino.http.request(opts)` | 受控 HTTP 请求（自动遵循全局/源代理策略，并强制锁定宿主 `User-Agent`） |
-| `anikino.crypto.*` | `md5` / `sha256` / `hmac` / `base64` / `rsa` / `aes` / `uuid` |
-| `anikino.kv.get(k)` / `set(k, v)` | 按插件隔离的本地轻量持久化缓存（适合存登录 Token） |
+| `anikino.http.request(opts)` | 使用宿主代理设置，接收 `method`、`url`、`headers`、`body`、`timeoutMs` 等字段。声明 `permissions: ["http"]` 后可用。 |
+| `anikino.http.failStatus(code, message)` | 报告上游 HTTP 状态及错误信息，交由宿主处理。 |
+| `anikino.crypto.*` | 提供 `md5`、`sha256`、`hmacSha256`、`base64Encode`、`base64Decode`、`rsaEncryptPKCS1`、`aesCbcEncrypt`、`aesCbcDecrypt` 和 `uuid`。 |
+| `anikino.kv.get(k)` / `set(k, v)` / `delete(k)` | 按插件隔离的本地轻量持久化缓存（适合存登录 Token） |
 | `anikino.imageProxyUrl(sourceId, url)` | 将需鉴权或防盗链的远端图片转为本机代理缓存地址 |
 | `anikino.log.info / warn / error` | 写入客户端本地日志文件，便于调试排错 |
 
@@ -64,20 +65,32 @@ ani-kino-plugin-demo/
 
 ### 刮削源插件（`type: "scraper"`）
 - `search(req)`：按 `{ query, year, mediaType, language, config }` 返回候选作品数组 `[{ externalId, title, originalTitle, year, mediaType, rating, posterUrl, overview }]`。
-- `getDetail(req)`：按 `{ externalId, mediaType, language, config }` 返回完整作品元数据与 `episodes` 分集列表，图片下载与 NFO 写入由宿主统一完成。
+- `getDetail(req)`：按 `{ externalId, mediaType, language, config, episodes }` 返回作品元数据及可用的分集详情，入参中的 `episodes` 是宿主提供的分集提示，图片下载与 NFO 写入由宿主统一完成。
 
 ### 字幕源插件（`type: "subtitle"`）
-- `search(req)`：按 `{ query, tmdbId, season, episode, language, config }` 返回字幕候选列表 `[{ id, title, language, format, downloads, score }]`。
-- `resolveDownload(req)`：按 `{ id, config }` 返回真实下载地址 `{ url, headers, filename }`，下载与 ZIP 自动解压挑选由宿主统一完成。
+- `search(req)` 接收 `query`、`tmdbId`、`season`、`episode`、`mediaType`、`language` 和 `config`，返回字幕候选。已有直链时可在候选中返回 `downloadUrl` 和可选 `headers`。
+- `resolveDownload(req)` 用于候选只有 ID 的情况，返回 `{ url, headers? }`。下载及 ZIP 内字幕匹配由宿主处理。
 
 ### 媒体源插件（`type: "source"`）
-实现 `testConnection`、`listShelves`、`listShelfItems`、`searchItems`、`getPlayDetail`、`resolveStream` 等钩子（可参考官方 [飞牛影视 / 夸克网盘 / IPTV 插件源码](https://github.com/wushuo894/ani-kino-plugins)）。
+通过 `module.exports` 提供 `testConnection(src)` 和 `getPlayDetail(src, itemID)`。按插件实际实现声明 `capabilities`。
+
+| 能力 | 导出方法 |
+| --- | --- |
+| `shelf`、`shelfPaging` | `listHomeShelves`、`listShelfItemsPage` |
+| `shelfKeyword`、`shelfFilters` | `queryShelfPage(src, shelfID, ascending, start, filter, session)` |
+| `shelfFolders`、`shelfCollections` | `browseShelfFolder`、`listShelfCollections` 和 `listScopedCollectionPage` |
+| `search`、`boundedSearch` | `searchItems(src, keyword, limit)`，声明 `boundedSearch` 时遵守候选上限 |
+| `workSummary`、`similarItems`、`workCollection` | `getWorkSummary`、`listSimilarItems`、`listWorkCollection` |
+| `resolve`、`imageHeaders` | `resolveStream`、`getImageHeaders` |
+
+作品页返回 `{ items, start, total, nextStart }`，到达末页时将 `nextStart` 设为 `0`。本页经客户端过滤后可能为空，只要原始数据仍有后续页，就应返回有效的下一页偏移。官方 IPTV 的 `playlistIndex` 由宿主实现，入口脚本保留空导出。其他播放源插件可参考 [官方插件源码](https://github.com/wushuo894/ani-kino-plugins)。
 
 ### 主题插件（`type: "theme"`）
-无需 JS，仅需 `plugin.json`（`"entry": "theme.css"`）与 `theme.css`，通过覆盖 `:root` 与 `[data-theme="light"]` CSS 变量实现深浅色双适配换肤。
+
+通过 `plugin.json` 的 `"style": "theme.css"` 指定样式文件。在 `:root[data-plugin-theme="插件 ID"]` 下声明主题变量，通过 `[data-appearance="dark"]` 为同一主题补充深色样式。
 
 ## 5. 打包测试与上架官方商店
 
-1. 将插件目录内文件打包为 ZIP 并改名为 `<plugin-id>.akpkg`（确保 `plugin.json` 位于压缩包根目录）。
-2. 在 AniKino 中进入 **「设置 → 插件与商店 → 导入本地插件包」** 即可热加载测试，修改代码后可点击 **「重载」** 即时生效。
+1. 将插件文件打包成 `.akpkg`，确保 `plugin.json` 位于 ZIP 根目录。官方仓库可运行 `pnpm build`，生成物位于 `dist/`。
+2. 在 AniKino 中进入 **「设置 → 插件与商店 → 导入本地插件」** 导入测试。修改代码后重新打包导入。
 3. 发布 GitHub Release 上传 `.akpkg` 后，向 [ani-kino-plugins-sources](https://github.com/wushuo894/ani-kino-plugins-sources) 提交 PR 在 `plugins.json` 中登记条目，合并后将自动出现在客户端内置商店与 [网页版插件商店](https://ani-kino-plugins-sources.wushuo.top/)。

@@ -126,42 +126,26 @@ function isAmd64Name(name: string): boolean {
   return /(?:^|[-_.])(amd64|x64|x86_64)(?:[-_.]|$)/.test(name)
 }
 
-function isAuxiliaryFile(name: string): boolean {
-  return /\.(sig|asc|sha256|sha512|txt|json|yml|yaml|blockmap)$/i.test(name)
+// 底部平台卡片优先匹配访客当前平台的架构，跨平台浏览时使用该平台的默认架构。
+function downloadArch(platform: PlatformKey): ArchKey {
+  if (platform === 'macos') return 'arm64'
+  return detectedPlatform.value === platform ? detectedArch.value : 'amd64'
 }
 
+// 只匹配当前平台和架构的主程序附件，缺少安装包时打开正式版本列表。
 function findAssetUrl(platform: PlatformKey): string {
-  const list = assets.value.filter((a) => !isAuxiliaryFile(a.name))
-  if (list.length === 0) return RELEASES_URL
-  const lower = (s: string) => s.toLowerCase()
-  const preferArm = platform === 'macos' ? true : detectedPlatform.value === platform && detectedArch.value === 'arm64'
-  const matchesPreferredArch = (name: string) => (preferArm ? isArm64Name(name) : isAmd64Name(name))
-  const matchesOtherArch = (name: string) => (preferArm ? isAmd64Name(name) : isArm64Name(name))
-
-  if (platform === 'macos') {
-    const match =
-      list.find((a) => lower(a.name).endsWith('.dmg') && isArm64Name(lower(a.name))) ||
-      list.find((a) => lower(a.name).endsWith('.dmg')) ||
-      list.find((a) => (lower(a.name).includes('darwin') || lower(a.name).includes('macos')) && isArm64Name(lower(a.name))) ||
-      list.find((a) => lower(a.name).includes('darwin') || lower(a.name).includes('macos'))
-    return match?.browser_download_url || RELEASES_URL
+  const matchArch = downloadArch(platform) === 'arm64' ? isArm64Name : isAmd64Name
+  const matchingAssets = assets.value.filter(asset => matchArch(asset.name.toLowerCase()))
+  const platformFormats: Record<PlatformKey, RegExp[]> = {
+    macos: [/\.dmg$/i, /(?:darwin|macos).*\.tar\.gz$/i],
+    windows: [/\.(exe|msi)$/i, /windows.*\.tar\.gz$/i],
+    linux: [/\.deb$/i, /\.rpm$/i, /linux.*\.tar\.gz$/i],
   }
-  if (platform === 'windows') {
-    const isWinInstaller = (n: string) => n.endsWith('.exe') || n.endsWith('.msi')
-    const match =
-      list.find((a) => isWinInstaller(lower(a.name)) && matchesPreferredArch(lower(a.name))) ||
-      list.find((a) => isWinInstaller(lower(a.name)) && !matchesOtherArch(lower(a.name))) ||
-      list.find((a) => (lower(a.name).includes('windows') || lower(a.name).includes('win')) && matchesPreferredArch(lower(a.name))) ||
-      list.find((a) => isWinInstaller(lower(a.name)))
-    return match?.browser_download_url || RELEASES_URL
+  for (const format of platformFormats[platform]) {
+    const asset = matchingAssets.find(asset => format.test(asset.name))
+    if (asset) return asset.browser_download_url
   }
-  const isLinuxPkg = (n: string) => n.endsWith('.appimage') || n.endsWith('.deb') || n.endsWith('.rpm')
-  const match =
-    list.find((a) => isLinuxPkg(lower(a.name)) && matchesPreferredArch(lower(a.name))) ||
-    list.find((a) => isLinuxPkg(lower(a.name)) && !matchesOtherArch(lower(a.name))) ||
-    list.find((a) => lower(a.name).includes('linux') && matchesPreferredArch(lower(a.name))) ||
-    list.find((a) => isLinuxPkg(lower(a.name)) || lower(a.name).includes('linux'))
-  return match?.browser_download_url || RELEASES_URL
+  return RELEASES_URL
 }
 
 const primaryMeta = computed(() => {
@@ -169,13 +153,13 @@ const primaryMeta = computed(() => {
     case 'windows':
       return {
         label: '下载 Windows 版',
-        sub: 'Windows 10 / 11 (x64) · 原生 D3D11 渲染',
+        sub: `Windows 10 / 11 · ${detectedArch.value === 'arm64' ? 'ARM64' : 'x64'}`,
         url: findAssetUrl('windows'),
       }
     case 'linux':
       return {
         label: '下载 Linux 版',
-        sub: 'AppImage / DEB (x64) · 原生 OpenGL',
+        sub: `DEB / RPM · ${detectedArch.value === 'arm64' ? 'ARM64' : 'x86_64'}`,
         url: findAssetUrl('linux'),
       }
     default:
@@ -192,14 +176,14 @@ const platformCards = computed(() => [
     key: 'macos' as PlatformKey,
     name: 'macOS',
     arch: 'Apple Silicon (arm64)',
-    desc: '沉浸式毛玻璃标题栏 · VideoToolbox 硬解 · 莫奈取色',
+    desc: 'AVPlayer / libmpv 双内核 · VideoToolbox 硬解',
     icon: Apple,
     url: findAssetUrl('macos'),
   },
   {
     key: 'windows' as PlatformKey,
     name: 'Windows',
-    arch: 'Windows 10 / 11 (x64)',
+    arch: 'Windows 10 / 11 · x64 / ARM64',
     desc: '原生 D3D11 + gpu-next 满血 Anime4K · HDR 色调映射',
     icon: Monitor,
     url: findAssetUrl('windows'),
@@ -207,8 +191,8 @@ const platformCards = computed(() => [
   {
     key: 'linux' as PlatformKey,
     name: 'Linux',
-    arch: 'x86_64 通用构建',
-    desc: '同进程 libmpv OpenGL 内嵌 · 轻量零依赖体验',
+    arch: 'x86_64 / ARM64',
+    desc: 'libmpv 内嵌播放 · 提供 DEB、RPM 和压缩包',
     icon: Terminal,
     url: findAssetUrl('linux'),
   },

@@ -31,7 +31,7 @@ const scenes: ShowcaseScene[] = [
   {
     id: 'player',
     label: '沉浸播放',
-    caption: 'libmpv 硬件解码 · Anime4K 高清超分与 60fps 独立弹幕',
+    caption: '播放画质控制 · 独立弹幕 · 音轨与字幕切换',
     avif: '/screenshots/hero-player.avif',
     webp: '/screenshots/hero-player.webp',
     alt: 'AniKino 播放页 Anime4K 超分与弹幕实机预览',

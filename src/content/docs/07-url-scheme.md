@@ -10,7 +10,7 @@ AniKino 在系统层注册了 `anikino://` 自定义协议，方便从浏览器�
 
 ## 1. 作品直达与时间点分享
 
-在作品详情页点击 **「分享」** 按钮，或在播放器顶部栏点击 **「分享」** 按钮，可弹出分享窗口一键生成通用链接、复制推荐文案或直接唤起 Telegram 等平台发送。
+在作品详情页的「更多」菜单或播放器顶部栏选择「分享」，可复制作品链接。播放时可勾选「附带当前时间点」，让接收方打开对应分集并跳到指定秒数。
 
 - **按 Bangumi ID 直接打开作品详情页**：
 ```text
@@ -27,11 +27,11 @@ anikino://open?tmdbId=209867&type=series&season=1&episode=7
 anikino://open?tmdbId=209867&type=series&season=1&episode=7&pos=532
 ```
 
-> 跨设备定位原理：打开 `tmdbId` / `bangumiId` 链接时，AniKino 会先在本地索引库查找，再并发调用 Emby / Jellyfin 原生外部 ID 接口精准匹配。
+> 跨设备打开时，AniKino 会在当前可见的播放源中查找作品。能否按外部 ID 匹配取决于来源提供的数据，找不到匹配时无法直接播放。
 
 ## 2. 直链播放
 
-适合从网页脚本、ANI-RSS 或第三方工具直接调用内置 `libmpv` 播放任意视频流或本地文件：
+可从网页脚本、ANI-RSS 或第三方工具唤起 AniKino 播放视频直链或本地文件。播放沿用客户端的首选内核，格式与画质选项取决于该内核。
 
 ```text
 anikino://play?url=https%3A%2F%2Fexample.com%2Fvideo.mkv&title=%E8%8A%99%E8%8E%89%E8%8E%B2&sub=https%3A%2F%2Fexample.com%2Fsub.ass&pos=92.5&preset=anime4k
@@ -41,9 +41,9 @@ anikino://play?url=https%3A%2F%2Fexample.com%2Fvideo.mkv&title=%E8%8A%99%E8%8E%8
 | --- | --- |
 | `url` | 必填，视频直链或本地文件路径（需 URL 编码） |
 | `title` | 可选，播放器显示的标题 |
-| `sub` | 可选，外挂字幕地址 |
+| `sub` | 可选，外挂字幕地址（需 URL 编码） |
 | `pos` | 可选，起始播放秒数 |
-| `preset` | 可选，画质预设 ID |
+| `preset` | 可选，画质预设 ID，例如 `original` 或 `anime4k`。Anime4K 由 libmpv 提供。 |
 
 ## 3. 搜索与页面直达
 

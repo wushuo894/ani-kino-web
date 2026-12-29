@@ -13,7 +13,7 @@ order: 1
 | --- | --- | --- | --- |
 | **macOS** | Apple Silicon (`darwin/arm64`) | `anikino-*-arm64.dmg` | macOS 13 及以上 |
 | **Windows** | `windows/amd64` / `windows/arm64` | NSIS 安装包（`.exe`） | Windows 10 / 11 |
-| **Linux** | `linux/amd64` / `linux/arm64` | Linux 发行压缩包（`.tar.gz` / 桌面二进制） | 主流 X11 / Wayland 桌面环境 |
+| **Linux** | `linux/amd64` / `linux/arm64` | `.deb`、`.rpm` 或 `.tar.gz` | 主流 X11 / Wayland 桌面环境 |
 
 ### macOS 首次打开提示「已损坏」或「无法验证开发者」
 
@@ -23,15 +23,26 @@ order: 1
 xattr -dr com.apple.quarantine /Applications/AniKino.app
 ```
 
-## 2. 初始化播放内核（libmpv）
+## 2. 选择播放内核
 
-AniKino 内置纯 Go 零 CGO 的 **libmpv** 播放内核，并支持 Anime4K 实时超分着色器：
+> macOS 的 v1.0.6 及更早正式版使用 libmpv。AVPlayer 内核切换与 MetalFX 的首发版本以 [GitHub Releases 的更新日志](https://github.com/wushuo894/ani-kino/releases) 为准。可在「设置 → 关于」查看已安装的版本。
 
-1. 首次进入 **「设置 → 播放内核」**，点击 **「一键下载播放组件」**，自动拉取适配当前系统的 `libmpv`、Anime4K 着色器与默认字体。
-2. 如遇 GitHub 下载较慢，可先在 **「设置 → 网络与缓冲」** 中配置全局代理或下载加速代理后再试。
-3. 你也可以随时点击 **「手动指定 libmpv 路径」** 或 **「导入着色器」** 复用系统已有的 `libmpv`。
+- **macOS** 默认使用系统 **AVPlayer**。在 **「设置 → 内核与画质 → 首选播放内核」** 可切换为 **libmpv**，保存后下次起播生效。播放需要转封装的 MKV 时，可在同一页下载 **FFmpeg** 等辅助组件。
+- **Windows 和 Linux** 使用 **libmpv**。Windows 可在 **「内核与画质」** 一键下载或手动导入对应组件。Linux 可复用系统的 `libmpv.so.2`，例如在 Debian / Ubuntu 上安装 `libmpv2`。
+- 下载组件较慢时，可在 **「设置 → 网络与缓冲」** 检查全局代理和直连设置。两种内核的画质选项见 [播放、画质与弹幕](/docs/playback-danmaku)。
 
 > 提示：AniKino 支持直接拖放视频文件、`.strm` 或蓝光 `.iso` 原盘到主窗口立即播放，也支持通过系统右键「打开方式」唤起。
+
+### 组件离线导入
+
+如果一键下载失败，打开 **「设置 → 内核与画质 → 手动导入」**，在「离线资源与手动导入」里打开对应的下载链接，再用组件卡片上的按钮导入文件。
+
+| 组件 | 安装位置 |
+| --- | --- |
+| FFmpeg | 使用「导入 FFmpeg」。用于 AVPlayer 的 MKV 转封装、图形字幕解码和进度条缩略图。 |
+| 字幕兜底字体 | 使用「导入字体」，用于播放缺少相应字体的字幕。 |
+| libmpv、Anime4K | 使用「导入内核」或「导入着色器」。在 AVPlayer 模式下可切到「全部组件」查看。 |
+| libass | 在 AVPlayer 的「引擎与辅助组件」使用一键补全。该组件负责 ASS / SSA 样式与特效。 |
 
 ## 3. 添加第一个播放源
 
