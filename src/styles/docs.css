@@ -1,6 +1,68 @@
-/* AniKino 使用文档正文排版样式（暗夜影院玻璃风格） */
+/* AniKino 使用文档正文排版样式（浅色 / 深色双主题适配） */
+:root {
+  --docs-ink: #334155;
+  --docs-heading: #0f172a;
+  --docs-heading-sub: #1e293b;
+  --docs-border: rgba(15, 23, 42, 0.09);
+  --docs-link: #4f46e5;
+  --docs-link-hover: #4338ca;
+  --docs-link-underline: rgba(79, 70, 229, 0.35);
+  --docs-quote-bg: rgba(99, 102, 241, 0.06);
+  --docs-quote-ink: #334155;
+  --docs-code-bg: rgba(15, 23, 42, 0.06);
+  --docs-code-border: rgba(15, 23, 42, 0.08);
+  --docs-code-ink: #1e293b;
+  --docs-pre-bg: #f1f5f9;
+  --docs-pre-border: rgba(15, 23, 42, 0.09);
+  --docs-pre-ink: #1e293b;
+  --docs-copy-bg: rgba(255, 255, 255, 0.88);
+  --docs-copy-border: rgba(15, 23, 42, 0.12);
+  --docs-copy-ink: #334155;
+  --docs-copy-hover-bg: rgba(99, 102, 241, 0.12);
+  --docs-copy-hover-ink: #4338ca;
+  --docs-table-bg: rgba(15, 23, 42, 0.015);
+  --docs-thead-bg: rgba(15, 23, 42, 0.04);
+  --docs-try-bg: rgba(99, 102, 241, 0.08);
+  --docs-try-border: rgba(99, 102, 241, 0.28);
+  --docs-try-ink: #4338ca;
+  --docs-try-hover-bg: rgba(99, 102, 241, 0.16);
+  --docs-try-hover-ink: #312e81;
+  --docs-toc-active: #4f46e5;
+}
+
+:root[data-theme="dark"] {
+  --docs-ink: #cbd5e1;
+  --docs-heading: #f8fafc;
+  --docs-heading-sub: #f1f5f9;
+  --docs-border: rgba(255, 255, 255, 0.08);
+  --docs-link: #818cf8;
+  --docs-link-hover: #a5b4fc;
+  --docs-link-underline: rgba(129, 140, 248, 0.38);
+  --docs-quote-bg: rgba(99, 102, 241, 0.08);
+  --docs-quote-ink: #cbd5e1;
+  --docs-code-bg: rgba(148, 163, 184, 0.14);
+  --docs-code-border: rgba(255, 255, 255, 0.07);
+  --docs-code-ink: #e2e8f0;
+  --docs-pre-bg: #0d121d;
+  --docs-pre-border: rgba(255, 255, 255, 0.09);
+  --docs-pre-ink: #e2e8f0;
+  --docs-copy-bg: rgba(15, 23, 42, 0.85);
+  --docs-copy-border: rgba(255, 255, 255, 0.14);
+  --docs-copy-ink: #cbd5e1;
+  --docs-copy-hover-bg: rgba(99, 102, 241, 0.28);
+  --docs-copy-hover-ink: #ffffff;
+  --docs-table-bg: rgba(255, 255, 255, 0.015);
+  --docs-thead-bg: rgba(255, 255, 255, 0.04);
+  --docs-try-bg: rgba(99, 102, 241, 0.14);
+  --docs-try-border: rgba(129, 140, 248, 0.35);
+  --docs-try-ink: #c7d2fe;
+  --docs-try-hover-bg: rgba(99, 102, 241, 0.28);
+  --docs-try-hover-ink: #ffffff;
+  --docs-toc-active: #a5b4fc;
+}
+
 .docs-prose {
-  color: #cbd5e1;
+  color: var(--docs-ink);
   font-size: 15px;
   line-height: 1.8;
   word-break: break-word;
@@ -14,11 +76,11 @@
   margin-top: 2.25rem;
   margin-bottom: 0.9rem;
   padding-bottom: 0.55rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--docs-border);
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: -0.015em;
-  color: #f8fafc;
+  color: var(--docs-heading);
   scroll-margin-top: 6rem;
 }
 
@@ -27,7 +89,7 @@
   margin-bottom: 0.65rem;
   font-size: 1.08rem;
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--docs-heading-sub);
   scroll-margin-top: 6rem;
 }
 
@@ -37,21 +99,21 @@
 }
 
 .docs-prose strong {
-  color: #f8fafc;
+  color: var(--docs-heading);
   font-weight: 600;
 }
 
 .docs-prose a {
-  color: #818cf8;
+  color: var(--docs-link);
   text-decoration: underline;
-  text-decoration-color: rgba(129, 140, 248, 0.38);
+  text-decoration-color: var(--docs-link-underline);
   text-underline-offset: 3px;
   transition: color 0.16s ease, text-decoration-color 0.16s ease;
 }
 
 .docs-prose a:hover {
-  color: #a5b4fc;
-  text-decoration-color: rgba(165, 180, 252, 0.75);
+  color: var(--docs-link-hover);
+  text-decoration-color: currentColor;
 }
 
 .docs-prose ul,
@@ -83,8 +145,8 @@
   padding: 0.9rem 1.1rem;
   border-left: 3px solid #6366f1;
   border-radius: 0 12px 12px 0;
-  background: rgba(99, 102, 241, 0.08);
-  color: #cbd5e1;
+  background: var(--docs-quote-bg);
+  color: var(--docs-quote-ink);
 }
 
 .docs-prose blockquote p {
@@ -94,9 +156,9 @@
 .docs-prose :not(pre) > code {
   padding: 0.16rem 0.42rem;
   border-radius: 6px;
-  background: rgba(148, 163, 184, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  color: #e2e8f0;
+  background: var(--docs-code-bg);
+  border: 1px solid var(--docs-code-border);
+  color: var(--docs-code-ink);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.86em;
 }
@@ -106,11 +168,17 @@
   margin: 1.15rem 0;
   padding: 1rem 1.15rem;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  background: #0d121d !important;
+  border: 1px solid var(--docs-pre-border);
+  background: var(--docs-pre-bg) !important;
+  color: var(--docs-pre-ink);
   overflow-x: auto;
   font-size: 13px;
   line-height: 1.65;
+}
+
+:root[data-theme="dark"] .docs-prose .astro-code,
+:root[data-theme="dark"] .docs-prose .astro-code span {
+  color: var(--shiki-dark) !important;
 }
 
 .docs-prose pre code {
@@ -127,9 +195,9 @@
   right: 9px;
   padding: 4px 9px;
   border-radius: 7px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(15, 23, 42, 0.85);
-  color: #cbd5e1;
+  border: 1px solid var(--docs-copy-border);
+  background: var(--docs-copy-bg);
+  color: var(--docs-copy-ink);
   font-size: 11.5px;
   font-weight: 500;
   cursor: pointer;
@@ -137,9 +205,9 @@
 }
 
 .docs-code-copy:hover {
-  border-color: rgba(129, 140, 248, 0.55);
-  color: #fff;
-  background: rgba(99, 102, 241, 0.24);
+  border-color: rgba(99, 102, 241, 0.55);
+  color: var(--docs-copy-hover-ink);
+  background: var(--docs-copy-hover-bg);
 }
 
 .docs-table-wrap {
@@ -147,8 +215,8 @@
   margin: 1.25rem 0;
   overflow-x: auto;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid var(--docs-border);
+  background: var(--docs-table-bg);
 }
 
 .docs-prose table {
@@ -157,7 +225,7 @@
   border-collapse: collapse;
   font-size: 13.5px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--docs-border);
   overflow: hidden;
 }
 
@@ -168,7 +236,7 @@
 }
 
 .docs-prose thead {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--docs-thead-bg);
 }
 
 .docs-prose th,
@@ -178,7 +246,7 @@
   vertical-align: top;
   word-break: normal;
   overflow-wrap: break-word;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid var(--docs-border);
 }
 
 .docs-prose td:not(:last-child) {
@@ -186,7 +254,7 @@
 }
 
 .docs-prose th {
-  color: #f1f5f9;
+  color: var(--docs-heading-sub);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -198,7 +266,7 @@
 .docs-prose hr {
   margin: 2rem 0;
   border: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--docs-border);
 }
 
 /* 文档内 anikino:// 一键体验按钮条 */
@@ -215,9 +283,9 @@
   gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(129, 140, 248, 0.35);
-  background: rgba(99, 102, 241, 0.14);
-  color: #c7d2fe;
+  border: 1px solid var(--docs-try-border);
+  background: var(--docs-try-bg);
+  color: var(--docs-try-ink);
   font-size: 12.5px;
   font-weight: 600;
   text-decoration: none;
@@ -225,14 +293,14 @@
 }
 
 .docs-prose a.docs-try-btn:hover {
-  border-color: rgba(129, 140, 248, 0.65);
-  background: rgba(99, 102, 241, 0.28);
-  color: #ffffff;
+  border-color: rgba(99, 102, 241, 0.55);
+  background: var(--docs-try-hover-bg);
+  color: var(--docs-try-hover-ink);
   transform: translateY(-1px);
 }
 
 /* 右侧 TOC 当前章节高亮 */
 .toc-link.is-active {
-  color: #a5b4fc;
+  color: var(--docs-toc-active);
   font-weight: 600;
 }

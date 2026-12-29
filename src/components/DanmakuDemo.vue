@@ -190,8 +190,8 @@ onBeforeUnmount(() => {
           class="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors"
           :class="
             enabled
-              ? 'border-indigo-400/40 bg-indigo-500/20 text-indigo-200'
-              : 'border-white/10 bg-white/[0.04] text-slate-400'
+              ? 'border-indigo-500/35 bg-indigo-500/12 text-indigo-700 dark:border-indigo-400/40 dark:bg-indigo-500/20 dark:text-indigo-200'
+              : 'border-slate-900/10 bg-slate-900/[0.04] text-slate-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-400'
           "
           @click="enabled = !enabled"
         >
@@ -204,8 +204,8 @@ onBeforeUnmount(() => {
           class="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors"
           :class="
             bilingualSub
-              ? 'border-sky-400/40 bg-sky-500/20 text-sky-200'
-              : 'border-white/10 bg-white/[0.04] text-slate-400'
+              ? 'border-sky-500/35 bg-sky-500/12 text-sky-700 dark:border-sky-400/40 dark:bg-sky-500/20 dark:text-sky-200'
+              : 'border-slate-900/10 bg-slate-900/[0.04] text-slate-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-400'
           "
           @click="bilingualSub = !bilingualSub"
         >
@@ -213,9 +213,9 @@ onBeforeUnmount(() => {
           {{ bilingualSub ? '双语字幕：开' : '双语字幕：关' }}
         </button>
 
-        <label class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-slate-300">
+        <label class="inline-flex items-center gap-2 rounded-full border border-slate-900/10 bg-slate-900/[0.04] px-3 py-1.5 text-xs text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300">
           <span>不透明度 {{ opacity }}%</span>
-          <input v-model.number="opacity" type="range" min="25" max="100" class="w-16 accent-indigo-400" />
+          <input v-model.number="opacity" type="range" min="25" max="100" class="w-16 accent-indigo-600 dark:accent-indigo-400" />
         </label>
       </div>
 
@@ -225,11 +225,11 @@ onBeforeUnmount(() => {
           type="text"
           maxlength="36"
           placeholder="发一条弹幕试试看..."
-          class="h-8 flex-1 rounded-full border border-white/12 bg-black/35 px-3.5 text-xs text-white placeholder-slate-500 outline-none focus:border-indigo-400/60"
+          class="h-8 flex-1 rounded-full border border-slate-900/12 bg-white/90 px-3.5 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-indigo-500/60 dark:border-white/12 dark:bg-black/35 dark:text-white dark:placeholder-slate-500 dark:focus:border-indigo-400/60"
         />
         <button
           type="submit"
-          class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-500 text-white transition-colors hover:bg-indigo-400"
+          class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-white transition-colors hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400"
           title="发送测试弹幕"
         >
           <Send class="h-3.5 w-3.5" />

@@ -18,7 +18,22 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#090c12" />
+    <meta id="themeColorMeta" name="theme-color" content="#f8fafc" />
+    <script is:inline>
+      // 首屏渲染前同步解析主题（默认跟随系统），避免浅色/深色闪烁。
+      ;(function () {
+        var key = 'anikino-web:theme'
+        var saved = ''
+        try {
+          saved = localStorage.getItem(key) || ''
+        } catch (e) {}
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        var resolved = saved === 'light' || saved === 'dark' ? saved : prefersDark ? 'dark' : 'light'
+        document.documentElement.dataset.theme = resolved
+        var meta = document.getElementById('themeColorMeta')
+        if (meta) meta.setAttribute('content', resolved === 'dark' ? '#090c12' : '#f8fafc')
+      })()
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -33,27 +48,66 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
-  <body class="selection:bg-indigo-500/30 selection:text-indigo-100">
-    <!-- 莫奈氛围光晕背景层 -->
-    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+  <body class="selection:bg-indigo-500/20 selection:text-indigo-900 dark:selection:bg-indigo-500/30 dark:selection:text-indigo-100">
+    <!-- 顶部氛围光晕背景层（浅色模式下保持轻盈柔和） -->
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden opacity-55 dark:opacity-100" aria-hidden="true">
       <div
         class="ambient-orb absolute -top-40 left-1/2 h-[560px] w-[820px] -translate-x-1/2 rounded-full blur-[130px]"
-        style="background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, rgba(56, 189, 248, 0.14) 45%, transparent 72%);"
+        style="background: radial-gradient(circle, rgba(99, 102, 241, 0.24) 0%, rgba(56, 189, 248, 0.14) 45%, transparent 72%);"
       />
       <div
         class="ambient-orb-delayed absolute top-[42vh] -left-44 h-[460px] w-[520px] rounded-full blur-[140px]"
-        style="background: radial-gradient(circle, rgba(139, 92, 246, 0.16) 0%, transparent 70%);"
+        style="background: radial-gradient(circle, rgba(139, 92, 246, 0.14) 0%, transparent 70%);"
       />
       <div
         class="ambient-orb absolute top-[68vh] -right-40 h-[500px] w-[560px] rounded-full blur-[140px]"
-        style="background: radial-gradient(circle, rgba(14, 165, 233, 0.14) 0%, transparent 70%);"
+        style="background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, transparent 70%);"
       />
     </div>
 
     <slot />
 
-    <!-- 全局微交互：Bento 卡片鼠标高光 + 滚动入场渐显 + Hero 窗口滚动展平 -->
+    <!-- 全局微交互：主题切换 + Bento 卡片鼠标高光 + 滚动入场渐显 + Hero 窗口滚动展平 -->
     <script>
+      // 0. 浅色 / 深色主题切换与系统外观联动
+      const THEME_KEY = 'anikino-web:theme'
+      const applyTheme = (theme: 'light' | 'dark', persist: boolean) => {
+        document.documentElement.dataset.theme = theme
+        const meta = document.getElementById('themeColorMeta')
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#090c12' : '#f8fafc')
+        if (persist) {
+          try {
+            localStorage.setItem(THEME_KEY, theme)
+          } catch {}
+        }
+        document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+          btn.setAttribute('aria-label', theme === 'dark' ? '切换为浅色模式' : '切换为深色模式')
+          btn.setAttribute('title', theme === 'dark' ? '切换为浅色模式' : '切换为深色模式')
+        })
+      }
+
+      const initTheme = (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light') as 'light' | 'dark'
+      applyTheme(initTheme, false)
+
+      document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cur = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
+          applyTheme(cur === 'dark' ? 'light' : 'dark', true)
+        })
+      })
+
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+          let saved = ''
+          try {
+            saved = localStorage.getItem(THEME_KEY) || ''
+          } catch {}
+          if (!saved) {
+            applyTheme(e.matches ? 'dark' : 'light', false)
+          }
+        })
+      }
+
       // 1. Bento 卡片鼠标跟随微光
       document.querySelectorAll<HTMLElement>('.glass-card').forEach((card) => {
         card.addEventListener('pointermove', (e) => {

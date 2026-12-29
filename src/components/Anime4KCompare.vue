@@ -50,15 +50,15 @@ function onPointerUp() {
   <div class="glass-card p-5 sm:p-6">
     <!-- 顶部控制条 -->
     <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2 text-xs text-slate-300">
-        <Sparkles class="h-4 w-4 text-indigo-400" />
+      <div class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
+        <Sparkles class="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
         <span>实机同帧截屏对比 · 左右拖动滑块查看线条重建效果</span>
       </div>
-      <div class="inline-flex rounded-full border border-white/10 bg-black/30 p-1 text-xs">
+      <div class="inline-flex rounded-full border border-slate-900/10 bg-slate-900/[0.04] p-1 text-xs dark:border-white/10 dark:bg-black/30">
         <button
           type="button"
           class="inline-flex items-center gap-1 rounded-full px-3 py-1 font-medium transition-colors"
-          :class="!zoomed ? 'bg-indigo-500 text-white' : 'text-slate-400 hover:text-white'"
+          :class="!zoomed ? 'bg-indigo-600 text-white dark:bg-indigo-500' : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'"
           @click="zoomed = false"
         >
           <ZoomOut class="h-3.5 w-3.5" />
@@ -67,7 +67,7 @@ function onPointerUp() {
         <button
           type="button"
           class="inline-flex items-center gap-1 rounded-full px-3 py-1 font-medium transition-colors"
-          :class="zoomed ? 'bg-indigo-500 text-white' : 'text-slate-400 hover:text-white'"
+          :class="zoomed ? 'bg-indigo-600 text-white dark:bg-indigo-500' : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'"
           @click="zoomed = true"
         >
           <ZoomIn class="h-3.5 w-3.5" />
@@ -141,7 +141,7 @@ function onPointerUp() {
       </div>
     </div>
 
-    <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+    <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
       <span>点击「2x 细节放大」可近距离对比发丝与轮廓线条的锐度重建效果</span>
       <span class="text-slate-500">实机截屏 · 未经后期修饰</span>
     </div>

@@ -29,9 +29,9 @@ const pluginGroups = [
     title: '媒体源扩展',
     count: '4 款',
     desc: '一键接入国产 NAS、网盘直连与直播源',
-    glow: 'radial-gradient(240px circle at 100% 0%, rgba(56, 189, 248, 0.16), transparent 70%)',
-    iconBox: 'border-sky-400/25 bg-sky-500/15 text-sky-300',
-    dot: 'bg-sky-400',
+    glow: 'radial-gradient(240px circle at 100% 0%, rgba(56, 189, 248, 0.14), transparent 70%)',
+    iconBox: 'border-sky-500/25 bg-sky-500/10 text-sky-600 dark:border-sky-400/25 dark:bg-sky-500/15 dark:text-sky-300',
+    dot: 'bg-sky-500 dark:bg-sky-400',
     items: ['飞牛影视 (fnOS)', '极空间 (极影视)', '夸克网盘直连', 'IPTV 直播源'],
   },
   {
@@ -39,9 +39,9 @@ const pluginGroups = [
     title: '多源刮削扩展',
     count: '6 款',
     desc: '按媒体库独立选源与多源字段混合补全',
-    glow: 'radial-gradient(240px circle at 100% 0%, rgba(52, 211, 153, 0.16), transparent 70%)',
-    iconBox: 'border-emerald-400/25 bg-emerald-500/15 text-emerald-300',
-    dot: 'bg-emerald-400',
+    glow: 'radial-gradient(240px circle at 100% 0%, rgba(52, 211, 153, 0.14), transparent 70%)',
+    iconBox: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-600 dark:border-emerald-400/25 dark:bg-emerald-500/15 dark:text-emerald-300',
+    dot: 'bg-emerald-500 dark:bg-emerald-400',
     items: ['Bangumi 番组计划', 'AniList', 'TheTVDB (v4)', 'TVmaze', 'MyAnimeList', 'Fanart.tv'],
   },
   {
@@ -49,9 +49,9 @@ const pluginGroups = [
     title: '在线字幕扩展',
     count: '4 款',
     desc: '内置免 Key 迅雷字幕，插件扩展全球字幕站',
-    glow: 'radial-gradient(240px circle at 100% 0%, rgba(251, 191, 36, 0.16), transparent 70%)',
-    iconBox: 'border-amber-400/25 bg-amber-500/15 text-amber-300',
-    dot: 'bg-amber-400',
+    glow: 'radial-gradient(240px circle at 100% 0%, rgba(251, 191, 36, 0.14), transparent 70%)',
+    iconBox: 'border-amber-500/25 bg-amber-500/10 text-amber-600 dark:border-amber-400/25 dark:bg-amber-500/15 dark:text-amber-300',
+    dot: 'bg-amber-500 dark:bg-amber-400',
     items: ['Assrt 伪射手', 'OpenSubtitles', 'Jimaku.cc', 'SubDL'],
   },
   {
@@ -59,9 +59,9 @@ const pluginGroups = [
     title: '主题换肤扩展',
     count: '2 款',
     desc: '纯 CSS 热注入，深浅色双适配零开销',
-    glow: 'radial-gradient(240px circle at 100% 0%, rgba(244, 114, 182, 0.16), transparent 70%)',
-    iconBox: 'border-rose-400/25 bg-rose-500/15 text-rose-300',
-    dot: 'bg-rose-400',
+    glow: 'radial-gradient(240px circle at 100% 0%, rgba(244, 114, 182, 0.14), transparent 70%)',
+    iconBox: 'border-rose-500/25 bg-rose-500/10 text-rose-600 dark:border-rose-400/25 dark:bg-rose-500/15 dark:text-rose-300',
+    dot: 'bg-rose-500 dark:bg-rose-400',
     items: ['黑金影院主题', '樱吹雪主题'],
   },
 ]
@@ -70,22 +70,22 @@ const microHighlights = [
   {
     title: 'AI 字幕双语翻译',
     desc: '支持 OpenAI 兼容 / 自定义中转站与 macOS 系统端侧离线翻译',
-    color: 'text-sky-300 bg-sky-500/12 border-sky-400/20',
+    color: 'text-sky-700 bg-sky-500/10 border-sky-500/25 dark:text-sky-300 dark:bg-sky-500/12 dark:border-sky-400/20',
   },
   {
     title: '多源混合补全刮削',
     desc: '按库独立选源，主源缺失 Logo、剧照或分集时自动跨源补全',
-    color: 'text-emerald-300 bg-emerald-500/12 border-emerald-400/20',
+    color: 'text-emerald-700 bg-emerald-500/10 border-emerald-500/25 dark:text-emerald-300 dark:bg-emerald-500/12 dark:border-emerald-400/20',
   },
   {
     title: 'anikino:// 分享与遥控',
     desc: '支持作品与时间点一键分享、网页一键装插件及快捷指令遥控',
-    color: 'text-violet-300 bg-violet-500/12 border-violet-400/20',
+    color: 'text-violet-700 bg-violet-500/10 border-violet-500/25 dark:text-violet-300 dark:bg-violet-500/12 dark:border-violet-400/20',
   },
   {
     title: '本地隐私优先',
     desc: '零遥测统计，支持隐私锁与凭据本机加密存储',
-    color: 'text-amber-300 bg-amber-500/12 border-amber-400/20',
+    color: 'text-amber-700 bg-amber-500/10 border-amber-500/25 dark:text-amber-300 dark:bg-amber-500/12 dark:border-amber-400/20',
   },
 ]
 ---
@@ -94,33 +94,51 @@ const microHighlights = [
   <!-- 顶部悬浮毛玻璃导航 -->
   <header class="fixed inset-x-0 top-4 z-50 px-4">
     <nav
-      class="mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full border border-white/10 bg-[#0d121d]/75 px-4 shadow-[0_16px_40px_rgba(0,0,0,0.45)] backdrop-blur-2xl sm:px-6"
+      class="mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full border border-slate-900/10 bg-white/80 px-4 shadow-[0_12px_32px_rgba(15,23,42,0.08)] backdrop-blur-2xl dark:border-white/10 dark:bg-[#0d121d]/75 dark:shadow-[0_16px_40px_rgba(0,0,0,0.45)] sm:px-6"
     >
-      <a href="#" class="flex items-center gap-2.5 text-white no-underline">
-        <img src="/favicon.svg" alt="AniKino Logo" class="h-7 w-7 rounded-lg" />
+      <a href="#" class="flex items-center gap-2.5 text-slate-900 no-underline dark:text-white">
+        <img
+          src="/favicon.svg"
+          alt="AniKino Logo"
+          class="h-7 w-7 [filter:drop-shadow(0_0_1px_rgba(15,23,42,0.55))_drop-shadow(0_2px_4px_rgba(15,23,42,0.22))] dark:[filter:none]"
+        />
         <span class="text-[15px] font-bold tracking-tight">AniKino</span>
       </a>
 
-      <div class="hidden items-center gap-7 text-[13.5px] font-medium text-slate-300 md:flex">
-        <a href="#quality" class="transition-colors hover:text-white">画质引擎</a>
-        <a href="#danmaku" class="transition-colors hover:text-white">弹幕与字幕</a>
-        <a href="#plugins" class="transition-colors hover:text-white">插件生态</a>
-        <a href="#features" class="transition-colors hover:text-white">全能特性</a>
-        <a href="/docs/getting-started" class="transition-colors hover:text-white">使用文档</a>
+      <div class="hidden items-center gap-7 text-[13.5px] font-medium text-slate-600 dark:text-slate-300 md:flex">
+        <a href="#quality" class="transition-colors hover:text-slate-950 dark:hover:text-white">画质引擎</a>
+        <a href="#danmaku" class="transition-colors hover:text-slate-950 dark:hover:text-white">弹幕与字幕</a>
+        <a href="#plugins" class="transition-colors hover:text-slate-950 dark:hover:text-white">插件生态</a>
+        <a href="#features" class="transition-colors hover:text-slate-950 dark:hover:text-white">全能特性</a>
+        <a href="/docs/getting-started" class="transition-colors hover:text-slate-950 dark:hover:text-white">使用文档</a>
       </div>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          data-theme-toggle
+          aria-label="切换浅色或深色模式"
+          class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-900/10 bg-slate-900/[0.04] text-slate-600 transition-colors hover:border-slate-900/20 hover:bg-slate-900/[0.08] hover:text-slate-950 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-white/25 dark:hover:bg-white/[0.09] dark:hover:text-white"
+        >
+          <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="block h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
         <a
           href={repoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:bg-white/[0.09] sm:inline-flex"
+          class="hidden rounded-full border border-slate-900/10 bg-slate-900/[0.04] px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-slate-900/20 hover:bg-slate-900/[0.08] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-white/25 dark:hover:bg-white/[0.09] sm:inline-flex"
         >
           GitHub
         </a>
         <a
           href="#download"
-          class="inline-flex items-center rounded-full bg-indigo-500 px-4 py-1.5 text-xs font-semibold text-white shadow-[0_6px_20px_rgba(99,102,241,0.45)] transition-all hover:bg-indigo-400"
+          class="inline-flex items-center rounded-full bg-indigo-600 px-4 py-1.5 text-xs font-semibold text-white shadow-[0_6px_20px_rgba(79,70,229,0.32)] transition-all hover:bg-indigo-500 dark:bg-indigo-500 dark:shadow-[0_6px_20px_rgba(99,102,241,0.45)] dark:hover:bg-indigo-400"
         >
           立即下载
         </a>
@@ -131,38 +149,38 @@ const microHighlights = [
   <main class="relative mx-auto max-w-6xl px-5 pt-32 pb-24 sm:px-8 sm:pt-36">
     <!-- 1. Hero 首屏 -->
     <section class="flex flex-col items-center text-center">
-      <!-- 醒目品牌 App 图标（macOS Squircle 液态玻璃底座 + 呼应 3D 眼镜的红蓝双色光晕） -->
+      <!-- 醒目品牌 App 图标 -->
       <div class="group relative mb-7">
         <div
-          class="pointer-events-none absolute -inset-4 rounded-[36px] opacity-75 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
-          style="background: linear-gradient(125deg, rgba(244, 63, 94, 0.42) 0%, rgba(99, 102, 241, 0.36) 50%, rgba(6, 182, 212, 0.44) 100%);"
+          class="pointer-events-none absolute -inset-4 rounded-[36px] opacity-55 blur-2xl transition-opacity duration-500 group-hover:opacity-85 dark:opacity-75 dark:group-hover:opacity-100"
+          style="background: linear-gradient(125deg, rgba(244, 63, 94, 0.38) 0%, rgba(99, 102, 241, 0.34) 50%, rgba(6, 182, 212, 0.38) 100%);"
           aria-hidden="true"
         />
         <div
-          class="relative flex h-24 w-24 items-center justify-center rounded-[26px] border border-white/20 bg-gradient-to-b from-[#1a2238] via-[#111728] to-[#0b0f1b] p-2.5 shadow-[0_24px_56px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.22)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-[1.03] sm:h-28 sm:w-28 sm:rounded-[30px]"
+          class="relative flex h-24 w-24 items-center justify-center rounded-[26px] border border-white/30 bg-gradient-to-b from-[#7980FB] via-[#737AF1] to-[#6D75E7] p-2.5 shadow-[0_20px_48px_rgba(109,117,231,0.38),inset_0_1px_0_rgba(255,255,255,0.35)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-[1.03] dark:border-white/25 dark:shadow-[0_24px_56px_rgba(109,117,231,0.45),inset_0_1px_0_rgba(255,255,255,0.3)] sm:h-28 sm:w-28 sm:rounded-[30px]"
         >
           <img
             src="/favicon.svg"
             alt="AniKino App 图标"
-            class="h-full w-full object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.45)]"
+            class="h-full w-full object-contain drop-shadow-[0_6px_14px_rgba(49,46,129,0.28)]"
           />
         </div>
       </div>
 
       <div
-        class="inline-flex items-center gap-2 rounded-full border border-indigo-400/25 bg-indigo-500/10 px-4 py-1.5 text-xs font-medium text-indigo-200 backdrop-blur-md"
+        class="inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/8 px-4 py-1.5 text-xs font-medium text-indigo-700 backdrop-blur-md dark:border-indigo-400/25 dark:bg-indigo-500/10 dark:text-indigo-200"
       >
-        <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
+        <span class="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_10px_#10b981] dark:bg-emerald-400 dark:shadow-[0_0_10px_#34d399]" />
         <span>macOS / Windows / Linux · 原生桌面客户端</span>
       </div>
 
       <h1
-        class="mt-6 max-w-4xl bg-gradient-to-b from-white via-white to-slate-300 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-6xl sm:leading-[1.12]"
+        class="mt-6 max-w-4xl bg-gradient-to-b from-slate-950 via-slate-900 to-slate-600 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent dark:from-white dark:via-white dark:to-slate-300 sm:text-6xl sm:leading-[1.12]"
       >
         为番剧而生的<br class="sm:hidden" />原生桌面影院
       </h1>
 
-      <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg">
         把本地影片、媒体服务器和网盘放进一个媒体库。支持杜比视界与 HDR 播放、外挂字幕、弹幕和跨设备续播。
       </p>
 
@@ -178,24 +196,24 @@ const microHighlights = [
     <section id="quality" class="reveal mt-28 scroll-mt-24 sm:mt-36">
       <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
         <div class="lg:col-span-5">
-          <h2 class="text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            <span class="text-amber-200">杜比视界</span>与 HDR
+          <h2 class="text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+            <span class="text-amber-600 dark:text-amber-200">杜比视界</span>与 HDR
           </h2>
-          <dl class="mt-7 divide-y divide-white/10 border-y border-white/10 text-sm leading-relaxed text-slate-300">
+          <dl class="mt-7 divide-y divide-slate-900/10 border-y border-slate-900/10 text-sm leading-relaxed text-slate-600 dark:divide-white/10 dark:border-white/10 dark:text-slate-300">
             <div class="grid grid-cols-[5.5rem_1fr] items-baseline gap-3 py-4">
-              <dt class="font-semibold text-white">AVPlayer</dt>
+              <dt class="font-semibold text-slate-900 dark:text-white">AVPlayer</dt>
               <dd>在 macOS 上，兼容片源和显示器可原生输出杜比视界。开启 MetalFX 时按 HDR10 输出。</dd>
             </div>
             <div class="grid grid-cols-[5.5rem_1fr] items-baseline gap-3 py-4">
-              <dt class="font-semibold text-white">libmpv</dt>
+              <dt class="font-semibold text-slate-900 dark:text-white">libmpv</dt>
               <dd>在兼容的 macOS 显示器上通过 EDR 输出 HDR，也可将 HDR 色调映射至 SDR。</dd>
             </div>
           </dl>
-          <a href="/docs/playback-danmaku" class="mt-5 inline-block text-sm font-medium text-amber-200 underline decoration-amber-400/45 underline-offset-4 hover:text-white">查看版本与内核支持</a>
+          <a href="/docs/playback-danmaku" class="mt-5 inline-block text-sm font-medium text-amber-700 underline decoration-amber-500/45 underline-offset-4 hover:text-amber-900 dark:text-amber-200 dark:decoration-amber-400/45 dark:hover:text-white">查看版本与内核支持</a>
         </div>
 
         <!-- 使用现有实机截屏展示播放界面，图注明确截图的用途。 -->
-        <figure class="overflow-hidden rounded-3xl border border-amber-200/20 bg-[#141018] shadow-[0_24px_70px_rgba(225,126,60,0.12)] lg:col-span-7">
+        <figure class="overflow-hidden rounded-3xl border border-slate-900/10 bg-white shadow-[0_20px_50px_rgba(15,23,42,0.12)] dark:border-amber-200/20 dark:bg-[#141018] dark:shadow-[0_24px_70px_rgba(225,126,60,0.12)] lg:col-span-7">
           <picture class="block bg-black">
             <source srcset="/screenshots/hero-player.avif" type="image/avif" />
             <img
@@ -208,17 +226,17 @@ const microHighlights = [
               class="block h-auto w-full"
             />
           </picture>
-          <figcaption class="border-t border-white/10 px-4 py-3 text-xs leading-relaxed text-slate-300 sm:px-5">
+          <figcaption class="border-t border-slate-900/8 px-4 py-3 text-xs leading-relaxed text-slate-600 dark:border-white/10 dark:text-slate-300 sm:px-5">
             播放界面实机截图。播放时可打开顶部「播放信息」查看当前播放内核、片源格式和实际 HDR 输出。
           </figcaption>
         </figure>
       </div>
 
       <!-- Anime4K 保留原有的滑块和放大交互，独立展示超分效果。 -->
-      <div class="mt-10 grid items-start gap-6 border-t border-white/10 pt-8 sm:mt-14 lg:grid-cols-12 lg:items-center lg:gap-10">
+      <div class="mt-10 grid items-start gap-6 border-t border-slate-900/10 pt-8 dark:border-white/10 sm:mt-14 lg:grid-cols-12 lg:items-center lg:gap-10">
         <div class="lg:col-span-4">
-          <h3 class="text-2xl font-bold text-white sm:text-3xl">Anime4K 实时超分</h3>
-          <p class="mt-3 text-sm leading-relaxed text-slate-300">使用 libmpv 播放时，可以开启 Anime4K 改善线条细节。</p>
+          <h3 class="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">Anime4K 实时超分</h3>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">使用 libmpv 播放时，可以开启 Anime4K 改善线条细节。</p>
         </div>
         <div class="min-w-0 lg:col-span-8">
           <Anime4KCompare client:visible />
@@ -234,30 +252,30 @@ const microHighlights = [
         </div>
 
         <div class="order-1 lg:order-2 lg:col-span-5">
-          <div class="text-xs font-semibold tracking-widest text-sky-400 uppercase">DANMAKU & SUBTITLES</div>
-          <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <div class="text-xs font-semibold tracking-widest text-sky-600 uppercase dark:text-sky-400">DANMAKU & SUBTITLES</div>
+          <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             独立 Canvas 弹幕层<br />支持双语字幕同屏
           </h2>
-          <p class="mt-4 text-sm leading-relaxed text-slate-400 sm:text-[15px]">
+          <p class="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-[15px]">
             弹幕通过独立 Canvas 层渲染，可与主字幕和副字幕一起显示。暂停或缓冲时，弹幕会停止推进，恢复播放后跟随影片进度继续。
           </p>
 
           <div class="mt-6 grid grid-cols-2 gap-3.5">
-            <div class="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
-              <div class="text-xl font-bold text-white tabular-nums">60fps 防重叠</div>
-              <div class="mt-1 text-xs text-slate-400">独立轨道调度防追尾，拖动进度后即时回填在屏弹幕</div>
+            <div class="rounded-2xl border border-slate-900/8 bg-white/75 p-4 shadow-[0_6px_18px_rgba(15,23,42,0.04)] dark:border-white/8 dark:bg-white/[0.03] dark:shadow-none">
+              <div class="text-xl font-bold text-slate-900 tabular-nums dark:text-white">60fps 防重叠</div>
+              <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">独立轨道调度防追尾，拖动进度后即时回填在屏弹幕</div>
             </div>
-            <div class="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
-              <div class="text-xl font-bold text-white">进度条弹幕热力图</div>
-              <div class="mt-1 text-xs text-slate-400">直观呈现高能片段分布，支持按媒体库独立开关自动弹幕</div>
+            <div class="rounded-2xl border border-slate-900/8 bg-white/75 p-4 shadow-[0_6px_18px_rgba(15,23,42,0.04)] dark:border-white/8 dark:bg-white/[0.03] dark:shadow-none">
+              <div class="text-xl font-bold text-slate-900 dark:text-white">进度条弹幕热力图</div>
+              <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">直观呈现高能片段分布，支持按媒体库独立开关自动弹幕</div>
             </div>
-            <div class="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
-              <div class="text-xl font-bold text-white">多源聚合 & 续集推导</div>
-              <div class="mt-1 text-xs text-slate-400">兼容弹弹Play v2 与自建 API，修正单集匹配后自动推导整季</div>
+            <div class="rounded-2xl border border-slate-900/8 bg-white/75 p-4 shadow-[0_6px_18px_rgba(15,23,42,0.04)] dark:border-white/8 dark:bg-white/[0.03] dark:shadow-none">
+              <div class="text-xl font-bold text-slate-900 dark:text-white">多源聚合 & 续集推导</div>
+              <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">兼容弹弹Play v2 与自建 API，修正单集匹配后自动推导整季</div>
             </div>
-            <div class="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
-              <div class="text-xl font-bold text-white">实时参数微调</div>
-              <div class="mt-1 text-xs text-slate-400">支持 ±0.5s 时间轴偏移与显示区域热更新，无需重载轨道</div>
+            <div class="rounded-2xl border border-slate-900/8 bg-white/75 p-4 shadow-[0_6px_18px_rgba(15,23,42,0.04)] dark:border-white/8 dark:bg-white/[0.03] dark:shadow-none">
+              <div class="text-xl font-bold text-slate-900 dark:text-white">实时参数微调</div>
+              <div class="mt-1 text-xs text-slate-600 dark:text-slate-400">支持 ±0.5s 时间轴偏移与显示区域热更新，无需重载轨道</div>
             </div>
           </div>
         </div>
@@ -267,11 +285,11 @@ const microHighlights = [
     <!-- 4. 独立 .akpkg 插件生态板块 -->
     <section id="plugins" class="reveal mt-28 scroll-mt-24 sm:mt-36">
       <div class="mx-auto max-w-2xl text-center">
-        <div class="text-xs font-semibold tracking-widest text-fuchsia-400 uppercase">PLUGIN ECOSYSTEM</div>
-        <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        <div class="text-xs font-semibold tracking-widest text-fuchsia-600 uppercase dark:text-fuchsia-400">PLUGIN ECOSYSTEM</div>
+        <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
           内置插件商店 · .akpkg 自由扩展
         </h2>
-        <p class="mt-3 text-sm text-slate-400 sm:text-[15px]">
+        <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 sm:text-[15px]">
           按需加载、应用内一键安装，支持热启停与在线升级。
         </p>
       </div>
@@ -315,16 +333,16 @@ const microHighlights = [
                     </svg>
                   )}
                 </div>
-                <span class="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
+                <span class="rounded-full border border-slate-900/10 bg-slate-900/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300">
                   {grp.count}
                 </span>
               </div>
-              <h3 class="mt-4 text-lg font-bold text-white">{grp.title}</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">{grp.desc}</p>
+              <h3 class="mt-4 text-lg font-bold text-slate-900 dark:text-white">{grp.title}</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{grp.desc}</p>
             </div>
             <div class="relative mt-5 flex flex-wrap gap-2">
               {grp.items.map((item) => (
-                <span class="inline-flex items-center gap-1.5 rounded-lg border border-white/8 bg-black/30 px-2.5 py-1 text-xs font-medium text-slate-200">
+                <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-900/8 bg-slate-900/[0.035] px-2.5 py-1 text-xs font-medium text-slate-700 dark:border-white/8 dark:bg-black/30 dark:text-slate-200">
                   <span class={`h-1.5 w-1.5 rounded-full ${grp.dot}`} />
                   {item}
                 </span>
@@ -339,14 +357,14 @@ const microHighlights = [
           href={pluginsStoreUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-full border border-fuchsia-400/35 bg-fuchsia-500/15 px-5 py-2 text-xs font-semibold text-fuchsia-100 transition-all hover:border-fuchsia-400/60 hover:bg-fuchsia-500/25 hover:text-white"
+          class="inline-flex items-center gap-2 rounded-full border border-fuchsia-500/30 bg-fuchsia-500/10 px-5 py-2 text-xs font-semibold text-fuchsia-700 transition-all hover:border-fuchsia-500/50 hover:bg-fuchsia-500/18 hover:text-fuchsia-900 dark:border-fuchsia-400/35 dark:bg-fuchsia-500/15 dark:text-fuchsia-100 dark:hover:border-fuchsia-400/60 dark:hover:bg-fuchsia-500/25 dark:hover:text-white"
         >
           <span>打开网页插件商店 · 一键安装 16 款官方插件</span>
           <span aria-hidden="true">↗</span>
         </a>
         <a
           href="/docs/plugin-dev"
-          class="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-5 py-2 text-xs font-medium text-slate-200 transition-all hover:border-indigo-400/40 hover:bg-indigo-500/15 hover:text-white"
+          class="inline-flex items-center gap-2 rounded-full border border-slate-900/12 bg-white/80 px-5 py-2 text-xs font-medium text-slate-700 transition-all hover:border-indigo-500/40 hover:bg-indigo-500/10 hover:text-indigo-700 dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-indigo-400/40 dark:hover:bg-indigo-500/15 dark:hover:text-white"
         >
           <span>阅读插件开发指南</span>
           <span aria-hidden="true">→</span>
@@ -357,11 +375,11 @@ const microHighlights = [
     <!-- 5. 2×2 核心视觉主卡 + 4 列极简亮点条 -->
     <section id="features" class="reveal mt-28 scroll-mt-24 sm:mt-36">
       <div class="mx-auto max-w-2xl text-center">
-        <div class="text-xs font-semibold tracking-widest text-indigo-400 uppercase">CORE CAPABILITIES</div>
-        <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        <div class="text-xs font-semibold tracking-widest text-indigo-600 uppercase dark:text-indigo-400">CORE CAPABILITIES</div>
+        <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
           不止于播放，打通整个追番生态
         </h2>
-        <p class="mt-3 text-sm text-slate-400 sm:text-[15px]">
+        <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 sm:text-[15px]">
           覆盖媒体聚合、影院画质、离线下载与数据隐私的完整体验。
         </p>
       </div>
@@ -371,15 +389,15 @@ const microHighlights = [
         <!-- 主卡 1：九大内置媒体源 -->
         <div class="glass-card flex flex-col justify-between p-7">
           <div>
-            <div class="text-xs font-semibold tracking-wide text-indigo-300 uppercase">Multi-Source Hub</div>
-            <h3 class="mt-1.5 text-xl font-bold text-white">九大内置媒体源聚合</h3>
-            <p class="mt-1.5 text-sm text-slate-400">
+            <div class="text-xs font-semibold tracking-wide text-indigo-600 uppercase dark:text-indigo-300">Multi-Source Hub</div>
+            <h3 class="mt-1.5 text-xl font-bold text-slate-900 dark:text-white">九大内置媒体源聚合</h3>
+            <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
               统一接入媒体服务器、网盘、局域网共享与本地硬盘，原生进度同步与服务端管理。
             </p>
           </div>
           <div class="mt-6 grid grid-cols-3 gap-2">
             {mediaSources.map((src) => (
-              <div class="flex items-center gap-2 rounded-xl border border-white/8 bg-black/30 px-3 py-2.5 text-xs font-medium text-slate-200">
+              <div class="flex items-center gap-2 rounded-xl border border-slate-900/8 bg-slate-900/[0.03] px-3 py-2.5 text-xs font-medium text-slate-700 dark:border-white/8 dark:bg-black/30 dark:text-slate-200">
                 <span class={`h-2 w-2 shrink-0 rounded-full ${src.dot}`} />
                 <span class="truncate">{src.name}</span>
               </div>
@@ -390,52 +408,52 @@ const microHighlights = [
         <!-- 主卡 2：杜比视界、HDR 与蓝光原盘 -->
         <div class="glass-card flex flex-col justify-between p-7">
           <div>
-            <div class="text-xs font-semibold tracking-wide text-amber-300 uppercase">Cinema Specs & Blu-ray</div>
-            <h3 class="mt-1.5 text-xl font-bold text-white">杜比视界、HDR 与蓝光 ISO</h3>
-            <p class="mt-1.5 text-sm text-slate-400">
+            <div class="text-xs font-semibold tracking-wide text-amber-600 uppercase dark:text-amber-300">Cinema Specs & Blu-ray</div>
+            <h3 class="mt-1.5 text-xl font-bold text-slate-900 dark:text-white">杜比视界、HDR 与蓝光 ISO</h3>
+            <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
               使用 libmpv 直接播放支持的本地或远程蓝光 ISO，可跳转正片章节。
             </p>
           </div>
-          <div class="mt-6 rounded-2xl border border-white/8 bg-black/30 p-4">
+          <div class="mt-6 rounded-2xl border border-slate-900/8 bg-slate-900/[0.03] p-4 dark:border-white/8 dark:bg-black/30">
             <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
               <span
-                class="inline-flex h-7 items-center gap-1.5 rounded-lg border border-amber-400/70 bg-gradient-to-br from-[#1c160a] to-[#38290c] px-2.5 text-amber-200 shadow-[0_0_16px_rgba(245,189,54,0.28)]"
+                class="inline-flex h-7 items-center gap-1.5 rounded-lg border border-amber-500/45 bg-gradient-to-br from-amber-50 to-amber-100/90 px-2.5 text-amber-900 shadow-[0_2px_10px_rgba(245,158,11,0.16)] dark:border-amber-400/70 dark:from-[#1c160a] dark:to-[#38290c] dark:text-amber-200 dark:shadow-[0_0_16px_rgba(245,189,54,0.28)]"
               >
-                <svg class="h-3 w-4 text-yellow-400" viewBox="0 0 24 14" fill="currentColor" aria-hidden="true">
+                <svg class="h-3 w-4 text-amber-600 dark:text-yellow-400" viewBox="0 0 24 14" fill="currentColor" aria-hidden="true">
                   <path d="M1 1.5h4.2C8.7 1.5 11 3.9 11 7s-2.3 5.5-5.8 5.5H1V1.5zm3 2.4v6.2h1.2c1.8 0 2.9-1.2 2.9-3.1s-1.1-3.1-2.9-3.1H4z" />
                   <path d="M23 1.5h-4.2C15.3 1.5 13 3.9 13 7s2.3 5.5 5.8 5.5H23V1.5zm-3 2.4v6.2h-1.2c-1.8 0-2.9-1.2-2.9-3.1s1.1-3.1 2.9-3.1H20z" />
                 </svg>
                 <span>杜比视界</span>
               </span>
-              <span class="inline-flex h-7 items-center rounded-lg border border-orange-400/50 bg-orange-950/70 px-2.5 text-orange-200">
+              <span class="inline-flex h-7 items-center rounded-lg border border-orange-500/35 bg-orange-500/10 px-2.5 text-orange-700 dark:border-orange-400/50 dark:bg-orange-950/70 dark:text-orange-200">
                 HDR10
               </span>
-              <span class="inline-flex h-7 items-center rounded-lg border border-sky-400/45 bg-sky-950/60 px-2.5 text-sky-200">
+              <span class="inline-flex h-7 items-center rounded-lg border border-sky-500/35 bg-sky-500/10 px-2.5 text-sky-700 dark:border-sky-400/45 dark:bg-sky-950/60 dark:text-sky-200">
                 蓝光 ISO
               </span>
             </div>
-            <p class="mt-3.5 border-t border-white/10 pt-3 text-xs text-slate-300">播放中可查看片源格式和实际输出状态。</p>
+            <p class="mt-3.5 border-t border-slate-900/8 pt-3 text-xs text-slate-600 dark:border-white/10 dark:text-slate-300">播放中可查看当前播放内核、片源格式和实际输出状态。</p>
           </div>
         </div>
 
         <!-- 主卡 3：离线下载 & 断点续传 -->
         <div class="glass-card flex flex-col justify-between p-7">
           <div>
-            <div class="text-xs font-semibold tracking-wide text-emerald-300 uppercase">Offline Downloader</div>
-            <h3 class="mt-1.5 text-xl font-bold text-white">离线下载 & 断点续传</h3>
-            <p class="mt-1.5 text-sm text-slate-400">
+            <div class="text-xs font-semibold tracking-wide text-emerald-600 uppercase dark:text-emerald-300">Offline Downloader</div>
+            <h3 class="mt-1.5 text-xl font-bold text-slate-900 dark:text-white">离线下载 & 断点续传</h3>
+            <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
               多线程调度与断电恢复，支持自定义目录模板、外挂字幕同下同删与边下边看。
             </p>
           </div>
-          <div class="mt-6 rounded-2xl border border-white/8 bg-black/30 p-4">
+          <div class="mt-6 rounded-2xl border border-slate-900/8 bg-slate-900/[0.03] p-4 dark:border-white/8 dark:bg-black/30">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-semibold text-slate-200">葬送的芙莉莲 · S01E01.mkv</span>
-              <span class="font-medium text-emerald-300 tabular-nums">68% · 24.8 MB/s</span>
+              <span class="font-semibold text-slate-800 dark:text-slate-200">葬送的芙莉莲 · S01E01.mkv</span>
+              <span class="font-medium text-emerald-600 tabular-nums dark:text-emerald-300">68% · 24.8 MB/s</span>
             </div>
-            <div class="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white/8">
-              <div class="h-full w-[68%] rounded-full bg-gradient-to-r from-indigo-400 via-sky-400 to-emerald-400" />
+            <div class="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-900/10 dark:bg-white/8">
+              <div class="h-full w-[68%] rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-emerald-500 dark:from-indigo-400 dark:via-sky-400 dark:to-emerald-400" />
             </div>
-            <div class="mt-3 truncate font-mono text-[11px] text-slate-400">
+            <div class="mt-3 truncate font-mono text-[11px] text-slate-500 dark:text-slate-400">
               &#36;&#123;initial&#125;/&#36;&#123;title&#125; (&#36;&#123;year&#125;)/Season &#36;&#123;season00&#125;/&#36;&#123;filename&#125;
             </div>
           </div>
@@ -444,40 +462,40 @@ const microHighlights = [
         <!-- 主卡 4：云同步 & 触控 ID 隐私锁 -->
         <div class="glass-card flex flex-col justify-between p-7">
           <div>
-            <div class="text-xs font-semibold tracking-wide text-cyan-300 uppercase">Cloud Sync & Privacy</div>
-            <h3 class="mt-1.5 text-xl font-bold text-white">加密云同步 & 触控 ID 隐私锁</h3>
-            <p class="mt-1.5 text-sm text-slate-400">
+            <div class="text-xs font-semibold tracking-wide text-cyan-600 uppercase dark:text-cyan-300">Cloud Sync & Privacy</div>
+            <h3 class="mt-1.5 text-xl font-bold text-slate-900 dark:text-white">加密云同步 & 触控 ID 隐私锁</h3>
+            <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
               WebDAV / iCloud 支持跨设备同步。隐私锁可隐藏整个播放源。
-              <a href="/docs/media-sources" class="text-cyan-200 underline decoration-cyan-300/40 underline-offset-2 hover:text-cyan-100">媒体库隐藏管理</a>可单独控制轮播、搜索、观看记录等展示位置。
+              <a href="/docs/media-sources" class="text-cyan-700 underline decoration-cyan-500/40 underline-offset-2 hover:text-cyan-900 dark:text-cyan-200 dark:decoration-cyan-300/40 dark:hover:text-cyan-100">媒体库隐藏管理</a>可单独控制轮播、搜索、观看记录等展示位置。
             </p>
           </div>
           <div class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            <div class="rounded-xl border border-white/8 bg-black/30 p-3.5">
-              <div class="flex items-center gap-2 text-xs font-semibold text-cyan-200">
-                <span class="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
+            <div class="rounded-xl border border-slate-900/8 bg-slate-900/[0.03] p-3.5 dark:border-white/8 dark:bg-black/30">
+              <div class="flex items-center gap-2 text-xs font-semibold text-cyan-700 dark:text-cyan-200">
+                <span class="h-2 w-2 rounded-full bg-cyan-500 shadow-[0_0_8px_#06b6d4] dark:bg-cyan-400 dark:shadow-[0_0_8px_#22d3ee]" />
                 <span>WebDAV / iCloud</span>
               </div>
-              <div class="mt-1.5 text-[11px] text-slate-400">AES-256-GCM 加密 · 历史快照</div>
+              <div class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">AES-256-GCM 加密 · 历史快照</div>
             </div>
-            <div class="rounded-xl border border-white/8 bg-black/30 p-3.5">
-              <div class="flex items-center gap-2 text-xs font-semibold text-indigo-200">
-                <span class="h-2 w-2 rounded-full bg-indigo-400 shadow-[0_0_8px_#818cf8]" />
+            <div class="rounded-xl border border-slate-900/8 bg-slate-900/[0.03] p-3.5 dark:border-white/8 dark:bg-black/30">
+              <div class="flex items-center gap-2 text-xs font-semibold text-indigo-700 dark:text-indigo-200">
+                <span class="h-2 w-2 rounded-full bg-indigo-500 shadow-[0_0_8px_#6366f1] dark:bg-indigo-400 dark:shadow-[0_0_8px_#818cf8]" />
                 <span>触控 ID 隐私锁</span>
               </div>
-              <div class="mt-1.5 text-[11px] text-slate-400">隐藏播放源 · 按媒体库管理显示位置</div>
+              <div class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">隐藏播放源 · 按媒体库管理显示位置</div>
             </div>
           </div>
         </div>
       </div>
 
       <!-- 下半部：4 列轻量无底板亮点条（替代厚重小卡，视觉更通透） -->
-      <div class="mt-10 grid grid-cols-1 gap-6 border-t border-white/8 pt-9 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-10 grid grid-cols-1 gap-6 border-t border-slate-900/10 pt-9 dark:border-white/8 sm:grid-cols-2 lg:grid-cols-4">
         {microHighlights.map((item) => (
           <div class="flex flex-col gap-2">
             <span class={`inline-flex w-fit rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${item.color}`}>
               {item.title}
             </span>
-            <p class="text-xs leading-relaxed text-slate-400">{item.desc}</p>
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400">{item.desc}</p>
           </div>
         ))}
       </div>
@@ -486,11 +504,11 @@ const microHighlights = [
     <!-- 5. 下载与社区 CTA -->
     <section id="download" class="reveal mt-28 scroll-mt-24 sm:mt-36">
       <div class="mx-auto max-w-2xl text-center">
-        <div class="text-xs font-semibold tracking-widest text-indigo-400 uppercase">DOWNLOAD</div>
-        <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        <div class="text-xs font-semibold tracking-widest text-indigo-600 uppercase dark:text-indigo-400">DOWNLOAD</div>
+        <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
           选择你的平台，开始使用
         </h2>
-        <p class="mt-3 text-sm text-slate-400">
+        <p class="mt-3 text-sm text-slate-600 dark:text-slate-400">
           安装包同步自 GitHub Releases，免费下载、持续更新。
         </p>
       </div>
@@ -502,14 +520,18 @@ const microHighlights = [
   </main>
 
   <!-- 页脚 -->
-  <footer class="border-t border-white/8 bg-black/25">
-    <div class="mx-auto max-w-6xl px-5 py-9 text-xs text-slate-400 sm:px-8">
+  <footer class="border-t border-slate-900/8 bg-slate-900/[0.02] dark:border-white/8 dark:bg-black/25">
+    <div class="mx-auto max-w-6xl px-5 py-9 text-xs text-slate-600 dark:text-slate-400 sm:px-8">
       <div class="flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
         <div class="flex items-center gap-2.5">
-          <img src="/favicon.svg" alt="AniKino" class="h-6 w-6 shrink-0 rounded-md" />
-          <strong class="text-sm text-slate-100">AniKino</strong>
-          <span class="text-slate-500">·</span>
-          <span class="text-slate-400">为番剧与影视而生的原生桌面影院</span>
+          <img
+            src="/favicon.svg"
+            alt="AniKino"
+            class="h-6 w-6 shrink-0 [filter:drop-shadow(0_0_1px_rgba(15,23,42,0.55))_drop-shadow(0_2px_4px_rgba(15,23,42,0.2))] dark:[filter:none]"
+          />
+          <strong class="text-sm text-slate-900 dark:text-slate-100">AniKino</strong>
+          <span class="text-slate-400 dark:text-slate-500">·</span>
+          <span class="text-slate-600 dark:text-slate-400">为番剧与影视而生的原生桌面影院</span>
         </div>
 
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5">
@@ -522,31 +544,31 @@ const microHighlights = [
           >
             <img src="/support_aifadian.svg" alt="在爱发电支持我" class="h-6 w-auto rounded-md" />
           </a>
-          <a href="/docs/getting-started" class="whitespace-nowrap transition-colors hover:text-white">
+          <a href="/docs/getting-started" class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white">
             使用文档
           </a>
           <a
             href={pluginsStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="whitespace-nowrap transition-colors hover:text-white"
+            class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white"
           >
             插件商店
           </a>
-          <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="whitespace-nowrap transition-colors hover:text-white">
+          <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white">
             GitHub
           </a>
-          <a href={pluginsRepoUrl} target="_blank" rel="noopener noreferrer" class="whitespace-nowrap transition-colors hover:text-white">
+          <a href={pluginsRepoUrl} target="_blank" rel="noopener noreferrer" class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white">
             插件仓库
           </a>
-          <a href={releasesUrl} target="_blank" rel="noopener noreferrer" class="whitespace-nowrap transition-colors hover:text-white">
+          <a href={releasesUrl} target="_blank" rel="noopener noreferrer" class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white">
             更新日志
           </a>
           <a
             href={`${repoUrl}/issues`}
             target="_blank"
             rel="noopener noreferrer"
-            class="whitespace-nowrap transition-colors hover:text-white"
+            class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white"
           >
             问题反馈
           </a>
@@ -554,14 +576,14 @@ const microHighlights = [
             href="https://t.me/anikinooo"
             target="_blank"
             rel="noopener noreferrer"
-            class="whitespace-nowrap transition-colors hover:text-white"
+            class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white"
           >
             Telegram 群
           </a>
         </div>
       </div>
 
-      <div class="mt-6 flex flex-col items-start justify-between gap-2 border-t border-white/6 pt-5 text-[11.5px] text-slate-500 sm:flex-row sm:items-center">
+      <div class="mt-6 flex flex-col items-start justify-between gap-2 border-t border-slate-900/8 pt-5 text-[11.5px] text-slate-500 dark:border-white/6 sm:flex-row sm:items-center">
         <span>CC BY-NC-ND 4.0（禁止商用 / 禁止二改衍生）</span>
         <span>致谢 mpv · Anime4K · TMDB · Bangumi</span>
       </div>

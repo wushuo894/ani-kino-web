@@ -48,7 +48,7 @@ const activeId = ref<ShowcaseScene['id']>('home')
       <div
         role="tablist"
         aria-label="客户端实机界面预览"
-        class="inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#0d121d]/80 p-1 shadow-[0_10px_30px_rgba(0,0,0,0.4)] backdrop-blur-xl"
+        class="inline-flex items-center gap-1 rounded-full border border-slate-900/10 bg-white/85 p-1 shadow-[0_8px_24px_rgba(15,23,42,0.08)] backdrop-blur-xl dark:border-white/10 dark:bg-[#0d121d]/80 dark:shadow-[0_10px_30px_rgba(0,0,0,0.4)]"
       >
         <button
           v-for="scene in scenes"
@@ -59,8 +59,8 @@ const activeId = ref<ShowcaseScene['id']>('home')
           class="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-200 sm:px-5 sm:text-[13px]"
           :class="
             activeId === scene.id
-              ? 'bg-indigo-500 text-white shadow-[0_4px_16px_rgba(99,102,241,0.45)]'
-              : 'text-slate-400 hover:bg-white/[0.06] hover:text-slate-100'
+              ? 'bg-indigo-600 text-white shadow-[0_4px_14px_rgba(79,70,229,0.35)] dark:bg-indigo-500 dark:shadow-[0_4px_16px_rgba(99,102,241,0.45)]'
+              : 'text-slate-600 hover:bg-slate-900/[0.05] hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-slate-100'
           "
           @click="activeId = scene.id"
         >
@@ -70,7 +70,7 @@ const activeId = ref<ShowcaseScene['id']>('home')
           <span>{{ scene.label }}</span>
         </button>
       </div>
-      <p class="text-xs text-slate-400">
+      <p class="text-xs text-slate-600 dark:text-slate-400">
         {{ scenes.find((s) => s.id === activeId)?.caption }}
       </p>
     </div>
@@ -79,7 +79,7 @@ const activeId = ref<ShowcaseScene['id']>('home')
     <div class="hero-stage-perspective w-full">
       <div class="hero-window-frame relative">
         <div
-          class="pointer-events-none absolute -inset-4 -z-10 rounded-[36px] opacity-60 blur-3xl"
+          class="pointer-events-none absolute -inset-4 -z-10 rounded-[36px] opacity-35 blur-3xl dark:opacity-60"
           style="background: radial-gradient(circle at 50% 40%, rgba(99, 102, 241, 0.34), rgba(56, 189, 248, 0.16) 50%, transparent 75%);"
           aria-hidden="true"
         />
@@ -96,7 +96,7 @@ const activeId = ref<ShowcaseScene['id']>('home')
             <img
               :src="scene.webp"
               :alt="scene.alt"
-              class="block h-full w-full object-contain drop-shadow-[0_32px_90px_rgba(0,0,0,0.68)]"
+              class="block h-full w-full object-contain drop-shadow-[0_24px_60px_rgba(15,23,42,0.2)] dark:drop-shadow-[0_32px_90px_rgba(0,0,0,0.68)]"
               :fetchpriority="idx === 0 ? 'high' : 'low'"
               :loading="idx === 0 ? 'eager' : 'lazy'"
               decoding="async"

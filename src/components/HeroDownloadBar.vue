@@ -233,30 +233,30 @@ onMounted(async () => {
         :href="REPO_URL"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex h-12 items-center gap-2 rounded-full border border-white/14 bg-white/[0.05] px-6 text-[15px] font-medium text-slate-100 backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-white/28 hover:bg-white/[0.1]"
+        class="inline-flex h-12 items-center gap-2 rounded-full border border-slate-900/12 bg-white/85 px-6 text-[15px] font-medium text-slate-800 shadow-[0_4px_14px_rgba(15,23,42,0.06)] backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-900/25 hover:bg-white dark:border-white/14 dark:bg-white/[0.05] dark:text-slate-100 dark:shadow-none dark:hover:border-white/28 dark:hover:bg-white/[0.1]"
       >
-        <Github class="h-4.5 w-4.5 text-slate-300" />
+        <Github class="h-4.5 w-4.5 text-slate-600 dark:text-slate-300" />
         <span>GitHub 开源仓库</span>
         <span
           v-if="starCount !== null"
-          class="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-xs text-amber-300 tabular-nums"
+          class="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-2 py-0.5 text-xs text-amber-700 tabular-nums dark:bg-white/10 dark:text-amber-300"
         >
           ★ {{ starCount }}
         </span>
       </a>
     </div>
 
-    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-400">
+    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-600 dark:text-slate-400">
       <span class="inline-flex items-center gap-1.5">
-        <Sparkles class="h-3.5 w-3.5 text-indigo-400" />
+        <Sparkles class="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
         {{ primaryMeta.sub }}
       </span>
-      <span class="hidden text-slate-600 sm:inline">·</span>
+      <span class="hidden text-slate-300 dark:text-slate-600 sm:inline">·</span>
       <a
         :href="RELEASES_URL"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-0.5 text-slate-300 underline decoration-white/20 underline-offset-4 transition-colors hover:text-indigo-300"
+        class="inline-flex items-center gap-0.5 text-slate-700 underline decoration-slate-400/50 underline-offset-4 transition-colors hover:text-indigo-600 dark:text-slate-300 dark:decoration-white/20 dark:hover:text-indigo-300"
       >
         查看全部平台与历史版本
         <ArrowUpRight class="h-3.5 w-3.5" />
@@ -273,27 +273,27 @@ onMounted(async () => {
       target="_blank"
       rel="noopener noreferrer"
       class="glass-card group flex flex-col justify-between p-6 text-left transition-all hover:-translate-y-1"
-      :class="detectedPlatform === item.key ? 'ring-1 ring-indigo-400/50' : ''"
+      :class="detectedPlatform === item.key ? 'ring-1 ring-indigo-500/45 dark:ring-indigo-400/50' : ''"
     >
       <div>
         <div class="flex items-center justify-between">
-          <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] text-indigo-300">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-indigo-500/15 bg-indigo-500/8 text-indigo-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-indigo-300">
             <component :is="item.icon" class="h-5 w-5" />
           </div>
           <span
             v-if="detectedPlatform === item.key"
-            class="rounded-full border border-indigo-400/35 bg-indigo-500/15 px-2.5 py-0.5 text-[11px] font-medium text-indigo-200"
+            class="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 text-[11px] font-medium text-indigo-700 dark:border-indigo-400/35 dark:bg-indigo-500/15 dark:text-indigo-200"
           >
             当前系统推荐
           </span>
         </div>
 
-        <h3 class="mt-5 text-lg font-semibold text-white">{{ item.name }}</h3>
-        <div class="mt-1 text-xs font-medium text-indigo-300/90">{{ item.arch }}</div>
-        <p class="mt-3 text-sm leading-relaxed text-slate-400">{{ item.desc }}</p>
+        <h3 class="mt-5 text-lg font-semibold text-slate-900 dark:text-white">{{ item.name }}</h3>
+        <div class="mt-1 text-xs font-medium text-indigo-600 dark:text-indigo-300/90">{{ item.arch }}</div>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{{ item.desc }}</p>
       </div>
 
-      <div class="mt-6 flex items-center justify-between border-t border-white/8 pt-4 text-sm font-medium text-slate-200 group-hover:text-indigo-300">
+      <div class="mt-6 flex items-center justify-between border-t border-slate-900/8 pt-4 text-sm font-medium text-slate-700 group-hover:text-indigo-600 dark:border-white/8 dark:text-slate-200 dark:group-hover:text-indigo-300">
         <span>下载安装包 {{ latestVersion || '' }}</span>
         <Download class="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
       </div>
