@@ -15,7 +15,7 @@ const scenes: ShowcaseScene[] = [
   {
     id: 'home',
     label: '首页影院',
-    caption: 'Hero 随机巨幕轮播 · 多源媒体库聚合',
+    caption: '首页剧照轮播 · 多源媒体库聚合',
     avif: '/screenshots/hero-home.avif',
     webp: '/screenshots/hero-home.webp',
     alt: 'AniKino 原生桌面影院首页界面预览',
@@ -23,7 +23,7 @@ const scenes: ShowcaseScene[] = [
   {
     id: 'detail',
     label: '剧集详情',
-    caption: '15s 多背景剧照淡入轮播 · 莫奈液态玻璃选集卡片',
+    caption: '多背景剧照轮播 · 渐进模糊详情与选集视图',
     avif: '/screenshots/hero-detail.avif',
     webp: '/screenshots/hero-detail.webp',
     alt: 'AniKino 剧集详情页全屏剧照与选集列表预览',
@@ -34,7 +34,7 @@ const scenes: ShowcaseScene[] = [
     caption: '播放画质控制 · 独立弹幕 · 音轨与字幕切换',
     avif: '/screenshots/hero-player.avif',
     webp: '/screenshots/hero-player.webp',
-    alt: 'AniKino 播放页 Anime4K 超分与弹幕实机预览',
+    alt: 'AniKino 播放页画质控制与弹幕实机预览',
   },
 ]
 

@@ -1,6 +1,6 @@
 ---
 title: 刮削与元数据
-description: 为每个媒体库独立配置刮削源与优先级，通过多源字段混合补全自动构建高颜值海报墙。
+description: 为每个媒体库独立配置刮削源与优先级，通过多源字段混合补全自动构建完整的海报与元数据视图。
 group: 核心功能
 order: 3
 ---
@@ -17,7 +17,7 @@ AniKino 内置 **TMDB** 刮削器，并支持通过插件扩展 **Bangumi 番组
 
 ### 推荐组合示例
 
-- **日漫 / 番剧库**：`Bangumi 番组计划` → `TMDB` → `Fanart.tv`（免 TMDB Key 也能直接用 Bangumi 刮削！）
+- **日漫 / 番剧库**：`Bangumi 番组计划` → `TMDB` → `Fanart.tv`（无需 TMDB Key 即可直接使用 Bangumi 刮削）
 - **欧美剧 / 电影库**：`TMDB` → `TheTVDB (v4)` → `Fanart.tv`
 
 ## 2. 多源字段混合补全

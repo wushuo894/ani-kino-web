@@ -22,7 +22,7 @@ anikino://open?bangumiId=400602
 anikino://open?tmdbId=209867&type=series&season=1&episode=7
 ```
 
-- **时间点分享（直接空降到第 532 秒起播）**：
+- **时间点分享（从第 532 秒起播）**：
 ```text
 anikino://open?tmdbId=209867&type=series&season=1&episode=7&pos=532
 ```
@@ -59,7 +59,7 @@ anikino://play?url=https%3A%2F%2Fexample.com%2Fvideo.mkv&title=%E8%8A%99%E8%8E%8
 
 ## 4. 一键安装插件与预填添加播放源（安全确认）
 
-出于安全保护，以下写操作**绝不静默执行**，唤起后一定会先弹出确认窗口或预填表单由你亲自核对：
+出于安全保护，以下写操作**不会静默执行**，唤起后会先弹出确认窗口或预填表单，由你确认后再应用：
 
 - **从官方商店安装插件**：`anikino://plugin/install?id=ani-kino-plugin-bangumi`
 - **从外部链接安装 `.akpkg`**：`anikino://plugin/install?url=https%3A%2F%2Fexample.com%2Fdemo.akpkg`

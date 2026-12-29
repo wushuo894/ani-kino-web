@@ -57,9 +57,9 @@ ani-kino-plugin-demo/
 | `anikino.http.request(opts)` | 使用宿主代理设置，接收 `method`、`url`、`headers`、`body`、`timeoutMs` 等字段。声明 `permissions: ["http"]` 后可用。 |
 | `anikino.http.failStatus(code, message)` | 报告上游 HTTP 状态及错误信息，交由宿主处理。 |
 | `anikino.crypto.*` | 提供 `md5`、`sha256`、`hmacSha256`、`base64Encode`、`base64Decode`、`rsaEncryptPKCS1`、`aesCbcEncrypt`、`aesCbcDecrypt` 和 `uuid`。 |
-| `anikino.kv.get(k)` / `set(k, v)` / `delete(k)` | 按插件隔离的本地轻量持久化缓存（适合存登录 Token） |
-| `anikino.imageProxyUrl(sourceId, url)` | 将需鉴权或防盗链的远端图片转为本机代理缓存地址 |
-| `anikino.log.info / warn / error` | 写入客户端本地日志文件，便于调试排错 |
+| `anikino.kv.get(k)` / `set(k, v)` / `delete(k)` | 按插件隔离的本地轻量持久化缓存（适合存登录 Token）。 |
+| `anikino.imageProxyUrl(sourceId, url)` | 将需鉴权或防盗链的远端图片转为本机代理缓存地址。 |
+| `anikino.log.info / warn / error` | 写入客户端本地日志文件，便于调试排错。 |
 
 ## 4. 四类插件核心导出函数
 

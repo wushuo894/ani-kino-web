@@ -5,7 +5,7 @@ group: 播放体验
 order: 5.5
 ---
 
-## 1. Bangumi 自动点格子
+## 1. Bangumi 自动标记已看（点格子）
 
 打开 **「设置 → 弹幕 → Bangumi 追番同步」**，填写 Bangumi Personal Access Token，点击「测试」验证账号后，开启「播完自动同步 Bangumi 进度」并保存。这里留空时，AniKino 可复用 Bangumi 刮削插件已保存的 Token。
 
@@ -18,7 +18,7 @@ order: 5.5
 
 ## 3. 智能跳过片头（OP）与片尾（ED）
 
-播放过程中，AniKino 会自动识别当前剧集的片头/片尾区间，并在右下角弹出悬浮 **「跳过片头 / 跳过片尾」** 胶囊按钮：
+播放过程中，AniKino 会自动识别当前剧集的片头 / 片尾区间，并在右下角弹出悬浮 **「跳过片头 / 跳过片尾」** 胶囊按钮：
 
 - **服务端标记优先**：自动读取 **Emby / Jellyfin（Intro Skipper）** 与 **Plex Marker** 下发的精确片头片尾区间。
 - **容器章节自动识别**：对于本地 MKV / 蓝光视频，自动识别内置章节标题（如 `OP`、`Opening`、`ED`、`Ending`、`片头`、`片尾` 等）生成一键跳过按钮。

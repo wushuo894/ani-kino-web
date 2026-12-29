@@ -175,7 +175,14 @@
 .docs-prose td {
   padding: 0.65rem 0.9rem;
   text-align: left;
+  vertical-align: top;
+  word-break: normal;
+  overflow-wrap: break-word;
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.docs-prose td:not(:last-child) {
+  min-width: 7em;
 }
 
 .docs-prose th {
