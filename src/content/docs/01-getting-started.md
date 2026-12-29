@@ -27,12 +27,12 @@ xattr -dr com.apple.quarantine /Applications/AniKino.app
 
 > macOS 的 v1.0.6 及更早正式版使用 libmpv。AVPlayer 内核切换与 MetalFX 的首发版本以 [GitHub Releases 的更新日志](https://github.com/wushuo894/ani-kino/releases) 为准。可在「设置 → 关于」查看已安装的版本。
 
-- **macOS** 默认使用系统 **AVPlayer**。播放原生兼容的视频无需预先下载辅助组件；在 **「设置 → 内核与画质 → 首选播放内核」** 可切换为 **libmpv**，保存后下次起播生效。播放需要转封装的 MKV 或本地蓝光 ISO 时，可按需下载 **FFmpeg** 等辅助组件。
+- **macOS** 默认使用 **libmpv**，可在 **「设置 → 内核与画质 → 首选播放内核」** 切换为系统原生 **AVPlayer**，保存后下次起播生效。
 - **Windows 和 Linux** 使用 **libmpv**。Windows 可在 **「内核与画质」** 一键下载或手动导入对应组件。Linux 可复用系统的 `libmpv.so.2`，例如在 Debian / Ubuntu 上安装 `libmpv2`。
-- 使用 libmpv 或需要转封装 / 渲染特效字幕而缺少必需组件时，会引导一键补全。下载组件时会校验远端 SHA-256 完整性，遇到 GitHub API 限流时会自动降级跳过校验继续完成下载。
+- **首次起播前自动补齐运行组件**：无论从媒体库点播、双击本地文件、拖入窗口还是通过 `anikino://` 协议唤起，首次播放前均会按当前内核引导一键补齐全部必需组件（AVPlayer 补齐 **FFmpeg、libass 与兜底字体**；libmpv 补齐 **libmpv、FFmpeg、Anime4K 着色器与兜底字体**），无需手动安装 Homebrew 或其他命令行工具。下载时会校验远端 SHA-256 完整性，遇到 GitHub API 限流时自动降级继续下载。
 - 下载组件较慢时，可在 **「设置 → 网络与缓冲」** 检查全局代理和直连设置。两种内核的画质选项见 [播放、画质与弹幕](/docs/playback-danmaku)。
 
-> 提示：AniKino 支持直接拖放视频文件、`.strm` 或蓝光 `.iso` 原盘到主窗口立即播放，也支持通过系统右键「打开方式」唤起。
+> 提示：支持直接拖放视频文件、`.strm`、蓝光 `.iso` 原盘或 `.akpkg` 插件包到主窗口播放或安装；也可在 **「设置 → 常规 → 文件默认打开方式」** 按分组一键接管系统默认打开方式（默认勾选 `MP4 / MKV` 与 `.akpkg`，其他格式与蓝光 `.iso` 按需勾选；macOS 与 Linux 一键生效，Windows 直达系统默认应用设置页）。
 
 ### 组件离线导入
 

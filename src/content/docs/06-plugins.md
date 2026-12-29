@@ -11,7 +11,7 @@ AniKino 通过轻量化 `.akpkg` 插件包扩展核心能力，插件运行在�
 
 1. **客户端内安装**：打开 **「设置 → 插件与商店 → 官方插件商店」**，一键安装或更新。
 2. **网页商店一键唤起**：访问 [AniKino 插件商店网页](https://ani-kino-plugins-sources.wushuo.top/)，点击任意插件卡片上的 **「一键安装」**，将自动唤起本机 AniKino 客户端弹出确认框完成安装。
-3. **导入本地 `.akpkg` 包**：在 **「设置 → 插件与商店」** 点击 **「导入本地插件」**，选择从 [插件发布页](https://github.com/wushuo894/ani-kino-plugins/releases) 下载的 `.akpkg` 文件。每个包的 `plugin.json` 中，`version` 是插件版本，`minVersion` 是最低 AniKino 版本。
+3. **导入或双击本地 `.akpkg` 包**：在 **「设置 → 插件与商店」** 点击 **「导入本地插件」**，或直接**双击 / 拖入**本地 `.akpkg` 文件至 AniKino 窗口，确认后即可完成安装（从 [插件发布页](https://github.com/wushuo894/ani-kino-plugins/releases) 获取）。每个包的 `plugin.json` 中，`version` 是插件版本，`minVersion` 是最低 AniKino 版本。
 
 ## 2. 官方插件一览（16 款）
 
