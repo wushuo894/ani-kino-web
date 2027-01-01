@@ -1,6 +1,7 @@
 ---
 import Layout from './Layout.astro'
 import '../styles/docs.css'
+import { repoUrl, pluginsStoreUrl } from '../links'
 import type { MarkdownHeading } from 'astro'
 
 export interface DocNavItem {
@@ -24,9 +25,6 @@ interface Props {
 }
 
 const { title, description, currentSlug, docs, headings, prevDoc, nextDoc } = Astro.props
-
-const repoUrl = 'https://github.com/wushuo894/ani-kino'
-const pluginsStoreUrl = 'https://ani-kino-plugins-sources.wushuo.top/'
 
 // 按出现顺序保留分组
 const grouped: { group: string; items: DocNavItem[] }[] = []
@@ -64,7 +62,7 @@ const searchIndexPayload = JSON.stringify(
             alt="AniKino Logo"
             class="h-7 w-7 [filter:drop-shadow(0_0_1px_rgba(15,23,42,0.55))_drop-shadow(0_2px_4px_rgba(15,23,42,0.22))] dark:[filter:none]"
           />
-          <span class="text-[15px] font-bold tracking-tight">AniKino</span>
+          <span class="text-[15px] font-bold tracking-tight max-[375px]:hidden">AniKino</span>
         </a>
         <span class="hidden h-4 w-px bg-slate-900/15 dark:bg-white/15 sm:inline-block" />
         <a
@@ -75,8 +73,9 @@ const searchIndexPayload = JSON.stringify(
         </a>
       </div>
 
-      <div class="hidden items-center gap-6 text-[13.5px] font-medium text-slate-600 dark:text-slate-300 md:flex">
+      <div class="hidden items-center gap-6 text-[13.5px] font-medium text-slate-600 dark:text-slate-300 lg:flex">
         <a href="/" class="transition-colors hover:text-slate-950 dark:hover:text-white">首页</a>
+        <a href="/server/" class="transition-colors hover:text-slate-950 dark:hover:text-white">服务端</a>
         <a href="/docs/getting-started" class="text-slate-950 dark:text-white">使用文档</a>
         <a
           href={pluginsStoreUrl}
@@ -206,6 +205,11 @@ const searchIndexPayload = JSON.stringify(
       <!-- 正文区域 -->
       <main class="min-w-0">
         <article class="rounded-3xl border border-slate-900/8 bg-white/88 p-6 shadow-[0_14px_40px_rgba(15,23,42,0.06)] backdrop-blur-xl dark:border-white/10 dark:bg-[#101521]/75 dark:shadow-[0_20px_50px_rgba(0,0,0,0.35)] sm:p-9">
+          {currentSlug.startsWith('server-') && (
+            <a href="/server/" class="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-indigo-700 dark:text-indigo-300">
+              <img src="/anikino-server.png" width="22" height="22" alt="" /> AniKino Server →
+            </a>
+          )}
           <header class="mb-8 border-b border-slate-900/8 pb-6 dark:border-white/8">
             <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">{title}</h1>
             <p class="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-[15px]">{description}</p>

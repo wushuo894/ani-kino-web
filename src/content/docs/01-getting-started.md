@@ -47,4 +47,6 @@ xattr -dr com.apple.quarantine /Applications/AniKino.app
 
 ## 3. 添加第一个播放源
 
-完成内核初始化后，点击左侧导航栏的 **「播放源」** → **「添加播放源」**，接入你的 Emby、Jellyfin、Plex、WebDAV、网盘或本地媒体目录。详细步骤请参阅 [媒体源接入](/docs/media-sources)。
+完成内核初始化后，点击左侧导航栏的 **「播放源」** → **「添加播放源」**，接入你的 AniKino Server、Emby、Jellyfin、Plex、WebDAV、网盘或本地媒体目录。详细步骤请参阅 [媒体源接入](/docs/media-sources)。
+
+想在 NAS 或 Linux 主机上管理家庭片库？查看 [AniKino Server 部署指南](/docs/server-setup)。已经部署的用户可以直接 [连接客户端](/docs/server-connect)。

@@ -1,0 +1,66 @@
+---
+import { repoUrl } from '../links'
+
+interface Props { server?: boolean }
+
+// 两个产品各自保留页内锚点，窄屏也能直接切换产品。
+const { server = false } = Astro.props
+const nav = server
+  ? [['/', '桌面客户端'], ['#features', '特色功能'], ['#performance', '大库实测'], ['#install', '安装方式'], ['#connect', '连接设备'], ['/docs/server-setup', '使用文档']]
+  : [['#quality', '画质引擎'], ['#danmaku', '弹幕与字幕'], ['#plugins', '插件生态'], ['#features', '全能特性'], ['/server/', '服务端'], ['/docs/getting-started', '使用文档']]
+---
+<!-- 顶部悬浮毛玻璃导航 -->
+<header class="fixed inset-x-0 top-4 z-50 px-4">
+  <nav
+    class="mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full border border-slate-900/10 bg-white/80 px-4 shadow-[0_12px_32px_rgba(15,23,42,0.08)] backdrop-blur-2xl dark:border-white/10 dark:bg-[#0d121d]/75 dark:shadow-[0_16px_40px_rgba(0,0,0,0.45)] sm:px-6"
+  >
+    <a href="/" class="flex items-center gap-1.5 sm:gap-2.5 text-slate-900 no-underline dark:text-white">
+      <img
+        src="/favicon.svg"
+        alt="AniKino Logo"
+        class="h-7 w-7 [filter:drop-shadow(0_0_1px_rgba(15,23,42,0.55))_drop-shadow(0_2px_4px_rgba(15,23,42,0.22))] dark:[filter:none]"
+      />
+      <span class="text-[15px] font-bold tracking-tight max-[360px]:hidden">AniKino</span>
+    </a>
+
+    <div class="hidden items-center gap-6 text-[13.5px] font-medium text-slate-600 dark:text-slate-300 lg:flex">
+      {nav.map(([url, label]) => (
+        <a href={url} class="transition-colors hover:text-slate-950 dark:hover:text-white">{label}</a>
+      ))}
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <a href={server ? '/' : '/server/'} class="px-1 text-xs font-medium text-indigo-700 dark:text-indigo-300 lg:hidden">
+        {server ? '客户端' : '服务端'}
+      </a>
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label="切换浅色或深色模式"
+        class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-900/10 bg-slate-900/[0.04] text-slate-600 transition-colors hover:border-slate-900/20 hover:bg-slate-900/[0.08] hover:text-slate-950 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-white/25 dark:hover:bg-white/[0.09] dark:hover:text-white"
+      >
+        <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <svg class="block h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </button>
+      <a
+        href={server ? '/#download' : repoUrl}
+        target={server ? undefined : '_blank'}
+        rel="noopener noreferrer"
+        class="hidden rounded-full border border-slate-900/10 bg-slate-900/[0.04] px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-slate-900/20 hover:bg-slate-900/[0.08] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-white/25 dark:hover:bg-white/[0.09] sm:inline-flex"
+      >
+        {server ? '下载客户端' : 'GitHub'}
+      </a>
+      <a
+        href={server ? "#install" : "#download"}
+        class="inline-flex items-center rounded-full bg-indigo-600 px-2.5 py-1.5 sm:px-4 text-xs font-semibold text-white shadow-[0_6px_20px_rgba(79,70,229,0.32)] transition-all hover:bg-indigo-500 dark:bg-indigo-500 dark:shadow-[0_6px_20px_rgba(99,102,241,0.45)] dark:hover:bg-indigo-400"
+      >
+        {server ? '部署指南' : '立即下载'}
+      </a>
+    </div>
+  </nav>
+</header>

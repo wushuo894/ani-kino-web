@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 494" fill="none">
+  <title>AniKino Server 家庭媒体服务器</title>
+  <defs>
+    <linearGradient id="top" x1=".2" y1=".1" x2=".8" y2=".85">
+      <stop stop-color="#b0c9ff"/><stop offset=".33" stop-color="#9591fc"/><stop offset=".78" stop-color="#6c64e5"/><stop offset="1" stop-color="#8782ff"/>
+    </linearGradient>
+    <linearGradient id="face">
+      <stop stop-color="#625fc5"/><stop offset=".03" stop-color="#827cf3"/><stop offset=".28" stop-color="#6961d7"/><stop offset=".465" stop-color="#514abc"/><stop offset=".51" stop-color="#413e9d"/><stop offset=".73" stop-color="#343186"/><stop offset=".96" stop-color="#22245c"/><stop offset="1" stop-color="#403c97"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#a7eaff"/><stop offset=".25" stop-color="#f6f7ff"/><stop offset=".47" stop-color="#b7cdff"/><stop offset=".53" stop-color="#fff"/><stop offset=".89" stop-color="#9d9aff"/><stop offset="1" stop-color="#dccaff"/>
+    </linearGradient>
+    <linearGradient id="plate"><stop stop-color="#9298ff"/><stop offset=".4" stop-color="#6867e5"/><stop offset="1" stop-color="#363792"/></linearGradient>
+    <linearGradient id="line"><stop stop-color="#62eeff"/><stop offset=".42" stop-color="#84dbff"/><stop offset=".88" stop-color="#928aff"/><stop offset="1" stop-color="#bdbdff"/></linearGradient>
+    <radialGradient id="aura"><stop stop-color="#8b80ff" stop-opacity=".46"/><stop offset="1" stop-color="#6969ff" stop-opacity="0"/></radialGradient>
+    <filter id="glow" x="-.4" y="-.4" width="1.8" height="1.8"><feGaussianBlur stdDeviation="4.3"/></filter>
+    <filter id="shade" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="19"/></filter>
+    <pattern id="grid" width="28" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#8488fb"/><circle cx="16" cy="9" r="1.1" fill="#8488fb"/>
+    </pattern>
+    <mask id="fade"><ellipse cx="300" cy="255" rx="300" ry="231" fill="url(#aura)"/></mask>
+    <!-- 所有盘位共用相同的等距投影，前后部用不同反光表现厚度。 -->
+    <path id="lid" d="M265 31 Q300 14 335 31 L499 110 Q533 127 499 144 L335 223 Q300 240 265 223 L101 144 Q67 127 101 110Z"/>
+    <path id="seam" d="M86 142 Q86 154 103 162 L265 240 Q300 257 335 240 L497 162 Q514 154 514 142"/>
+    <path id="vent" d="M0 0v11"/>
+    <g id="tier">
+      <use href="#seam" y="44" stroke="#262660" stroke-width="15"/>
+      <use href="#seam" y="46" stroke="url(#line)" stroke-width="4"/>
+      <use href="#seam" y="46" stroke="#68eaff" stroke-width="5" filter="url(#glow)"/>
+      <path d="M84 126 V172 Q84 184 102 192 L265 271 Q300 288 335 271 L498 192 Q516 184 516 172 V126Z" fill="url(#face)" stroke="#403699" stroke-width="1.2"/>
+      <path d="M86 146 V171 Q86 182 103 190 L265 269 Q300 286 335 269 L498 190 Q514 182 514 171" stroke="#bebcff" stroke-opacity=".48" stroke-width="1.3"/>
+      <use href="#lid" fill="url(#plate)" stroke="url(#edge)" stroke-width="2.3"/>
+      <g transform="matrix(1 .481 0 1 116 167)">
+        <rect width="135" height="19" rx="9.5" fill="#2f338f" stroke="#bdbbff" stroke-opacity=".43"/>
+        <rect x="3" y="3" width="129" height="13" rx="6.5" fill="#262967"/>
+        <rect x="10" y="8" width="81" height="3" rx="1.5" fill="#6d72cd"/>
+        <circle cx="110" cy="9.5" r="4" fill="#8effef" filter="url(#glow)"/>
+        <circle cx="110" cy="9.5" r="2.7" fill="#a3fff3"/>
+        <circle cx="122" cy="9.5" r="2.7" fill="#a7adff"/>
+      </g>
+      <g transform="matrix(1 -.481 0 1 368 228)" stroke="#171a52" stroke-width="4" stroke-linecap="round">
+        <use href="#vent"/><use href="#vent" x="7"/><use href="#vent" x="14"/><use href="#vent" x="21"/><use href="#vent" x="28"/><use href="#vent" x="35"/><use href="#vent" x="42"/><use href="#vent" x="49"/><use href="#vent" x="56"/><use href="#vent" x="63"/><use href="#vent" x="70"/><use href="#vent" x="77"/><use href="#vent" x="84"/><use href="#vent" x="91"/><use href="#vent" x="98"/><use href="#vent" x="105"/>
+      </g>
+    </g>
+  </defs>
+  <ellipse cx="300" cy="244" rx="300" ry="240" fill="url(#aura)"/>
+  <rect width="600" height="494" fill="url(#grid)" mask="url(#fade)"/>
+  <g stroke="#8588f7" stroke-width="1.5">
+    <path d="M208 339 85 400H30M391 342l128 64h51M495 234l68-34v-73M144 200 44 150V85" stroke-dasharray="4 5"/>
+    <circle cx="26" cy="400" r="4"/><circle cx="574" cy="406" r="4"/><circle cx="563" cy="122" r="5"/><circle cx="44" cy="80" r="5"/>
+  </g>
+  <use href="#lid" y="209" fill="#39339d" opacity=".58" filter="url(#shade)"/>
+  <use href="#lid" transform="translate(-59 175) scale(1.2)" stroke="#999bff" opacity=".57"/>
+  <use href="#lid" transform="translate(-30 177) scale(1.1)" stroke="#a3aaff" stroke-width="2" opacity=".8"/>
+  <use href="#tier" y="151"/><use href="#tier" y="85"/><use href="#tier" y="19"/>
+  <use href="#lid" y="19" fill="url(#top)" stroke="url(#edge)" stroke-width="2.2"/>
+  <use href="#lid" transform="translate(15 25.5) scale(.95)" stroke="#fcfcff" stroke-opacity=".43"/>
+  <!-- 使用服务端应用的像素图标作为设备顶面的印记。 -->
+  <g transform="matrix(.202 .097 -.202 .097 300 46)">
+    <g transform="translate(512 512) scale(0.86) translate(-512 -524)">
+  <rect x="260" y="236" width="72" height="36" fill="#FFFFFF"/>
+  <rect x="692" y="236" width="72" height="36" fill="#FFFFFF"/>
+  <rect x="224" y="272" width="144" height="36" fill="#FFFFFF"/>
+  <rect x="656" y="272" width="144" height="36" fill="#FFFFFF"/>
+  <rect x="224" y="308" width="36" height="36" fill="#FFFFFF"/>
+  <rect x="260" y="308" width="72" height="36" fill="#F9A8D4"/>
+  <rect x="332" y="308" width="72" height="36" fill="#FFFFFF"/>
+  <rect x="620" y="308" width="72" height="36" fill="#FFFFFF"/>
+  <rect x="692" y="308" width="72" height="36" fill="#F9A8D4"/>
+  <rect x="764" y="308" width="36" height="36" fill="#FFFFFF"/>
+  <rect x="224" y="344" width="36" height="36" fill="#FFFFFF"/>
+  <rect x="260" y="344" width="108" height="36" fill="#F9A8D4"/>
+  <rect x="368" y="344" width="288" height="36" fill="#FFFFFF"/>
+  <rect x="656" y="344" width="108" height="36" fill="#F9A8D4"/>
+  <rect x="764" y="344" width="36" height="36" fill="#FFFFFF"/>
+  <rect x="224" y="380" width="36" height="36" fill="#FFFFFF"/>
+  <rect x="260" y="380" width="72" height="36" fill="#F9A8D4"/>
+  <rect x="332" y="380" width="360" height="36" fill="#FFFFFF"/>
+  <rect x="692" y="380" width="72" height="36" fill="#F9A8D4"/>
+  <rect x="764" y="380" width="36" height="36" fill="#FFFFFF"/>
+  <rect x="224" y="416" width="576" height="36" fill="#FFFFFF"/>
+  <rect x="188" y="452" width="72" height="36" fill="#FFFFFF"/>
+  <rect x="260" y="452" width="216" height="36" fill="#1E1B4B"/>
+  <rect x="476" y="452" width="72" height="36" fill="#FFFFFF"/>
+  <rect x="548" y="452" width="216" height="36" fill="#1E1B4B"/>
+  <rect x="764" y="452" width="72" height="36" fill="#FFFFFF"/>
+  <rect x="188" y="488" width="108" height="36" fill="#1E1B4B"/>
+  <rect x="296" y="488" width="36" height="36" fill="#FECDD3"/>
+  <rect x="332" y="488" width="108" height="36" fill="#F43F5E"/>
+  <rect x="440" y="488" width="144" height="36" fill="#1E1B4B"/>
+  <rect x="584" y="488" width="36" height="36" fill="#A5F3FC"/>
+  <rect x="620" y="488" width="108" height="36" fill="#06B6D4"/>
+  <rect x="728" y="488" width="108" height="36" fill="#1E1B4B"/>
+  <rect x="188" y="524" width="72" height="36" fill="#FFFFFF"/>
+  <rect x="260" y="524" width="36" height="36" fill="#1E1B4B"/>
+  <rect x="296" y="524" width="144" height="36" fill="#F43F5E"/>
+  <rect x="440" y="524" width="36" height="36" fill="#1E1B4B"/>
+  <rect x="476" y="524" width="72" height="36" fill="#FFFFFF"/>
+  <rect x="548" y="524" width="36" height="36" fill="#1E1B4B"/>
+  <rect x="584" y="524" width="144" height="36" fill="#06B6D4"/>
+  <rect x="728" y="524" width="36" height="36" fill="#1E1B4B"/>
+  <rect x="764" y="524" width="72" height="36" fill="#FFFFFF"/>
+  <rect x="188" y="560" width="72" height="36" fill="#FFFFFF"/>
+  <rect x="260" y="560" width="216" height="36" fill="#1E1B4B"/>
+  <rect x="476" y="560" width="72" height="36" fill="#FFFFFF"/>
+  <rect x="548" y="560" width="216" height="36" fill="#1E1B4B"/>
+  <rect x="764" y="560" width="72" height="36" fill="#FFFFFF"/>
+  <rect x="188" y="596" width="648" height="36" fill="#FFFFFF"/>
+  <rect x="224" y="632" width="252" height="36" fill="#FFFFFF"/>
+  <rect x="476" y="632" width="72" height="36" fill="#F472B6"/>
+  <rect x="548" y="632" width="252" height="36" fill="#FFFFFF"/>
+  <rect x="224" y="668" width="576" height="36" fill="#FFFFFF"/>
+  <rect x="260" y="704" width="504" height="36" fill="#FFFFFF"/>
+  <rect x="296" y="740" width="432" height="36" fill="#FFFFFF"/>
+  <rect x="368" y="776" width="288" height="36" fill="#FFFFFF"/>
+  <!-- 第 2 版阶梯微垂像素胡须 -->
+  <rect x="80" y="596" width="72" height="24" fill="#FFFFFF"/>
+  <rect x="116" y="668" width="36" height="24" fill="#FFFFFF"/>
+  <rect x="80" y="684" width="44" height="24" fill="#FFFFFF"/>
+  <rect x="872" y="596" width="72" height="24" fill="#FFFFFF"/>
+  <rect x="872" y="668" width="36" height="24" fill="#FFFFFF"/>
+  <rect x="900" y="684" width="44" height="24" fill="#FFFFFF"/>
+  </g>
+  </g>
+</svg>

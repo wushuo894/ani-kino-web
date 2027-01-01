@@ -1,0 +1,338 @@
+---
+import {
+  ArrowDown,
+  ArrowRight,
+  BookOpen,
+  Check,
+  Clapperboard,
+  Container,
+  FolderOpen,
+  Gauge,
+  History,
+  Laptop,
+  ListVideo,
+  PanelsTopLeft,
+  Radio,
+  ScanSearch,
+  SkipForward,
+  Sparkles,
+  UsersRound,
+} from 'lucide-vue-next'
+import Layout from '../layouts/Layout.astro'
+import SiteHeader from '../components/SiteHeader.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+import ServerRelease from '../components/ServerRelease.astro'
+import ServerConnect from '../components/ServerConnect.astro'
+import SeriesGroupingDemo from '../components/SeriesGroupingDemo.astro'
+import ServerBenchmark from '../components/ServerBenchmark.vue'
+
+// Hero 顶部速览的 4 项真实核心锚点
+const heroMetrics = [
+  { value: '52 MiB', label: 'SQLite 长测工作集' },
+  { value: '1.6 ms', label: '千人定速 P95 延迟' },
+  { value: '15 万部', label: '185 万条记录大库实测' },
+  { value: 'Emby 兼容', label: '直连主流多端播放器' },
+]
+
+// 场景化核心能力矩阵（按整理入库 → 追剧体验 → 多人多端编排）
+const features = [
+  {
+    icon: ListVideo,
+    tag: '整理',
+    tone: 'border-indigo-500/25 bg-indigo-500/10 text-indigo-600 dark:border-indigo-400/25 dark:bg-indigo-500/15 dark:text-indigo-300',
+    title: '按片源精准校准分季与特别篇',
+    text: '集序和资料站对不上？一键切换 TMDB 剧集组，或导入本地与 GitHub 集序方案；手动调整还能写回本地 NFO 持久化。',
+  },
+  {
+    icon: ScanSearch,
+    tag: '刮削',
+    tone: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-600 dark:border-emerald-400/25 dark:bg-emerald-500/15 dark:text-emerald-300',
+    title: '番剧与电影各自独立选源',
+    text: '按媒体库自由编排刮削源顺序，主源缺失时自动跨源补全。已有精心整理的 NFO 与海报？也可切换为纯本地资料模式。',
+  },
+  {
+    icon: FolderOpen,
+    tag: '接入',
+    tone: 'border-amber-500/25 bg-amber-500/10 text-amber-600 dark:border-amber-400/25 dark:bg-amber-500/15 dark:text-amber-300',
+    title: '多协议挂载，自动拼出艺术封面墙',
+    text: '原生接入本地磁盘、WebDAV、SMB、NFS 与 OpenList。未设置封面时自动挑选最多 9 张高清海报拼成媒体库封面墙。',
+  },
+  {
+    icon: SkipForward,
+    tag: '追剧',
+    tone: 'border-sky-500/25 bg-sky-500/10 text-sky-600 dark:border-sky-400/25 dark:bg-sky-500/15 dark:text-sky-300',
+    title: '片头提前识别，片尾留住彩蛋',
+    text: '入库优先读取内嵌章节，缺失标记时自动比对同季音频指纹。一键跳过片头片尾，精准停在正片与片尾彩蛋之前。',
+  },
+  {
+    icon: Radio,
+    tag: '实时',
+    tone: 'border-violet-500/25 bg-violet-500/10 text-violet-600 dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-300',
+    title: '新集入库，桌面端实时增量刷新',
+    text: '通过实时事件推送，客户端仅刷新变动栏目。打开长篇连载番剧时秒出当前季详情，跨季选集目录同步就绪。',
+  },
+  {
+    icon: History,
+    tag: '记录',
+    tone: 'border-rose-500/25 bg-rose-500/10 text-rose-600 dark:border-rose-400/25 dark:bg-rose-500/15 dark:text-rose-300',
+    title: '精细观影足迹，误点随时可撤回',
+    text: '按日期回溯每一次播放记录。误点其他剧集可单独撤回该次明细，完整保留原有续播断点、已看标记与累计次数。',
+  },
+  {
+    icon: PanelsTopLeft,
+    tag: '续播',
+    tone: 'border-teal-500/25 bg-teal-500/10 text-teal-600 dark:border-teal-400/25 dark:bg-teal-500/15 dark:text-teal-300',
+    title: '一部剧，一个统一的续播入口',
+    text: '可将「接下来观看」并入「继续观看」。未看完接着断点播，看完自动衔接下一集，电影与番剧按最近观影自然排列。',
+  },
+  {
+    icon: UsersRound,
+    tag: '多用户',
+    tone: 'border-fuchsia-500/25 bg-fuchsia-500/10 text-fuchsia-600 dark:border-fuchsia-400/25 dark:bg-fuchsia-500/15 dark:text-fuchsia-300',
+    title: '多账号独立片单与权限隔离',
+    text: '按成员精细分配可见媒体库，收藏、历史与进度完全隔离。仅需网页端管理的私有库，还可设为「仅网页可见」。',
+  },
+  {
+    icon: Clapperboard,
+    tag: '流媒体',
+    tone: 'border-orange-500/25 bg-orange-500/10 text-orange-600 dark:border-orange-400/25 dark:bg-orange-500/15 dark:text-orange-300',
+    title: '局域网原画直出，外网按需转码',
+    text: '优先直放原文件，按设备能力自动调用 FFmpeg 转封装或硬件转码；支持按账号限制外网码率，出门追剧同样流畅。',
+  },
+]
+
+const compatibleClients = [
+  'AniKino 桌面端',
+  '内置 Web 端',
+  'Infuse',
+  'VidHub',
+  'SenPlayer',
+  'Yamby',
+  'Emby 兼容客户端',
+]
+---
+<Layout
+  title="AniKino Server — 轻量高性能自托管家庭媒体服务器"
+  description="将 AniKino Server 部署在 NAS 或 Linux 主机：15 万部作品压测 SQLite 仅 52 MiB 内存、PostgreSQL 千人并发 P95 仅 1.6 ms。支持跨目录合并番剧、校准剧集组、检测片头片尾与标准 Emby 协议。"
+  cover="/og-server.png"
+  icon="/anikino-server.png"
+>
+  <SiteHeader server />
+  <main class="relative mx-auto max-w-6xl px-5 pt-28 pb-24 sm:px-8 sm:pt-36">
+    <!-- 顶部莫奈氛围光晕 -->
+    <div class="pointer-events-none absolute inset-x-0 top-10 -z-10 mx-auto flex max-w-5xl justify-between opacity-75" aria-hidden="true">
+      <div class="ambient-orb h-80 w-80 rounded-full bg-indigo-500/18 blur-[110px] dark:bg-indigo-500/24" />
+      <div class="ambient-orb-delayed h-80 w-80 rounded-full bg-sky-400/16 blur-[110px] dark:bg-violet-500/22" />
+    </div>
+
+    <!-- 1. Hero 首屏 -->
+    <section class="grid items-center gap-10 text-center lg:grid-cols-[1.08fr_0.92fr] lg:gap-8 lg:text-left">
+      <div>
+        <div class="inline-flex items-center gap-2.5 rounded-full border border-indigo-500/20 bg-indigo-500/8 py-1.5 pr-4 pl-2 text-xs font-semibold text-indigo-700 backdrop-blur-md dark:border-indigo-400/25 dark:bg-indigo-500/12 dark:text-indigo-200">
+          <img src="/anikino-server.png" width="24" height="24" alt="" class="rounded-lg shadow-sm" />
+          <span>AniKino Server</span>
+          <span class="h-1 w-1 rounded-full bg-indigo-400/70" aria-hidden="true" />
+          <span class="font-medium opacity-90">Go 原生自托管家庭媒体服务器</span>
+        </div>
+
+        <h1 class="mt-6 text-[clamp(2.5rem,5.4vw,4.25rem)] leading-[1.12] font-extrabold tracking-tight">
+          全家的片库，<br />
+          <span class="bg-linear-to-r from-indigo-600 via-violet-500 to-sky-500 bg-clip-text text-transparent dark:from-indigo-300 dark:via-violet-400 dark:to-sky-300">
+            各自的进度。
+          </span>
+        </h1>
+
+        <p class="mx-auto mt-5 max-w-xl text-base leading-7 text-slate-600 dark:text-slate-300 lg:mx-0">
+          为番剧与家庭影音深度打磨的自托管媒体服务端。跨目录自动合并多季剧集、提前识别片头片尾，同时兼具极低内存占用与高并发响应——无论用 AniKino、浏览器还是 Emby 生态播放器，打开即续播。
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+          <a
+            class="inline-flex items-center gap-2 rounded-full bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:-translate-y-0.5 hover:bg-indigo-500"
+            href="#install"
+          >
+            立即部署服务端 <ArrowDown size={16} aria-hidden="true" />
+          </a>
+          <a
+            href="#performance"
+            class="inline-flex items-center gap-1.5 rounded-full border border-slate-900/12 bg-white/75 px-5 py-3 text-sm font-semibold text-slate-800 backdrop-blur-sm transition hover:border-indigo-500/40 hover:text-indigo-700 dark:border-white/12 dark:bg-white/6 dark:text-slate-100 dark:hover:border-indigo-400/40 dark:hover:text-indigo-300"
+          >
+            <Gauge size={16} aria-hidden="true" />查看 15 万部实测
+          </a>
+          <a
+            href="#connect"
+            class="inline-flex items-center gap-1 rounded-full px-3 py-3 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-500/10 dark:text-indigo-300"
+          >
+            连接客户端 <ArrowRight size={15} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-[440px] lg:max-w-none">
+        <div
+          class="pointer-events-none absolute inset-6 -z-10 rounded-full bg-linear-to-tr from-indigo-500/22 via-violet-500/16 to-sky-400/22 blur-3xl dark:from-indigo-500/28 dark:via-violet-500/22 dark:to-sky-400/20"
+          aria-hidden="true"
+        />
+        <img
+          src="/server-stack.svg"
+          class="mx-auto w-full drop-shadow-[0_24px_48px_rgba(79,70,229,0.16)] dark:drop-shadow-[0_28px_56px_rgba(0,0,0,0.45)]"
+          width="600"
+          height="494"
+          fetchpriority="high"
+          alt="带有 AniKino 像素猫标志的家庭服务器插画"
+        />
+      </div>
+    </section>
+
+    <!-- 首屏硬核实测速览条 -->
+    <section class="mt-10 grid grid-cols-2 gap-3 sm:mt-14 lg:grid-cols-4" aria-label="核心性能与特性概览">
+      {heroMetrics.map(({ value, label }) => (
+        <div class="glass-card flex flex-col items-center justify-center px-4 py-4 text-center sm:py-5">
+          <strong class="text-xl font-extrabold tracking-tight tabular-nums text-indigo-600 sm:text-2xl dark:text-indigo-300">
+            {value}
+          </strong>
+          <span class="mt-1 text-xs font-medium text-slate-600 dark:text-slate-400">{label}</span>
+        </div>
+      ))}
+    </section>
+
+    <!-- 2. 跨目录自动合并交互演示 -->
+    <SeriesGroupingDemo />
+
+    <!-- 3. 核心能力矩阵 -->
+    <section class="mt-24 sm:mt-32">
+      <div class="mx-auto max-w-2xl text-center">
+        <div class="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/20 bg-indigo-500/8 px-3.5 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-400/25 dark:bg-indigo-500/12 dark:text-indigo-300">
+          <Sparkles size={13} aria-hidden="true" />
+          <span>为番剧与家庭片库量身打磨</span>
+        </div>
+        <h2 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">从片源整理到跨设备追剧，每一步都顺手</h2>
+        <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
+          不只是传统 Emby 协议的轻量替代，更针对番剧分季混乱、多源刮削与家庭多成员观影场景做了深度重构。
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {features.map(({ icon: Icon, tag, tone, title, text }) => (
+          <article class="glass-card flex flex-col p-6">
+            <div class="flex items-center justify-between gap-2">
+              <div class={`flex h-11 w-11 items-center justify-center rounded-2xl border ${tone}`}>
+                <Icon size={21} stroke-width={1.85} aria-hidden="true" />
+              </div>
+              <span class="rounded-full border border-slate-900/8 bg-slate-900/[0.04] px-2.5 py-0.5 text-[11px] font-semibold text-slate-500 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-400">
+                {tag}
+              </span>
+            </div>
+            <h3 class="mt-4 text-base font-bold tracking-tight">{title}</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">{text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- 4. 交互式性能实测专区（基于 2027-01-01 真实压测资料） -->
+    <ServerBenchmark client:visible />
+
+    <!-- 5. 部署方式 -->
+    <section class="mt-24 scroll-mt-28 sm:mt-32" id="install">
+      <div class="mx-auto max-w-2xl text-center">
+        <div class="inline-flex items-center gap-1.5 rounded-full border border-sky-500/25 bg-sky-500/10 px-3.5 py-1 text-xs font-semibold text-sky-700 dark:border-sky-400/25 dark:bg-sky-500/12 dark:text-sky-300">
+          <span>快速部署</span>
+        </div>
+        <h2 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">几分钟搭好你的私人影库</h2>
+        <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
+          原生支持 Linux AMD64 与 ARM64。自用零配置直启内置 SQLite，多用户大库可随时切换 PostgreSQL 17。
+        </p>
+      </div>
+
+      <div class="mt-9 grid gap-5 md:grid-cols-2">
+        <article class="glass-card flex flex-col items-start p-6 sm:p-8">
+          <div class="flex w-full items-center justify-between gap-3">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-500/25 bg-sky-500/10 text-sky-600 dark:border-sky-400/25 dark:bg-sky-500/15 dark:text-sky-300">
+              <Container size={26} aria-hidden="true" />
+            </div>
+            <span class="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+              推荐 · 开箱即用
+            </span>
+          </div>
+          <h3 class="mt-5 text-xl font-bold">Docker 容器部署</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
+            最适合群晖、飞牛、极空间、Unraid 等 NAS 与家庭主机。镜像已集成 Web 管理端与 FFmpeg，挂载媒体与数据目录即可启动。
+          </p>
+          <ul class="mt-4 mb-6 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+            <li class="flex items-center gap-2"><Check size={14} class="text-sky-500" aria-hidden="true" />内置 FFmpeg / FFprobe，支持 Intel / AMD / NVIDIA 硬件加速</li>
+            <li class="flex items-center gap-2"><Check size={14} class="text-sky-500" aria-hidden="true" />单容器 1 GiB 内存配额即可从容运行 15 万部片库</li>
+          </ul>
+          <a
+            class="mt-auto inline-flex items-center gap-2 rounded-full bg-sky-500/12 px-4 py-2 text-sm font-semibold text-sky-700 transition hover:bg-sky-500/20 dark:text-sky-300"
+            href="/docs/server-setup#docker"
+          >
+            查看 Docker Compose 示例 <ArrowRight size={15} aria-hidden="true" />
+          </a>
+        </article>
+
+        <article class="glass-card flex flex-col items-start p-6 sm:p-8">
+          <div class="flex w-full items-center justify-between gap-3">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-indigo-500/25 bg-indigo-500/10 text-indigo-600 dark:border-indigo-400/25 dark:bg-indigo-500/15 dark:text-indigo-300">
+              <Laptop size={26} aria-hidden="true" />
+            </div>
+            <span class="rounded-full border border-indigo-500/25 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+              原生单文件
+            </span>
+          </div>
+          <h3 class="mt-5 text-xl font-bold">Linux 独立安装</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
+            Go 单二进制文件直接运行在任意 Linux 服务器，内嵌完整网页播放与管理后台，极致省内存，适合配合 systemd 托管。
+          </p>
+          <ul class="mt-4 mb-6 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+            <li class="flex items-center gap-2"><Check size={14} class="text-indigo-500" aria-hidden="true" />零额外运行时依赖，解压即可完成首次网页向导配置</li>
+            <li class="flex items-center gap-2"><Check size={14} class="text-indigo-500" aria-hidden="true" />需主机安装 FFmpeg 与 FFprobe 以启用媒体探测与转码</li>
+          </ul>
+          <a
+            class="mt-auto inline-flex items-center gap-2 rounded-full bg-indigo-500/12 px-4 py-2 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-500/20 dark:text-indigo-300"
+            href="/docs/server-setup#linux"
+          >
+            查看 Linux 安装步骤 <ArrowRight size={15} aria-hidden="true" />
+          </a>
+        </article>
+      </div>
+
+      <ServerRelease />
+    </section>
+
+    <!-- 6. 多端互联与一键连接 -->
+    <section
+      id="connect"
+      class="mt-24 grid scroll-mt-28 items-center gap-8 rounded-3xl border border-indigo-500/15 bg-linear-to-br from-indigo-500/8 via-transparent to-sky-500/8 p-6 sm:mt-32 sm:p-10 lg:grid-cols-[1fr_1.05fr] lg:gap-12"
+    >
+      <div>
+        <div class="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+          <span>多端互联</span>
+        </div>
+        <h2 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">把片库一键带到桌面</h2>
+        <p class="mt-4 max-w-lg text-base leading-7 text-slate-600 dark:text-slate-300">
+          部署完成后，在安装有 AniKino 的电脑上填写服务器地址即可直接唤起桌面端「添加播放源」窗口，输入账号登录后即刻同步全部媒体库与实时事件。
+        </p>
+
+        <div class="mt-5 flex flex-wrap gap-2">
+          {compatibleClients.map((client) => (
+            <span class="rounded-full border border-slate-900/10 bg-white/75 px-3 py-1 text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-white/6 dark:text-slate-300">
+              {client}
+            </span>
+          ))}
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-5 text-sm font-semibold text-indigo-700 dark:text-indigo-300">
+          <a href="/#download" class="inline-flex items-center gap-1.5 hover:underline">
+            下载 AniKino 桌面端 <ArrowRight size={15} aria-hidden="true" />
+          </a>
+          <a href="/docs/server-connect" class="inline-flex items-center gap-1.5 hover:underline">
+            <BookOpen size={16} aria-hidden="true" />查看全部连接方式
+          </a>
+        </div>
+      </div>
+      <ServerConnect />
+    </section>
+  </main>
+  <SiteFooter />
+</Layout>

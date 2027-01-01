@@ -1,6 +1,6 @@
 ---
 title: 媒体源接入
-description: 了解如何接入 Emby、Jellyfin、Plex、ANI-RSS、WebDAV、OpenList、SMB、NFS、本地目录及插件媒体源。
+description: 了解如何接入 AniKino Server、Emby、Jellyfin、Plex、ANI-RSS、WebDAV、OpenList、SMB、NFS、本地目录及插件媒体源。
 group: 核心功能
 order: 2
 ---
@@ -11,9 +11,14 @@ AniKino 统一支持 **媒体服务器**、**网络与本地存储** 以及 **�
 
 | 类型 | 认证方式 | 核心能力 |
 | --- | --- | --- |
+| **[AniKino Server](/server/)** | 个人账号登录 | [跨目录合并与剧集组](/docs/server-features)、片头片尾检测、逐次观看记录、跨设备续播与实时更新 |
 | **Emby / Jellyfin** | 账号密码登录 或 API Key | 分类书架、全库搜索、收藏与观看进度双向同步、片头片尾跳过标记、离线下载、管理员远程刮削与剧集组切换 |
 | **Plex** | 官方网页 PIN 授权 或 Token | 多库浏览、原画直链播放、进度同步、片头片尾 Marker 跳过 |
 | **ANI-RSS** | 服务地址 + API Key | 追番时间表、订阅番剧直链播放、外挂弹幕与剧集联动 |
+
+### AniKino Server
+
+选择 **AniKino Server**，输入服务器地址或通过局域网发现选取设备，再使用个人账号登录。已有的 Emby 来源可以自动识别。参阅 [连接客户端与同步进度](/docs/server-connect)。
 
 ### Plex 网页授权与选择服务器
 
@@ -24,7 +29,7 @@ AniKino 统一支持 **媒体服务器**、**网络与本地存储** 以及 **�
 
 ## 2. 网络与本地存储
 
-适用于没有部署 Emby / Jellyfin，直接挂载 NAS、网盘或本机硬盘的场景：
+适用于没有部署 AniKino Server、Emby 或 Jellyfin，直接挂载 NAS、网盘或本机硬盘的场景：
 
 - **本地目录**：支持添加多个目录，并可按目录单独指定「自动 / 电影 / 剧集」识别类型。
 - **OpenList / AList** & **WebDAV**：填写服务地址与凭据后，可通过内置远程目录浏览器直接勾选影视文件夹。
@@ -45,7 +50,7 @@ AniKino 统一支持 **媒体服务器**、**网络与本地存储** 以及 **�
 
 ## 4. 备用线路与隐私
 
-Emby、Jellyfin、Plex、ANI-RSS、WebDAV 和 OpenList 可为同一个播放源配置多个访问地址，例如同一台 NAS 的内网地址和公网反代。
+AniKino Server、Emby、Jellyfin、Plex、ANI-RSS、WebDAV 和 OpenList 可为同一个播放源配置多个访问地址，例如同一台 NAS 的内网地址和公网反代。
 
 1. 编辑播放源，在 **「多线路管理」** 点击「启用」，添加线路名称和地址。
 2. 点击 **「测速」** 并查看各线路的连通状态和延迟，选定当前线路。可开启 **「故障时自动切到最快可用备用线路」**，让客户端在支持的故障场景下尝试备用地址。

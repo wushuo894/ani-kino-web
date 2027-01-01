@@ -63,6 +63,7 @@ anikino://play?url=https%3A%2F%2Fexample.com%2Fvideo.mkv&title=%E8%8A%99%E8%8E%8
 
 - **从官方商店安装插件**：`anikino://plugin/install?id=ani-kino-plugin-bangumi`
 - **从外部链接安装 `.akpkg`**：`anikino://plugin/install?url=https%3A%2F%2Fexample.com%2Fdemo.akpkg`
+- **预填 AniKino Server**。使用 `anikino://source/add?type=emby&native=anikino&name=AniKino%20Server&url=https%3A%2F%2Fmedia.example.com` 打开原生入口。也可以 [在官网输入地址](/server/#connect)，账号密码在客户端中填写。
 - **预填添加播放源**：`anikino://source/add?type=emby&name=HomeEmby&url=https%3A%2F%2Femby.example.com&username=demo`（协议层自动忽略任何密码 / Token / API Key 参数，需在弹窗中手动补全凭据）
 
 ## 5. 播放遥控（Raycast / 快捷指令）

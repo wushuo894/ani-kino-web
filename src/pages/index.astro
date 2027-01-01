@@ -5,12 +5,11 @@ import HeroShowcase from '../components/HeroShowcase.vue'
 import Anime4KCompare from '../components/Anime4KCompare.vue'
 import DanmakuDemo from '../components/DanmakuDemo.vue'
 
-const repoUrl = 'https://github.com/wushuo894/ani-kino'
-const pluginsRepoUrl = 'https://github.com/wushuo894/ani-kino-plugins'
-const pluginsStoreUrl = 'https://ani-kino-plugins-sources.wushuo.top/'
-const releasesUrl = `${repoUrl}/releases`
-const afdianUrl = 'https://ifdian.net/a/wushuo894'
+import SiteHeader from '../components/SiteHeader.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+import { pluginsStoreUrl } from '../links'
 
+// 服务端占据单独一行，较长的产品名称在手机上也能完整展示。
 const mediaSources = [
   { name: 'Emby', dot: 'bg-emerald-400' },
   { name: 'Jellyfin', dot: 'bg-purple-400' },
@@ -91,60 +90,7 @@ const microHighlights = [
 ---
 
 <Layout>
-  <!-- 顶部悬浮毛玻璃导航 -->
-  <header class="fixed inset-x-0 top-4 z-50 px-4">
-    <nav
-      class="mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full border border-slate-900/10 bg-white/80 px-4 shadow-[0_12px_32px_rgba(15,23,42,0.08)] backdrop-blur-2xl dark:border-white/10 dark:bg-[#0d121d]/75 dark:shadow-[0_16px_40px_rgba(0,0,0,0.45)] sm:px-6"
-    >
-      <a href="#" class="flex items-center gap-2.5 text-slate-900 no-underline dark:text-white">
-        <img
-          src="/favicon.svg"
-          alt="AniKino Logo"
-          class="h-7 w-7 [filter:drop-shadow(0_0_1px_rgba(15,23,42,0.55))_drop-shadow(0_2px_4px_rgba(15,23,42,0.22))] dark:[filter:none]"
-        />
-        <span class="text-[15px] font-bold tracking-tight">AniKino</span>
-      </a>
-
-      <div class="hidden items-center gap-7 text-[13.5px] font-medium text-slate-600 dark:text-slate-300 md:flex">
-        <a href="#quality" class="transition-colors hover:text-slate-950 dark:hover:text-white">画质引擎</a>
-        <a href="#danmaku" class="transition-colors hover:text-slate-950 dark:hover:text-white">弹幕与字幕</a>
-        <a href="#plugins" class="transition-colors hover:text-slate-950 dark:hover:text-white">插件生态</a>
-        <a href="#features" class="transition-colors hover:text-slate-950 dark:hover:text-white">全能特性</a>
-        <a href="/docs/getting-started" class="transition-colors hover:text-slate-950 dark:hover:text-white">使用文档</a>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button
-          type="button"
-          data-theme-toggle
-          aria-label="切换浅色或深色模式"
-          class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-900/10 bg-slate-900/[0.04] text-slate-600 transition-colors hover:border-slate-900/20 hover:bg-slate-900/[0.08] hover:text-slate-950 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-white/25 dark:hover:bg-white/[0.09] dark:hover:text-white"
-        >
-          <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-          </svg>
-          <svg class="block h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-          </svg>
-        </button>
-        <a
-          href={repoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hidden rounded-full border border-slate-900/10 bg-slate-900/[0.04] px-3.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-slate-900/20 hover:bg-slate-900/[0.08] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-white/25 dark:hover:bg-white/[0.09] sm:inline-flex"
-        >
-          GitHub
-        </a>
-        <a
-          href="#download"
-          class="inline-flex items-center rounded-full bg-indigo-600 px-4 py-1.5 text-xs font-semibold text-white shadow-[0_6px_20px_rgba(79,70,229,0.32)] transition-all hover:bg-indigo-500 dark:bg-indigo-500 dark:shadow-[0_6px_20px_rgba(99,102,241,0.45)] dark:hover:bg-indigo-400"
-        >
-          立即下载
-        </a>
-      </div>
-    </nav>
-  </header>
+  <SiteHeader />
 
   <main class="relative mx-auto max-w-6xl px-5 pt-32 pb-24 sm:px-8 sm:pt-36">
     <!-- 1. Hero 首屏 -->
@@ -187,6 +133,12 @@ const microHighlights = [
       <div class="mt-9 w-full">
         <HeroDownloadBar client:load variant="hero" />
       </div>
+
+      <a href="/server/" class="group mt-5 inline-flex items-center gap-2 text-[13px] text-slate-600 transition-colors hover:text-indigo-700 dark:text-slate-300 dark:hover:text-indigo-200">
+        <img src="/anikino-server.png" width="21" height="21" alt="" />
+        自建媒体库<span class="font-semibold text-indigo-700 dark:text-indigo-300">AniKino Server</span>
+        <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+      </a>
 
       <!-- 3D 视差客户端实机主视觉（支持首页 / 详情页 / 播放页切换，优先 AVIF 回退 WebP） -->
       <HeroShowcase client:load />
@@ -386,16 +338,20 @@ const microHighlights = [
 
       <!-- 上半部：2×2 对称大视觉主卡 -->
       <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
-        <!-- 主卡 1：九大内置媒体源 -->
+        <!-- 主卡 1：十大内置媒体源 -->
         <div class="glass-card flex flex-col justify-between p-7">
           <div>
             <div class="text-xs font-semibold tracking-wide text-indigo-600 uppercase dark:text-indigo-300">Multi-Source Hub</div>
-            <h3 class="mt-1.5 text-xl font-bold text-slate-900 dark:text-white">九大内置媒体源聚合</h3>
+            <h3 class="mt-1.5 text-xl font-bold text-slate-900 dark:text-white">十大内置媒体源聚合</h3>
             <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
               统一接入媒体服务器、网盘、局域网共享与本地硬盘，原生进度同步与服务端管理。
             </p>
           </div>
           <div class="mt-6 grid grid-cols-3 gap-2">
+            <a href="/server/" class="col-span-3 flex items-center gap-2 rounded-xl border border-indigo-500/20 bg-indigo-500/8 px-3 py-2 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-500/15 dark:text-indigo-200">
+              <img src="/anikino-server.png" alt="" width="20" height="20" />
+              AniKino Server <span class="ml-auto">自建服务端 →</span>
+            </a>
             {mediaSources.map((src) => (
               <div class="flex items-center gap-2 rounded-xl border border-slate-900/8 bg-slate-900/[0.03] px-3 py-2.5 text-xs font-medium text-slate-700 dark:border-white/8 dark:bg-black/30 dark:text-slate-200">
                 <span class={`h-2 w-2 shrink-0 rounded-full ${src.dot}`} />
@@ -506,7 +462,7 @@ const microHighlights = [
       <div class="mx-auto max-w-2xl text-center">
         <div class="text-xs font-semibold tracking-widest text-indigo-600 uppercase dark:text-indigo-400">DOWNLOAD</div>
         <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-          选择你的平台，开始使用
+          下载 AniKino 桌面客户端
         </h2>
         <p class="mt-3 text-sm text-slate-600 dark:text-slate-400">
           安装包同步自 GitHub Releases，免费下载、持续更新。
@@ -515,78 +471,17 @@ const microHighlights = [
 
       <div class="mt-10">
         <HeroDownloadBar client:visible variant="cards" />
+        <a href="/server/#features" class="glass-card group mt-5 flex items-center gap-4 p-5 sm:px-7">
+          <img src="/anikino-server.png" alt="" loading="lazy" width="48" height="48" />
+          <div class="min-w-0 flex-1">
+            <h3 class="font-bold">AniKino Server</h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">把分散的多季番剧合成一部，自动识别片头片尾。新集入库时，桌面端同步更新。</p>
+          </div>
+          <span class="shrink-0 text-sm font-semibold text-indigo-700 dark:text-indigo-300"><span class="hidden sm:inline">查看特色功能 </span>→</span>
+        </a>
       </div>
     </section>
   </main>
 
-  <!-- 页脚 -->
-  <footer class="border-t border-slate-900/8 bg-slate-900/[0.02] dark:border-white/8 dark:bg-black/25">
-    <div class="mx-auto max-w-6xl px-5 py-9 text-xs text-slate-600 dark:text-slate-400 sm:px-8">
-      <div class="flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
-        <div class="flex items-center gap-2.5">
-          <img
-            src="/favicon.svg"
-            alt="AniKino"
-            class="h-6 w-6 shrink-0 [filter:drop-shadow(0_0_1px_rgba(15,23,42,0.55))_drop-shadow(0_2px_4px_rgba(15,23,42,0.2))] dark:[filter:none]"
-          />
-          <strong class="text-sm text-slate-900 dark:text-slate-100">AniKino</strong>
-          <span class="text-slate-400 dark:text-slate-500">·</span>
-          <span class="text-slate-600 dark:text-slate-400">为番剧与影视而生的原生桌面影院</span>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5">
-          <a
-            href={afdianUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="在爱发电支持 AniKino"
-            class="inline-flex shrink-0 items-center transition-opacity hover:opacity-90"
-          >
-            <img src="/support_aifadian.svg" alt="在爱发电支持我" class="h-6 w-auto rounded-md" />
-          </a>
-          <a href="/docs/getting-started" class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white">
-            使用文档
-          </a>
-          <a
-            href={pluginsStoreUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white"
-          >
-            插件商店
-          </a>
-          <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white">
-            GitHub
-          </a>
-          <a href={pluginsRepoUrl} target="_blank" rel="noopener noreferrer" class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white">
-            插件仓库
-          </a>
-          <a href={releasesUrl} target="_blank" rel="noopener noreferrer" class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white">
-            更新日志
-          </a>
-          <a
-            href={`${repoUrl}/issues`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white"
-          >
-            问题反馈
-          </a>
-          <a
-            href="https://t.me/anikinooo"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white"
-          >
-            Telegram 群
-          </a>
-        </div>
-      </div>
-
-      <div class="mt-6 flex flex-col items-start justify-between gap-2 border-t border-slate-900/8 pt-5 text-[11.5px] text-slate-500 dark:border-white/6 sm:flex-row sm:items-center">
-        <span>CC BY-NC-ND 4.0（禁止商用 / 禁止二改衍生）</span>
-        <span>致谢 mpv · Anime4K · TMDB · Bangumi</span>
-      </div>
-    </div>
-  </footer>
+  <SiteFooter />
 </Layout>

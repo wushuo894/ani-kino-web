@@ -1,0 +1,130 @@
+---
+import { ArrowRight, Folder, Layers } from 'lucide-vue-next'
+
+// 同一部剧的第二季拆在两个目录。示例只改变卡片的归组，保留目录和集号。
+const folders = [
+  { title: '星海来信', season: '第 1 季', range: '第 1–12 集', count: 12 },
+  { title: '星海来信 Ⅱ · 上篇', season: '第 2 季', range: '第 1–6 集', count: 6 },
+  { title: '星海来信 Ⅱ · 下篇', season: '第 2 季', range: '第 7–12 集', count: 6 },
+]
+const total = folders.reduce((sum, item) => sum + item.count, 0)
+---
+<section id="features" class="mt-16 scroll-mt-24 sm:mt-24">
+  <div class="grid items-center gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-14">
+    <div>
+      <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/8 px-3.5 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-400/25 dark:bg-indigo-500/12 dark:text-indigo-300">
+        <Layers size={14} aria-hidden="true" />
+        <span>跨目录智能合并剧集</span>
+      </div>
+      <h2 class="text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
+        分开存的几季，<br class="sm:hidden lg:block" />自动合成一张卡。
+      </h2>
+      <p class="mt-4 leading-7 text-slate-600 dark:text-slate-300">
+        第一季留在旧硬盘，第二季又被分成上下篇？只需将目录加入同一个媒体库，AniKino Server 就能把同一部番剧归并成一张卡片，连跨目录的同季分集也能自然衔接。
+      </p>
+      <p class="mt-3 text-sm leading-6 text-slate-500 dark:text-slate-400">
+        只改变展示视图，完全不移动或重命名原始文件。服务端会自动核对 TMDB 编号与剧集组，遇集号冲突时安全保留独立条目。
+      </p>
+      <a
+        href="/docs/server-features"
+        class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-700 transition hover:gap-2 hover:underline dark:text-indigo-300"
+      >
+        查看番剧整理与追剧指南 <ArrowRight size={16} aria-hidden="true" />
+      </a>
+    </div>
+
+    <div class="glass-card p-5 sm:p-6">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-indigo-500 dark:bg-indigo-400" aria-hidden="true" />
+          <span class="text-sm font-bold">媒体库归组对比</span>
+        </div>
+        <div id="groupOptions" role="group" aria-label="切换剧集归组示例" class="relative hidden gap-1 rounded-full border border-slate-900/8 bg-slate-900/5 p-1 text-xs dark:border-white/10 dark:bg-white/6">
+          {['合并前', '合并后'].map((label, index) => (
+            <button
+              type="button"
+              aria-pressed={index === 1 ? 'true' : 'false'}
+              class="cursor-pointer rounded-full px-3.5 py-1.5 font-semibold text-slate-600 transition-colors aria-pressed:bg-indigo-600 aria-pressed:text-white aria-pressed:shadow-sm dark:text-slate-300 dark:aria-pressed:text-white"
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        {folders.map(({ title, season, range }) => (
+          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl border border-slate-900/6 bg-slate-900/[0.03] px-3 py-2 text-xs leading-5 dark:border-white/8 dark:bg-white/[0.03] sm:text-sm">
+            <Folder class="shrink-0 text-indigo-500 dark:text-indigo-300" size={16} aria-hidden="true" />
+            <span class="font-medium">{title}</span>
+            <span class="ml-auto rounded-md bg-slate-900/5 px-2 py-0.5 text-xs text-slate-600 tabular-nums dark:bg-white/8 dark:text-slate-300">
+              {season} · {range}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <!-- 两个状态共用同一组文件，读屏软件会播报当前的展示结果。 -->
+      <div class="mt-5 border-t border-slate-900/10 pt-5 dark:border-white/10" aria-live="polite">
+        <div id="separateSeries" hidden>
+          <div class="grid grid-cols-3 gap-2.5">
+            {folders.map(({ season, count }, i) => (
+              <div class="flex min-h-32 flex-col justify-end rounded-xl border border-white/10 bg-linear-to-br from-slate-700 to-indigo-950 p-3 text-white shadow-md sm:p-4">
+                <span class="text-xs text-indigo-200">{season}</span>
+                <span class="mt-1 text-sm font-bold">星海来信</span>
+                <span class="mt-1 text-xs opacity-85">{i === 0 ? '' : i === 1 ? '上篇 · ' : '下篇 · '}{count} 集</span>
+              </div>
+            ))}
+          </div>
+          <p class="mt-3 text-center text-xs text-slate-500 dark:text-slate-400">3 个分散目录，片库中各自显示为 3 张独立卡片</p>
+        </div>
+        <div id="groupedSeries">
+          <div class="sky relative flex min-h-34 items-center overflow-hidden rounded-2xl border border-white/15 px-5 text-white shadow-lg sm:px-7">
+            <svg class="absolute inset-0 h-full w-full" viewBox="0 0 450 128" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="moonlight">
+                  <stop stop-color="#fff5ed"/><stop offset="1" stop-color="#f8cbec"/>
+                </radialGradient>
+              </defs>
+              <circle cx="356" cy="68" r="36" fill="url(#moonlight)"/>
+              <path d="M168 128L261 88 284 95 324 81 354 90 417 60 450 75V128Z" fill="#665eaf"/>
+              <path d="M166 128L246 100 304 106 337 96 365 103 450 77V128Z" fill="#353576"/>
+              <path d="M0 128L204 114 301 121 341 117 412 98 450 100V128Z" fill="#202258"/>
+              <path d="M241 49l52-23m98 13 34-15" stroke="#fff" stroke-linecap="round" opacity=".58"/>
+              <g fill="#fff">
+                {[[267,18],[218,63],[302,55],[408,44],[366,17],[330,25],[290,77],[226,28],[435,14],[192,40]].map(([x,y]) => <circle cx={x} cy={y} r="1.2"/>)}
+              </g>
+            </svg>
+            <div class="relative">
+              <p class="text-xs font-medium text-indigo-100">第 1–2 季 · 共 {total} 集</p>
+              <p class="mt-1.5 text-xl font-bold tracking-wider">星海来信</p>
+              <p class="mt-2 inline-flex items-center rounded-full bg-white/16 px-2.5 py-0.5 text-xs backdrop-blur-sm">
+                接下来观看 · 第 2 季 第 7 集
+              </p>
+            </div>
+          </div>
+          <p class="mt-3 text-center text-xs text-slate-500 dark:text-slate-400">自动合并为 1 张整剧卡片，第二季从上篇无缝续接到下篇</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  /* 示例采用原创夜景，窄屏保留右侧的月亮和前景山脊。 */
+  .sky { background: linear-gradient(118deg, #171944 5%, #383d97 47%, #a497ec 80%, #ffc5c8); }
+  @media (max-width: 500px) {
+    .sky::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #171944, #242457cc 43%, transparent 76%); }
+    .sky > div { z-index: 2; }
+  }
+</style>
+<script>
+  // 没有脚本时默认展示合并结果。切换只修改本页示例，不发起对服务器的请求。
+  const options = document.querySelector<HTMLElement>('#groupOptions')!
+  const buttons = options.querySelectorAll('button')
+  options.classList.replace('hidden', 'flex')
+  buttons.forEach((button, index) => button.addEventListener('click', () => {
+    buttons.forEach((entry) => entry.setAttribute('aria-pressed', String(entry === button)))
+    document.getElementById('separateSeries')!.hidden = index !== 0
+    document.getElementById('groupedSeries')!.hidden = index !== 1
+  }))
+</script>

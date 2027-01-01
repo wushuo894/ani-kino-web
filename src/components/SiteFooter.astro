@@ -1,0 +1,76 @@
+---
+import { repoUrl, pluginsRepoUrl, pluginsStoreUrl, releasesUrl, afdianUrl } from '../links'
+---
+<!-- 页脚 -->
+<footer class="border-t border-slate-900/8 bg-slate-900/[0.02] dark:border-white/8 dark:bg-black/25">
+  <div class="mx-auto max-w-6xl px-5 py-9 text-xs text-slate-600 dark:text-slate-400 sm:px-8">
+    <div class="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-center">
+      <div class="flex shrink-0 items-center gap-2.5">
+        <img
+          src="/favicon.svg"
+          alt="AniKino"
+          class="h-6 w-6 shrink-0 [filter:drop-shadow(0_0_1px_rgba(15,23,42,0.55))_drop-shadow(0_2px_4px_rgba(15,23,42,0.2))] dark:[filter:none]"
+        />
+        <strong class="text-sm text-slate-900 dark:text-slate-100">AniKino</strong>
+        <span class="text-slate-400 dark:text-slate-500">·</span>
+        <span class="text-slate-600 dark:text-slate-400">桌面影院与自托管媒体服务</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-4 lg:justify-end gap-y-2.5">
+        <a
+          href={afdianUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="在爱发电支持 AniKino"
+          class="inline-flex shrink-0 items-center transition-opacity hover:opacity-90"
+        >
+          <img src="/support_aifadian.svg" alt="在爱发电支持我" class="h-6 w-auto rounded-md" />
+        </a>
+        <a href="/docs/getting-started" class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white">
+          使用文档
+        </a>
+        <a
+          href={pluginsStoreUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white"
+        >
+          插件商店
+        </a>
+        <a href="/server/" class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white">AniKino Server</a>
+        <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white">
+          客户端 GitHub
+        </a>
+        <a href={pluginsRepoUrl} target="_blank" rel="noopener noreferrer" class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white">
+          插件仓库
+        </a>
+        <a href={releasesUrl} target="_blank" rel="noopener noreferrer" class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white">
+          客户端更新日志
+        </a>
+        <a
+          href={`${repoUrl}/issues`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white"
+        >
+          问题反馈
+        </a>
+        <a
+          href="https://t.me/anikinooo"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="whitespace-nowrap transition-colors hover:text-slate-950 dark:hover:text-white"
+        >
+          Telegram 群
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-6 flex flex-col items-start justify-between gap-2 border-t border-slate-900/8 pt-5 text-[11.5px] text-slate-500 dark:border-white/6 sm:flex-row sm:items-center">
+      <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hans" rel="license noopener noreferrer" target="_blank" class="hover:underline">
+        CC BY-NC-ND 4.0（署名 · 非商业性使用 · 禁止演绎）
+      </a>
+      <span>致谢 mpv · Anime4K · TMDB · Bangumi</span>
+    </div>
+  </div>
+</footer>
