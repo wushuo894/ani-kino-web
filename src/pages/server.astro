@@ -12,7 +12,7 @@ import {
   Laptop,
   ListVideo,
   PanelsTopLeft,
-  Radio,
+  GalleryVerticalEnd,
   ScanSearch,
   SkipForward,
   Sparkles,
@@ -65,11 +65,11 @@ const features = [
     text: '入库优先读取内嵌章节，缺失标记时自动比对同季音频指纹。一键跳过片头片尾，精准停在正片与片尾彩蛋之前。',
   },
   {
-    icon: Radio,
-    tag: '实时',
+    icon: GalleryVerticalEnd,
+    tag: '选集',
     tone: 'border-violet-500/25 bg-violet-500/10 text-violet-600 dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-300',
-    title: '新集入库，桌面端实时增量刷新',
-    text: '通过实时事件推送，客户端仅刷新变动栏目。打开长篇连载番剧时秒出当前季详情，跨季选集目录同步就绪。',
+    title: '长篇番剧按季加载，跨季选集',
+    text: '打开长篇番剧时，桌面端先加载当前季详情和全剧选集目录。切换到其他季时，再读取对应的分集资料。',
   },
   {
     icon: History,
@@ -311,7 +311,7 @@ const compatibleClients = [
         </div>
         <h2 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">把片库一键带到桌面</h2>
         <p class="mt-4 max-w-lg text-base leading-7 text-slate-600 dark:text-slate-300">
-          部署完成后，在安装有 AniKino 的电脑上填写服务器地址即可直接唤起桌面端「添加播放源」窗口，输入账号登录后即刻同步全部媒体库与实时事件。
+          部署完成后，在安装有 AniKino 的电脑上填写服务器地址即可直接唤起桌面端「添加播放源」窗口，登录后即可浏览已授权的媒体库，查看观看记录并继续播放。
         </p>
 
         <div class="mt-5 flex flex-wrap gap-2">
